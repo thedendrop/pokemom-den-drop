@@ -36,7 +36,7 @@ export default function Footer() {
               <a href="https://www.facebook.com/profile.php?id=61578685134859" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-pokemom-purple transition-colors">
                 <Facebook className="h-5 w-5" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-pokemom-purple transition-colors">
+              <a href="https://www.instagram.com/the_den_drop/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-pokemom-purple transition-colors">
                 <Instagram className="h-5 w-5" />
               </a>
               <a href="https://www.tiktok.com/@the.den.drop?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-pokemom-purple transition-colors">
