@@ -33,16 +33,16 @@ export default function Footer() {
               Creating magical moments for young trainers with carefully curated mystery boxes and accessories.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-pokemon-purple transition-colors">
+              <a href="#" className="text-gray-400 hover:text-pokemom-purple transition-colors">
                 <Facebook className="h-5 w-5" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-pokemon-purple transition-colors">
+              <a href="#" className="text-gray-400 hover:text-pokemom-purple transition-colors">
                 <Instagram className="h-5 w-5" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-pokemon-purple transition-colors">
+              <a href="#" className="text-gray-400 hover:text-pokemom-purple transition-colors">
                 <Twitter className="h-5 w-5" />
               </a>
-              <a href="#" className="text-gray-400 hover:text-pokemon-purple transition-colors">
+              <a href="#" className="text-gray-400 hover:text-pokemom-purple transition-colors">
                 <SiTiktok className="h-5 w-5" />
               </a>
             </div>
@@ -104,11 +104,11 @@ export default function Footer() {
             <h5 className="font-poppins font-bold text-lg mb-6">Get in Touch</h5>
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
-                <span className="text-pokemon-purple">📧</span>
+                <span className="text-pokemom-purple">📧</span>
                 <span className="text-gray-300">hello@thedendrop.com</span>
               </div>
               <div className="flex items-center space-x-3">
-                <span className="text-pokemon-purple">🕒</span>
+                <span className="text-pokemom-purple">🕒</span>
                 <span className="text-gray-300">Mon-Fri 9am-6pm EST</span>
               </div>
             </div>

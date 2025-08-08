@@ -52,7 +52,7 @@ export default function Cart() {
             <Link href="/products">
               <Button
                 size="lg"
-                className="bg-gradient-to-r from-pokemon-purple to-pokemon-pink text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+                className="bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
               >
                 Start Shopping
               </Button>
@@ -103,7 +103,7 @@ export default function Cart() {
                     {/* Product Info */}
                     <div className="flex-1">
                       <Link href={`/product/${item.product.slug}`}>
-                        <h3 className="font-semibold text-lg text-gray-900 hover:text-pokemon-purple transition-colors">
+                        <h3 className="font-semibold text-lg text-gray-900 hover:text-pokemom-purple transition-colors">
                           {item.product.name}
                         </h3>
                       </Link>
@@ -117,7 +117,7 @@ export default function Cart() {
                         </div>
                       )}
                       <div className="flex items-center space-x-2 mt-2">
-                        <span className="text-xl font-bold text-pokemon-purple">
+                        <span className="text-xl font-bold text-pokemom-purple">
                           ${item.product.price}
                         </span>
                         {item.product.originalPrice && (
@@ -206,18 +206,18 @@ export default function Cart() {
                 <Separator />
                 <div className="flex justify-between text-lg font-bold">
                   <span>Total</span>
-                  <span className="text-pokemon-purple">${cartTotal.toFixed(2)}</span>
+                  <span className="text-pokemom-purple">${cartTotal.toFixed(2)}</span>
                 </div>
                 
                 {/* Promo Code Section */}
-                <div className="bg-gradient-to-r from-pokemon-purple to-pokemon-pink p-4 rounded-lg text-white text-center">
+                <div className="bg-gradient-to-r from-pokemom-purple to-pokemom-pink p-4 rounded-lg text-white text-center">
                   <p className="font-semibold mb-1">Use Code: SAVE10</p>
                   <p className="text-sm opacity-90">Get 10% off your first order!</p>
                 </div>
 
                 <Button
                   size="lg"
-                  className="w-full bg-gradient-to-r from-pokemon-purple to-pokemon-pink text-white py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+                  className="w-full bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
                 >
                   Proceed to Checkout
                 </Button>

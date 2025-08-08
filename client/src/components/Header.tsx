@@ -62,7 +62,7 @@ export default function Header() {
                 placeholder="Search for mystery boxes, toys..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:ring-2 focus:ring-pokemon-purple focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:ring-2 focus:ring-pokemom-purple focus:border-transparent"
               />
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
             </div>
@@ -76,7 +76,7 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-gray-700 hover:text-pokemon-purple transition-colors text-[14px] text-center font-bold"
+                  className="text-gray-700 hover:text-pokemom-purple transition-colors text-[14px] text-center font-bold"
                 >
                   {item.name}
                 </Link>
@@ -87,12 +87,12 @@ export default function Header() {
             <Link href="/cart" className="relative">
               <Button
                 size="sm"
-                className="bg-pokemon-purple text-white hover:bg-purple-700 transition-colors rounded-full p-2"
+                className="bg-pokemom-purple text-white hover:bg-purple-700 transition-colors rounded-full p-2"
               >
                 <ShoppingCart className="h-4 w-4" />
               </Button>
               {cartItemCount > 0 && (
-                <Badge className="absolute -top-2 -right-2 bg-pokemon-pink text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
+                <Badge className="absolute -top-2 -right-2 bg-pokemom-pink text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
                   {cartItemCount}
                 </Badge>
               )}
@@ -128,7 +128,7 @@ export default function Header() {
                       <Link
                         key={item.href}
                         href={item.href}
-                        className="block text-gray-700 hover:text-pokemon-purple font-medium transition-colors py-2"
+                        className="block text-gray-700 hover:text-pokemom-purple font-medium transition-colors py-2"
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         {item.name}

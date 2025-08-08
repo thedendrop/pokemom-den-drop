@@ -59,8 +59,8 @@ export default function Products() {
             variant={!categorySlug ? "default" : "outline"}
             className={`rounded-full px-6 py-2 font-semibold transition-colors ${
               !categorySlug 
-                ? "bg-pokemon-purple text-white hover:bg-purple-700" 
-                : "border-pokemon-purple text-pokemon-purple hover:bg-pokemon-purple hover:text-white"
+                ? "bg-pokemom-purple text-white hover:bg-purple-700" 
+                : "border-pokemom-purple text-pokemom-purple hover:bg-pokemom-purple hover:text-white"
             }`}
             onClick={() => window.location.href = '/products'}
           >
@@ -72,8 +72,8 @@ export default function Products() {
               variant={categorySlug === category.slug ? "default" : "outline"}
               className={`rounded-full px-6 py-2 font-semibold transition-colors ${
                 categorySlug === category.slug 
-                  ? "bg-pokemon-purple text-white hover:bg-purple-700" 
-                  : "border-pokemon-purple text-pokemon-purple hover:bg-pokemon-purple hover:text-white"
+                  ? "bg-pokemom-purple text-white hover:bg-purple-700" 
+                  : "border-pokemom-purple text-pokemom-purple hover:bg-pokemom-purple hover:text-white"
               }`}
               onClick={() => window.location.href = `/products/${category.slug}`}
             >
@@ -92,7 +92,7 @@ export default function Products() {
               We couldn't find any products in this category. Try browsing our other collections!
             </p>
             <Button
-              className="bg-pokemon-purple text-white hover:bg-purple-700"
+              className="bg-pokemom-purple text-white hover:bg-purple-700"
               onClick={() => window.location.href = '/products'}
             >
               View All Products
@@ -112,7 +112,7 @@ export default function Products() {
             <Button
               variant="outline"
               size="lg"
-              className="border-pokemon-purple text-pokemon-purple hover:bg-pokemon-purple hover:text-white px-8 py-3 rounded-full font-semibold"
+              className="border-pokemom-purple text-pokemom-purple hover:bg-pokemom-purple hover:text-white px-8 py-3 rounded-full font-semibold"
             >
               Load More Products
             </Button>

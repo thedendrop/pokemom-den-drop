@@ -27,8 +27,8 @@ export default function ProductDetail() {
 
   const getBadgeInfo = () => {
     if (!product) return null;
-    if (product.isBestseller) return { text: 'BESTSELLER', color: 'bg-pokemon-amber' };
-    if (product.isNew) return { text: 'NEW', color: 'bg-pokemon-emerald' };
+    if (product.isBestseller) return { text: 'BESTSELLER', color: 'bg-pokemom-amber' };
+    if (product.isNew) return { text: 'NEW', color: 'bg-pokemom-emerald' };
     if (product.originalPrice) return { text: 'SALE', color: 'bg-red-500' };
     return null;
   };
@@ -62,7 +62,7 @@ export default function ProductDetail() {
             We couldn't find the product you're looking for.
           </p>
           <Link href="/products">
-            <Button className="bg-pokemon-purple text-white hover:bg-purple-700">
+            <Button className="bg-pokemom-purple text-white hover:bg-purple-700">
               Back to Products
             </Button>
           </Link>
@@ -78,7 +78,7 @@ export default function ProductDetail() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <div className="flex items-center space-x-2 mb-8">
-          <Link href="/" className="text-gray-500 hover:text-pokemon-purple">
+          <Link href="/" className="text-gray-500 hover:text-pokemom-purple">
             Home
           </Link>
           <span className="text-gray-400">/</span>
@@ -86,7 +86,7 @@ export default function ProductDetail() {
             <>
               <Link 
                 href={`/products/${product.category.slug}`} 
-                className="text-gray-500 hover:text-pokemon-purple"
+                className="text-gray-500 hover:text-pokemom-purple"
               >
                 {product.category.name}
               </Link>
@@ -148,7 +148,7 @@ export default function ProductDetail() {
 
             {/* Price */}
             <div className="flex items-center space-x-3 mb-6">
-              <span className="text-3xl font-bold text-pokemon-purple">
+              <span className="text-3xl font-bold text-pokemom-purple">
                 ${product.price}
               </span>
               {product.originalPrice && (
@@ -203,7 +203,7 @@ export default function ProductDetail() {
                 onClick={handleAddToCart}
                 disabled={isAddingToCart || !product.inStock}
                 size="lg"
-                className="flex-1 bg-gradient-to-r from-pokemon-purple to-pokemon-pink text-white py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+                className="flex-1 bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
               >
                 <ShoppingCart className="mr-2 h-5 w-5" />
                 {!product.inStock ? 'Out of Stock' : isAddingToCart ? 'Adding...' : 'Add to Cart'}

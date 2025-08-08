@@ -41,10 +41,10 @@
   --font-mono: Menlo, monospace;
   --font-poppins: 'Poppins', sans-serif;
   --radius: 1.3rem;
-  --pokemon-purple: hsl(258, 83%, 64%);
-  --pokemon-pink: hsl(332, 83%, 60%);
-  --pokemon-amber: hsl(38, 92%, 50%);
-  --pokemon-emerald: hsl(159, 72%, 43%);
+  --pokemom-purple: hsl(258, 83%, 64%);
+  --pokemom-pink: hsl(332, 83%, 60%);
+  --pokemom-amber: hsl(38, 92%, 50%);
+  --pokemom-emerald: hsl(159, 72%, 43%);
   --shadow-2xs: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.00);
   --shadow-sm: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.00), 0px 1px 2px -1px hsl(202.8169, 89.1213%, 53.1373%, 0.00);
@@ -127,34 +127,34 @@
   font-family: var(--font-poppins);
 }
 
-.pokemon-purple {
-  color: var(--pokemon-purple);
+.pokemom-purple {
+  color: var(--pokemom-purple);
 }
 
-.bg-pokemon-purple {
-  background-color: var(--pokemon-purple);
+.bg-pokemom-purple {
+  background-color: var(--pokemom-purple);
 }
 
-.pokemon-pink {
-  color: var(--pokemon-pink);
+.pokemom-pink {
+  color: var(--pokemom-pink);
 }
 
-.bg-pokemon-pink {
-  background-color: var(--pokemon-pink);
+.bg-pokemom-pink {
+  background-color: var(--pokemom-pink);
 }
 
-.pokemon-amber {
-  color: var(--pokemon-amber);
+.pokemom-amber {
+  color: var(--pokemom-amber);
 }
 
-.bg-pokemon-amber {
-  background-color: var(--pokemon-amber);
+.bg-pokemom-amber {
+  background-color: var(--pokemom-amber);
 }
 
-.pokemon-emerald {
-  color: var(--pokemon-emerald);
+.pokemom-emerald {
+  color: var(--pokemom-emerald);
 }
 
-.bg-pokemon-emerald {
-  background-color: var(--pokemon-emerald);
+.bg-pokemom-emerald {
+  background-color: var(--pokemom-emerald);
 }

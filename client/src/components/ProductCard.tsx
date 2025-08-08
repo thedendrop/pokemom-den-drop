@@ -14,8 +14,8 @@ export default function ProductCard({ product }: ProductCardProps) {
   const { addToCart, isAddingToCart } = useCart();
 
   const getBadgeInfo = () => {
-    if (product.isBestseller) return { text: 'BESTSELLER', color: 'bg-pokemon-amber' };
-    if (product.isNew) return { text: 'NEW', color: 'bg-pokemon-emerald' };
+    if (product.isBestseller) return { text: 'BESTSELLER', color: 'bg-pokemom-amber' };
+    if (product.isNew) return { text: 'NEW', color: 'bg-pokemom-emerald' };
     if (product.originalPrice) return { text: 'SALE', color: 'bg-red-500' };
     return null;
   };
@@ -50,7 +50,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       <CardContent className="p-6">
         <Link href={`/product/${product.slug}`}>
-          <h4 className="font-poppins font-bold text-lg text-gray-900 mb-2 hover:text-pokemon-purple transition-colors">
+          <h4 className="font-poppins font-bold text-lg text-gray-900 mb-2 hover:text-pokemom-purple transition-colors">
             {product.name}
           </h4>
         </Link>
@@ -59,7 +59,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </p>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
-            <span className="text-2xl font-bold text-pokemon-purple">
+            <span className="text-2xl font-bold text-pokemom-purple">
               ${product.price}
             </span>
             {product.originalPrice && (
@@ -83,7 +83,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         <Button
           onClick={handleAddToCart}
           disabled={isAddingToCart || !product.inStock}
-          className="w-full bg-gradient-to-r from-pokemon-purple to-pokemon-pink text-white py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+          className="w-full bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
         >
           {!product.inStock ? 'Out of Stock' : 'Add to Cart'}
         </Button>

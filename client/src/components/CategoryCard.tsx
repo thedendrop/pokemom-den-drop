@@ -25,7 +25,7 @@ export default function CategoryCard({ category, colorClass = "from-purple-50 to
       <Link href={`/products/${category.slug}`}>
         <Button
           variant="ghost"
-          className="text-pokemon-purple font-semibold hover:text-purple-700 transition-colors p-0 h-auto"
+          className="text-pokemom-purple font-semibold hover:text-purple-700 transition-colors p-0 h-auto"
         >
           Shop Now <ArrowRight className="ml-1 h-4 w-4" />
         </Button>

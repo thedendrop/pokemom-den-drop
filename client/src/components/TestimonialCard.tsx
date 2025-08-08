@@ -28,7 +28,7 @@ export default function TestimonialCard({
           "{testimonial.content}"
         </p>
         <div className="flex items-center">
-          <div className="w-10 h-10 bg-pokemon-purple rounded-full flex items-center justify-center mr-3">
+          <div className="w-10 h-10 bg-pokemom-purple rounded-full flex items-center justify-center mr-3">
             <span className="text-white font-bold">
               {testimonial.name.charAt(0)}
             </span>

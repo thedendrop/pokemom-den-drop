@@ -38,7 +38,7 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-r from-pokemon-purple to-pokemon-pink">
+    <section className="py-16 bg-gradient-to-r from-pokemom-purple to-pokemom-pink">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="mb-8">
           <img
@@ -67,7 +67,7 @@ export default function Newsletter() {
             <Button
               type="submit"
               disabled={newsletterMutation.isPending}
-              className="bg-white text-pokemon-purple px-8 py-4 rounded-full font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+              className="bg-white text-pokemom-purple px-8 py-4 rounded-full font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
             >
               {newsletterMutation.isPending ? 'Subscribing...' : 'Subscribe'}
             </Button>

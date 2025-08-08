@@ -43,7 +43,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-4">
-              About <span className="text-pokemon-purple">The Pokemom Den</span>
+              About <span className="text-pokemom-purple">The Pokemom Den</span>
             </h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Welcome to The Pokemom Den, where every package is crafted with love for young Pokémon trainers! 
@@ -55,7 +55,7 @@ export default function Home() {
           
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div className="bg-white rounded-2xl p-6 shadow-lg">
-              <div className="w-16 h-16 bg-gradient-to-br from-pokemon-purple to-pokemon-pink rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-gradient-to-br from-pokemom-purple to-pokemom-pink rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">🎁</span>
               </div>
               <h3 className="font-bold text-lg text-gray-900 mb-2">Curated with Care</h3>
@@ -63,7 +63,7 @@ export default function Home() {
             </div>
             
             <div className="bg-white rounded-2xl p-6 shadow-lg">
-              <div className="w-16 h-16 bg-gradient-to-br from-pokemon-purple to-pokemon-pink rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-gradient-to-br from-pokemom-purple to-pokemom-pink rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">✨</span>
               </div>
               <h3 className="font-bold text-lg text-gray-900 mb-2">Magic in Every Box</h3>
@@ -71,7 +71,7 @@ export default function Home() {
             </div>
             
             <div className="bg-white rounded-2xl p-6 shadow-lg">
-              <div className="w-16 h-16 bg-gradient-to-br from-pokemon-purple to-pokemon-pink rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-gradient-to-br from-pokemom-purple to-pokemom-pink rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">💝</span>
               </div>
               <h3 className="font-bold text-lg text-gray-900 mb-2">Family-First Approach</h3>
@@ -86,7 +86,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h3 className="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-4">
-              Explore Our <span className="text-pokemon-purple">Pokémom</span> Collections
+              Explore Our <span className="text-pokemom-purple">Pokémom</span> Collections
             </h3>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               From mystery boxes to birthday essentials, discover the perfect surprise for every young trainer
@@ -115,7 +115,7 @@ export default function Home() {
             <Link href="/products">
               <Button
                 size="lg"
-                className="bg-gradient-to-r from-pokemon-purple to-pokemon-pink text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+                className="bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
               >
                 View All Collections
               </Button>
@@ -129,7 +129,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h3 className="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-4">
-              Featured <span className="text-pokemon-pink">Products</span>
+              Featured <span className="text-pokemom-pink">Products</span>
             </h3>
             <p className="text-lg text-gray-600">Our most popular items loved by trainers everywhere</p>
           </div>
@@ -155,7 +155,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h3 className="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-4">
-              Loved by the <span className="text-pokemon-purple">Den Community</span>
+              Loved by the <span className="text-pokemom-purple">Den Community</span>
             </h3>
             <p className="text-lg text-gray-600">See what parents and kids are saying about their Pokemom Den experience</p>
           </div>
