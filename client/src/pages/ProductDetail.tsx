@@ -133,7 +133,7 @@ export default function ProductDetail() {
                     <Star 
                       key={i} 
                       className={`h-5 w-5 ${
-                        i < Math.floor(parseFloat(product.rating)) 
+                        i < Math.floor(parseFloat(product.rating || '0')) 
                           ? 'text-yellow-400 fill-current' 
                           : 'text-gray-300'
                       }`}

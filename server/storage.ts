@@ -95,6 +95,7 @@ export class MemStorage implements IStorage {
         rating: "4.9",
         reviewCount: 127,
         isFeatured: true,
+        isNew: false,
         isBestseller: true,
         tags: ["mystery", "back-to-school", "cards"]
       },
@@ -112,6 +113,7 @@ export class MemStorage implements IStorage {
         reviewCount: 89,
         isFeatured: true,
         isNew: true,
+        isBestseller: false,
         tags: ["mystery", "premium", "collectibles"]
       },
       {
@@ -127,6 +129,7 @@ export class MemStorage implements IStorage {
         reviewCount: 89,
         isFeatured: true,
         isNew: true,
+        isBestseller: false,
         tags: ["plush", "soft", "bedtime"]
       },
       {
@@ -140,6 +143,8 @@ export class MemStorage implements IStorage {
         inStock: true,
         rating: "4.7",
         reviewCount: 156,
+        isBestseller: false,
+        isNew: false,
         tags: ["figures", "collectible", "premium"]
       },
       {
@@ -153,6 +158,8 @@ export class MemStorage implements IStorage {
         inStock: true,
         rating: "4.9",
         reviewCount: 203,
+        isBestseller: false,
+        isNew: false,
         tags: ["birthday", "party", "goodie-bags"]
       },
       {
@@ -212,7 +219,12 @@ export class MemStorage implements IStorage {
 
   async createCategory(insertCategory: InsertCategory): Promise<Category> {
     const id = randomUUID();
-    const category: Category = { ...insertCategory, id };
+    const category: Category = { 
+      ...insertCategory, 
+      id,
+      description: insertCategory.description || null,
+      imageUrl: insertCategory.imageUrl || null
+    };
     this.categories.set(id, category);
     return category;
   }
@@ -242,12 +254,16 @@ export class MemStorage implements IStorage {
     const product: Product = { 
       ...insertProduct, 
       id,
+      description: insertProduct.description || null,
+      originalPrice: insertProduct.originalPrice || null,
+      categoryId: insertProduct.categoryId || null,
       rating: insertProduct.rating || "0",
       reviewCount: insertProduct.reviewCount || 0,
       inStock: insertProduct.inStock ?? true,
       isFeatured: insertProduct.isFeatured || false,
       isNew: insertProduct.isNew || false,
       isBestseller: insertProduct.isBestseller || false,
+      tags: insertProduct.tags || null
     };
     this.products.set(id, product);
     return product;
@@ -269,7 +285,7 @@ export class MemStorage implements IStorage {
 
     if (existingItem) {
       // Update quantity if item exists
-      existingItem.quantity += insertCartItem.quantity;
+      existingItem.quantity += (insertCartItem.quantity || 1);
       this.cartItems.set(existingItem.id, existingItem);
       return existingItem;
     }
@@ -278,6 +294,7 @@ export class MemStorage implements IStorage {
     const cartItem: CartItem = { 
       ...insertCartItem, 
       id,
+      quantity: insertCartItem.quantity || 1,
       createdAt: new Date()
     };
     this.cartItems.set(id, cartItem);
@@ -309,7 +326,11 @@ export class MemStorage implements IStorage {
 
   async createTestimonial(insertTestimonial: InsertTestimonial): Promise<Testimonial> {
     const id = randomUUID();
-    const testimonial: Testimonial = { ...insertTestimonial, id };
+    const testimonial: Testimonial = { 
+      ...insertTestimonial, 
+      id,
+      rating: insertTestimonial.rating || 5
+    };
     this.testimonials.set(id, testimonial);
     return testimonial;
   }
