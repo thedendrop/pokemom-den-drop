@@ -44,6 +44,10 @@ export default function Header() {
               src="/pokemom-den-logo.png" 
               alt="The Pokemom Den Logo" 
               className="w-12 h-12 object-contain"
+              onError={(e) => {
+                console.error('Logo failed to load');
+                e.currentTarget.style.display = 'none';
+              }}
             />
             <div>
               <h1 className="font-poppins font-bold text-xl md:text-2xl text-gray-900">

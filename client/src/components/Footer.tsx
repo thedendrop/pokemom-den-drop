@@ -4,6 +4,8 @@ import { SiTiktok } from 'react-icons/si';
 import { useQuery } from '@tanstack/react-query';
 import { Category } from '@shared/schema';
 
+import logo_copy from "@assets/logo copy.png";
+
 export default function Footer() {
   // Fetch categories dynamically from your Shopify store
   const { data: categories = [] } = useQuery<Category[]>({
@@ -18,7 +20,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center space-x-2 mb-6">
               <img 
-                src="/pokemom-den-logo.png" 
+                src={logo_copy} 
                 alt="The Pokemom Den Logo" 
                 className="w-10 h-10 object-contain"
               />
