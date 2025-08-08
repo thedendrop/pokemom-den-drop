@@ -8,6 +8,8 @@ import Newsletter from '@/components/Newsletter';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 
+import ownerPhoto from "@assets/20250806_193834 (1).jpg";
+
 export default function Home() {
   const { data: categories = [], isLoading: categoriesLoading } = useQuery<Category[]>({
     queryKey: ['/api/categories'],
@@ -41,16 +43,25 @@ export default function Home() {
       {/* About Us Section */}
       <section className="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-4">
-              About <span className="text-pokemom-purple">The Pokemom Den</span>
-            </h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Welcome to The Pokemom Den, where every package is crafted with love for young Pokémon trainers! 
-              We specialize in creating magical moments through carefully curated mystery boxes, accessories, and 
-              collectibles that spark imagination and joy. Our mission is to bring the wonder of Pokémon adventures 
-              right to your doorstep, making every unboxing an unforgettable experience.
-            </p>
+          <div className="grid lg:grid-cols-2 gap-12 items-center mb-12">
+            <div>
+              <h2 className="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-6">
+                About <span className="text-pokemom-purple">The Pokemom Den</span>
+              </h2>
+              <p className="text-lg text-gray-600 leading-relaxed">
+                Welcome to The Pokemom Den, where every package is crafted with love for young Pokémon trainers! 
+                We specialize in creating magical moments through carefully curated mystery boxes, accessories, and 
+                collectibles that spark imagination and joy. Our mission is to bring the wonder of Pokémon adventures 
+                right to your doorstep, making every unboxing an unforgettable experience.
+              </p>
+            </div>
+            <div className="flex justify-center lg:justify-end">
+              <img 
+                src={ownerPhoto} 
+                alt="The Pokemom Den Owner" 
+                className="w-80 h-80 object-cover rounded-2xl shadow-xl"
+              />
+            </div>
           </div>
           
           <div className="grid md:grid-cols-3 gap-8 text-center">
