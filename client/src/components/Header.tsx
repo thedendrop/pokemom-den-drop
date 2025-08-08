@@ -15,6 +15,8 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 
+import logo_copy from "@assets/logo copy.png";
+
 export default function Header() {
   const [location] = useLocation();
   const { getCartItemCount } = useCart();
@@ -41,7 +43,7 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
             <img 
-              src="/pokemom-den-logo.png" 
+              src={logo_copy} 
               alt="The Pokemom Den Logo" 
               className="w-12 h-12 object-contain"
               onError={(e) => {
