@@ -18,7 +18,7 @@ export default function Products() {
   });
 
   const currentCategory = categories.find(cat => cat.slug === categorySlug);
-  const pageTitle = currentCategory?.name || 'All Products';
+  const pageTitle = currentCategory?.slug === 'stationery' ? 'Pokémom Stationery' : (currentCategory?.name || 'All Products');
   const pageDescription = currentCategory?.description || 'Discover our complete collection of Pokémom products';
 
   if (categoriesLoading || productsLoading) {
