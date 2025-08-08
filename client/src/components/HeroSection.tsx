@@ -27,7 +27,7 @@ export default function HeroSection() {
               Unbox cards, collectibles, and school-ready gear in every mystery kit! Perfect for birthdays, rewards, or just because.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-              <Link href="/products/mystery-boxes">
+              <Link href="/products/pokemom-inspired-kits">
                 <Button
                   size="lg"
                   className="mobile-touch-target w-full sm:w-auto bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200"
