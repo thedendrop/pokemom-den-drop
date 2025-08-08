@@ -17,9 +17,11 @@ export default function Footer() {
           {/* Company Info */}
           <div>
             <div className="flex items-center space-x-2 mb-6">
-              <div className="w-10 h-10 bg-gradient-to-br from-pokemon-purple to-pokemon-pink rounded-full flex items-center justify-center">
-                <Gift className="text-white text-lg" />
-              </div>
+              <img 
+                src="@assets/ChatGPT Image Jun 26, 2025, 01_37_29 PM_1754667477619.png" 
+                alt="The Pokemom Den Logo" 
+                className="w-10 h-10 object-contain"
+              />
               <div>
                 <h4 className="font-poppins font-bold text-xl">The Pokemom Den</h4>
                 <p className="text-sm text-purple-300">Pokémom Adventures</p>
