@@ -2,6 +2,8 @@ import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Gift } from 'lucide-react';
 
+import _20250806_193834__1_ from "@assets/20250806_193834 (1).jpg";
+
 export default function HeroSection() {
   return (
     <section className="relative bg-gradient-to-br from-purple-100 via-pink-50 to-blue-100 overflow-hidden">
@@ -11,7 +13,6 @@ export default function HeroSection() {
         <div className="absolute top-32 right-20 w-16 h-16 bg-pokemon-emerald rounded-full opacity-20 animate-pulse-slow"></div>
         <div className="absolute bottom-20 left-32 w-24 h-24 bg-pokemon-pink rounded-full opacity-20 animate-bounce-gentle"></div>
       </div>
-      
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="text-center lg:text-left">
@@ -49,7 +50,7 @@ export default function HeroSection() {
           
           <div className="relative">
             <img
-              src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&h=600"
+              src={_20250806_193834__1_}
               alt="Colorful gift boxes and toys"
               className="rounded-2xl shadow-2xl w-full h-auto transform hover:scale-105 transition-transform duration-300"
             />
