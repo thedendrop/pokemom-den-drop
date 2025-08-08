@@ -6,6 +6,9 @@ import { Link } from 'wouter';
 import { Minus, Plus, Trash2, ArrowLeft, ShoppingBag } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import SEO from '@/components/SEO';
+import { useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
+import { apiRequest } from '@/lib/queryClient';
 
 export default function Cart() {
   const { 
@@ -18,8 +21,40 @@ export default function Cart() {
     getCartItemCount 
   } = useCart();
 
+  const [isCreatingCheckout, setIsCreatingCheckout] = useState(false);
+  const { toast } = useToast();
   const cartTotal = getCartTotal();
   const itemCount = getCartItemCount();
+
+  const handleCheckout = async () => {
+    setIsCreatingCheckout(true);
+    
+    try {
+      const sessionId = localStorage.getItem('cartSessionId') || 'default';
+      const response = await apiRequest('POST', '/api/create-checkout', { sessionId });
+      const data = await response.json();
+      
+      if (data.checkoutUrl) {
+        // Redirect to Shopify checkout
+        window.location.href = data.checkoutUrl;
+      } else {
+        toast({
+          title: 'Checkout Error',
+          description: data.message || 'Failed to create checkout session',
+          variant: 'destructive',
+        });
+      }
+    } catch (error) {
+      console.error('Checkout error:', error);
+      toast({
+        title: 'Checkout Error',
+        description: 'Failed to proceed to checkout. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsCreatingCheckout(false);
+    }
+  };
 
   if (isLoading) {
     return (
@@ -232,9 +267,11 @@ export default function Cart() {
 
                 <Button
                   size="lg"
-                  className="w-full bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+                  onClick={handleCheckout}
+                  disabled={isCreatingCheckout}
+                  className="mobile-touch-target w-full bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                 >
-                  Proceed to Checkout
+                  {isCreatingCheckout ? 'Creating Checkout...' : 'Proceed to Checkout'}
                 </Button>
 
                 <div className="text-center space-y-2">

@@ -204,6 +204,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Checkout - Create Shopify checkout session
+  app.post("/api/create-checkout", async (req, res) => {
+    try {
+      const { sessionId } = req.body;
+      if (!sessionId) {
+        return res.status(400).json({ message: "Session ID is required" });
+      }
+
+      // Get cart items for this session
+      const cartItems = await storage.getCartItems(sessionId);
+      
+      if (!cartItems || cartItems.length === 0) {
+        return res.status(400).json({ message: "Cart is empty" });
+      }
+
+      // Import Shopify service
+      const { shopifyService } = await import("./shopify");
+      
+      // Create checkout session with Shopify
+      const checkoutUrl = await shopifyService.createCheckout(cartItems);
+      
+      if (!checkoutUrl) {
+        return res.status(500).json({ message: "Failed to create checkout session" });
+      }
+
+      res.json({ checkoutUrl });
+    } catch (error) {
+      console.error("Checkout creation error:", error);
+      res.status(500).json({ 
+        message: "Failed to create checkout session",
+        error: error instanceof Error ? error.message : 'Unknown error'
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

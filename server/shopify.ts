@@ -62,7 +62,7 @@ export class ShopifyService {
     }
   }
 
-  private async makeRequest(endpoint: string, retries = 3): Promise<any> {
+  private async makeRequest(endpoint: string, retries = 3, method = 'GET', body?: any): Promise<any> {
     if (!this.shopDomain || !this.accessToken) {
       throw new Error('Shopify credentials not configured');
     }
@@ -71,12 +71,19 @@ export class ShopifyService {
     
     for (let i = 0; i < retries; i++) {
       try {
-        const response = await fetch(url, {
+        const requestOptions: RequestInit = {
+          method,
           headers: {
             'X-Shopify-Access-Token': this.accessToken,
             'Content-Type': 'application/json',
           },
-        });
+        };
+
+        if (body) {
+          requestOptions.body = JSON.stringify(body);
+        }
+
+        const response = await fetch(url, requestOptions);
 
         if (response.status === 429) {
           // Rate limited, wait and retry
@@ -210,6 +217,44 @@ export class ShopifyService {
     } catch (error) {
       console.error('Error getting products with collections:', error);
       return [];
+    }
+  }
+
+  // Create Shopify checkout session
+  async createCheckout(cartItems: any[]): Promise<string | null> {
+    try {
+      if (!this.shopDomain || !this.accessToken) {
+        console.warn('Shopify not configured, cannot create checkout');
+        return null;
+      }
+
+      // Convert cart items to Shopify line items format
+      const lineItems = cartItems.map(item => ({
+        variant_id: item.product.shopifyVariantId || item.product.id,
+        quantity: item.quantity
+      }));
+
+      // Create checkout via Shopify Storefront API
+      const checkoutData = {
+        checkout: {
+          line_items: lineItems,
+          email: null, // Customer will provide during checkout
+          shipping_address: {}, // Customer will provide during checkout
+          billing_address: {} // Customer will provide during checkout
+        }
+      };
+
+      const response = await this.makeRequest('checkouts.json', 3, 'POST', checkoutData);
+      
+      if (response && response.checkout && response.checkout.web_url) {
+        return response.checkout.web_url;
+      } else {
+        console.error('Invalid checkout response:', response);
+        return null;
+      }
+    } catch (error) {
+      console.error('Error creating Shopify checkout:', error);
+      return null;
     }
   }
 
