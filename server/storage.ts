@@ -1,5 +1,6 @@
 import { type Category, type Product, type CartItem, type Testimonial, type InsertCategory, type InsertProduct, type InsertCartItem, type InsertTestimonial, type CartItemWithProduct, type ProductWithCategory } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { shopifyService } from "./shopify";
 
 export interface IStorage {
   // Categories
