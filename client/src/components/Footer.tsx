@@ -33,7 +33,7 @@ export default function Footer() {
               Creating magical moments for young trainers with carefully curated mystery boxes and accessories.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-pokemom-purple transition-colors">
+              <a href="https://www.facebook.com/profile.php?id=61578685134859" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-pokemom-purple transition-colors">
                 <Facebook className="h-5 w-5" />
               </a>
               <a href="#" className="text-gray-400 hover:text-pokemom-purple transition-colors">
