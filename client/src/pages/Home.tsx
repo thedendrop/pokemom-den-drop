@@ -10,15 +10,14 @@ import { Link } from 'wouter';
 
 import ownerPhoto from "@assets/494675124_3919258244886630_1586065810209003273_n_1754671785947.jpg";
 import viridiaImage from "@assets/chibi pokemon.ps_1754672564917.png";
+import lemoraImage from "@assets/photo (19)_1754673243472.jpeg";
 
 export default function Home() {
   const { data: categories = [], isLoading: categoriesLoading } = useQuery<Category[]>({
     queryKey: ['/api/categories'],
   });
 
-  const { data: featuredProducts = [], isLoading: productsLoading } = useQuery<Product[]>({
-    queryKey: ['/api/products', { featured: true }],
-  });
+
 
   const { data: testimonials = [], isLoading: testimonialsLoading } = useQuery<Testimonial[]>({
     queryKey: ['/api/testimonials'],
@@ -150,20 +149,41 @@ export default function Home() {
             </div>
 
             <div className="order-1 lg:order-2 flex justify-center">
-              <div className="relative">
-                <div className="w-80 h-80 bg-gradient-to-br from-emerald-100 to-green-200 rounded-full flex items-center justify-center shadow-2xl transform hover:scale-105 transition-transform duration-300">
-                  <img 
-                    src={viridiaImage} 
-                    alt="Viridia, a Den Drop creature that teaches patience and resilience" 
-                    className="w-64 h-64 object-contain"
-                  />
+              <div className="grid gap-8 md:grid-cols-2">
+                {/* Viridia */}
+                <div className="relative">
+                  <div className="w-64 h-64 bg-gradient-to-br from-emerald-100 to-green-200 rounded-full flex items-center justify-center shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                    <img 
+                      src={viridiaImage} 
+                      alt="Viridia, a Den Drop creature that teaches patience and resilience" 
+                      className="w-48 h-48 object-contain"
+                    />
+                  </div>
+                  <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-white rounded-2xl px-4 py-2 shadow-lg">
+                    <p className="text-center">
+                      <span className="text-base font-bold text-gray-900">Meet Viridia™</span>
+                      <br />
+                      <span className="text-xs text-gray-600">Nature • Growth • Patience</span>
+                    </p>
+                  </div>
                 </div>
-                <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-white rounded-2xl px-6 py-3 shadow-lg">
-                  <p className="text-center">
-                    <span className="text-lg font-bold text-gray-900">Meet Viridia</span>
-                    <br />
-                    <span className="text-sm text-gray-600">Nature • Growth • Patience</span>
-                  </p>
+
+                {/* Lemora */}
+                <div className="relative">
+                  <div className="w-64 h-64 bg-gradient-to-br from-purple-100 to-pink-200 rounded-full flex items-center justify-center shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                    <img 
+                      src={lemoraImage} 
+                      alt="Lemora, a Den Drop creature that teaches emotional balance and mindfulness" 
+                      className="w-48 h-48 object-contain"
+                    />
+                  </div>
+                  <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-white rounded-2xl px-4 py-2 shadow-lg">
+                    <p className="text-center">
+                      <span className="text-base font-bold text-gray-900">Meet Lemora™</span>
+                      <br />
+                      <span className="text-xs text-gray-600">Calm • Balance • Peace</span>
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -188,6 +208,13 @@ export default function Home() {
               
               <p className="text-xs text-gray-500 mt-4">No spam, just updates on our emotional wellness journey for kids</p>
             </div>
+          </div>
+          
+          {/* Copyright Notice */}
+          <div className="text-center mt-8">
+            <p className="text-xs text-gray-400">
+              Den Drop™ creatures and characters are original copyrighted intellectual property. All rights reserved.
+            </p>
           </div>
         </div>
       </section>
@@ -235,31 +262,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Products */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h3 className="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-4">
-              Featured <span className="text-pokemom-pink">Products</span>
-            </h3>
-            <p className="text-lg text-gray-600">Our most popular items loved by trainers everywhere</p>
-          </div>
 
-          {productsLoading ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {Array.from({ length: 3 }, (_, i) => (
-                <div key={i} className="bg-gray-200 animate-pulse rounded-2xl h-96"></div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {featuredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
 
       {/* Testimonials */}
       <section className="py-16 bg-white">
