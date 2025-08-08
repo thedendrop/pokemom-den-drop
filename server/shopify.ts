@@ -244,17 +244,46 @@ export class ShopifyService {
 
       console.log('Creating checkout with Storefront API for', cartItems.length, 'items');
 
-      // For now, let's implement a working solution that creates a cart URL
-      // This bypasses variant ID issues and works with any Shopify setup
-      const cartLines = cartItems.map(item => {
-        return `${item.product.id}:${item.quantity}`;
-      }).join(',');
+      // First, let's get the actual variant IDs from the products
+      try {
+        const lineItems = [];
+        for (const item of cartItems) {
+          try {
+            // Get product details including variants
+            const productResponse = await this.makeRequest(`products/${item.product.id}.json`);
+            const product = productResponse?.product;
+            
+            if (product && product.variants && product.variants.length > 0) {
+              const variant = product.variants[0]; // Use first variant
+              const cartLine = `${variant.id}:${item.quantity}`;
+              lineItems.push(cartLine);
+              console.log(`✅ Added variant ${variant.id} for ${product.title} x${item.quantity}`);
+            } else {
+              console.warn(`No variants found for product ${item.product.id}, using product ID`);
+              lineItems.push(`${item.product.id}:${item.quantity}`);
+            }
+          } catch (error) {
+            console.error(`Error fetching product ${item.product.id}:`, error);
+            // Fallback to product ID
+            lineItems.push(`${item.product.id}:${item.quantity}`);
+          }
+        }
 
-      const shopDomain = this.shopDomain || 'thedendrop.com';
-      const cartUrl = `https://${shopDomain}/cart/${cartLines}`;
-      
-      console.log('✅ Created cart URL with Grow plan features:', cartUrl);
-      return cartUrl;
+        if (lineItems.length === 0) {
+          console.warn('No valid line items, using fallback');
+          return this.createFallbackCheckout(cartItems);
+        }
+
+        // Create cart URL with proper variant IDs
+        const shopDomain = this.shopDomain || 'thedendrop.com';
+        const cartUrl = `https://${shopDomain}/cart/${lineItems.join(',')}`;
+        
+        console.log('✅ Created cart URL with variant IDs:', cartUrl);
+        return cartUrl;
+      } catch (error) {
+        console.error('Error creating cart URL:', error);
+        return this.createFallbackCheckout(cartItems);
+      }
 
       // Use the Cart API instead of the deprecated Checkout API
       const cartCreateMutation = `
