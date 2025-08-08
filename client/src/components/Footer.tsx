@@ -77,29 +77,29 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="https://thedendrop.myshopify.com/pages/contact-us" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white transition-colors">
+                <Link href="/contact-us" className="text-gray-300 hover:text-white transition-colors">
                   Contact Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="https://thedendrop.myshopify.com/pages/shipping-policy" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white transition-colors">
+                <Link href="/shipping-policy" className="text-gray-300 hover:text-white transition-colors">
                   Shipping Policy
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="https://thedendrop.myshopify.com/pages/refund-policy" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white transition-colors">
+                <Link href="/refund-policy" className="text-gray-300 hover:text-white transition-colors">
                   Refund Policy
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="https://thedendrop.myshopify.com/pages/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white transition-colors">
+                <Link href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors">
                   Privacy Policy
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="https://thedendrop.myshopify.com/pages/terms-of-service" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white transition-colors">
+                <Link href="/terms-of-service" className="text-gray-300 hover:text-white transition-colors">
                   Terms Of Service
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -126,12 +126,12 @@ export default function Footer() {
               © 2024 The Pokemom Den. All rights reserved.
             </p>
             <div className="flex space-x-6 text-sm">
-              <a href="https://thedendrop.myshopify.com/pages/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+              <Link href="/privacy-policy" className="text-gray-400 hover:text-white transition-colors">
                 Privacy Policy
-              </a>
-              <a href="https://thedendrop.myshopify.com/pages/terms-of-service" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+              </Link>
+              <Link href="/terms-of-service" className="text-gray-400 hover:text-white transition-colors">
                 Terms Of Service
-              </a>
+              </Link>
             </div>
           </div>
         </div>

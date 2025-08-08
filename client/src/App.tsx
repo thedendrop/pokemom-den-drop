@@ -9,6 +9,11 @@ import Home from "@/pages/Home";
 import Products from "@/pages/Products";
 import ProductDetail from "@/pages/ProductDetail";
 import Cart from "@/pages/Cart";
+import ContactUs from "@/pages/ContactUs";
+import ShippingPolicy from "@/pages/ShippingPolicy";
+import RefundPolicy from "@/pages/RefundPolicy";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PromoBar from "@/components/PromoBar";
@@ -21,6 +26,11 @@ function Router() {
       <Route path="/products/:category" component={Products} />
       <Route path="/product/:slug" component={ProductDetail} />
       <Route path="/cart" component={Cart} />
+      <Route path="/contact-us" component={ContactUs} />
+      <Route path="/shipping-policy" component={ShippingPolicy} />
+      <Route path="/refund-policy" component={RefundPolicy} />
+      <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/terms-of-service" component={TermsOfService} />
       <Route component={NotFound} />
     </Switch>
   );
