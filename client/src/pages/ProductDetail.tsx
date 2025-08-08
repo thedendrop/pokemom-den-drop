@@ -158,10 +158,6 @@ export default function ProductDetail() {
               )}
             </div>
 
-            {/* Description */}
-            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-              {product.description}
-            </p>
 
             {/* Tags */}
             {product.tags && product.tags.length > 0 && (
