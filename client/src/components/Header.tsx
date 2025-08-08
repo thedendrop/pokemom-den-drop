@@ -51,11 +51,7 @@ export default function Header() {
                 e.currentTarget.style.display = 'none';
               }}
             />
-            <div>
-              <h1 className="font-poppins font-bold text-xl md:text-2xl text-gray-900">
-                The Pokemom Den
-              </h1>
-            </div>
+            
           </Link>
 
           {/* Search Bar - Desktop */}
