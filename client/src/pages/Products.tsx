@@ -48,9 +48,7 @@ export default function Products() {
           <h1 className="font-poppins font-bold text-4xl md:text-5xl text-gray-900 mb-4">
             {pageTitle}
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            {pageDescription}
-          </p>
+          
         </div>
 
         {/* Category Filter Buttons */}
