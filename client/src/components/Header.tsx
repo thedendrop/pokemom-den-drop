@@ -75,9 +75,7 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-gray-700 hover:text-pokemon-purple font-medium transition-colors ${
-                    location === item.href ? 'text-pokemon-purple' : ''
-                  }`}
+                  className="text-gray-700 hover:text-pokemon-purple transition-colors text-[14px] text-center font-bold"
                 >
                   {item.name}
                 </Link>
