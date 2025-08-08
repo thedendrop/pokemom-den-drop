@@ -148,6 +148,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Shopify connection status
+  app.get("/api/shopify/status", async (req, res) => {
+    try {
+      const { shopifyService } = await import("./shopify");
+      
+      const domain = process.env.SHOPIFY_SHOP_DOMAIN;
+      const hasToken = !!process.env.SHOPIFY_ACCESS_TOKEN;
+      
+      if (!domain || !hasToken) {
+        return res.json({ 
+          connected: false, 
+          message: "Missing Shopify credentials",
+          domain: domain ? "***" : "missing",
+          token: hasToken ? "provided" : "missing"
+        });
+      }
+      
+      const connected = await shopifyService.testConnection();
+      res.json({ 
+        connected,
+        message: connected ? "Successfully connected to Shopify" : "Failed to connect to Shopify",
+        domain: domain.replace(/./g, '*').slice(0, 10) + "...",
+        token: hasToken ? "provided" : "missing"
+      });
+    } catch (error) {
+      res.status(500).json({ 
+        connected: false, 
+        message: `Connection error: ${error instanceof Error ? error.message : 'Unknown error'}` 
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

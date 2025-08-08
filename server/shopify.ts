@@ -47,15 +47,19 @@ export class ShopifyService {
       return;
     }
 
-    this.shopify = shopifyApi({
-      apiKey: process.env.SHOPIFY_API_KEY || '',
-      apiSecretKey: process.env.SHOPIFY_API_SECRET || '',
-      scopes: ['read_products', 'read_product_listings'],
-      hostName: process.env.SHOPIFY_APP_URL || 'localhost:5000',
-      hostScheme: 'https',
-      apiVersion: ApiVersion.July23,
-      isEmbeddedApp: false,
-    });
+    // Only initialize if we have API keys (for custom apps)
+    // For private apps, we'll use direct REST API calls
+    if (process.env.SHOPIFY_API_KEY && process.env.SHOPIFY_API_SECRET) {
+      this.shopify = shopifyApi({
+        apiKey: process.env.SHOPIFY_API_KEY,
+        apiSecretKey: process.env.SHOPIFY_API_SECRET,
+        scopes: ['read_products', 'read_product_listings'],
+        hostName: process.env.SHOPIFY_APP_URL || 'localhost:5000',
+        hostScheme: 'https',
+        apiVersion: ApiVersion.July23,
+        isEmbeddedApp: false,
+      });
+    }
   }
 
   private async makeRequest(endpoint: string) {
