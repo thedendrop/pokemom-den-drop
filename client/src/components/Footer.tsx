@@ -18,7 +18,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center space-x-2 mb-6">
               <img 
-                src="@assets/ChatGPT Image Jun 26, 2025, 01_37_29 PM_1754667477619.png" 
+                src="/pokemom-den-logo.png" 
                 alt="The Pokemom Den Logo" 
                 className="w-10 h-10 object-contain"
               />

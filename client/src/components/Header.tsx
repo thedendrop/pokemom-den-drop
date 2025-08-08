@@ -41,7 +41,7 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
             <img 
-              src="@assets/ChatGPT Image Jun 26, 2025, 01_37_29 PM_1754667477619.png" 
+              src="/pokemom-den-logo.png" 
               alt="The Pokemom Den Logo" 
               className="w-12 h-12 object-contain"
             />
