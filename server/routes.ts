@@ -236,9 +236,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const checkoutUrl = await shopifyService.createCheckout(cartItems);
       
       if (!checkoutUrl) {
-        return res.status(500).json({ message: "Failed to create checkout session" });
+        return res.status(500).json({ message: "Unable to create checkout. Please contact support." });
       }
 
+      console.log('Successfully created checkout URL:', checkoutUrl);
       res.json({ checkoutUrl });
     } catch (error) {
       console.error("Checkout creation error:", error);

@@ -223,35 +223,31 @@ export class ShopifyService {
   // Create Shopify checkout session
   async createCheckout(cartItems: any[]): Promise<string | null> {
     try {
-      if (!this.shopDomain || !this.accessToken) {
-        console.warn('Shopify not configured, cannot create checkout');
+      if (!cartItems || cartItems.length === 0) {
+        console.warn('No cart items provided');
         return null;
       }
 
-      // Convert cart items to Shopify line items format
-      const lineItems = cartItems.map(item => ({
-        variant_id: item.product.shopifyVariantId || item.product.id,
-        quantity: item.quantity
-      }));
+      // Use Shopify's cart permalink format - this creates a pre-filled cart
+      // Format: https://shop.myshopify.com/cart/VARIANT_ID:QUANTITY,VARIANT_ID2:QUANTITY2
+      const cartLines = cartItems.map(item => {
+        // Try to get variant ID from product, fallback to product ID
+        const variantId = item.product.shopifyVariantId || item.product.id;
+        return `${variantId}:${item.quantity}`;
+      }).join(',');
 
-      // Create checkout via Shopify Storefront API
-      const checkoutData = {
-        checkout: {
-          line_items: lineItems,
-          email: null, // Customer will provide during checkout
-          shipping_address: {}, // Customer will provide during checkout
-          billing_address: {} // Customer will provide during checkout
-        }
-      };
-
-      const response = await this.makeRequest('checkouts.json', 3, 'POST', checkoutData);
+      // Build the cart URL
+      const shopDomain = this.shopDomain || 'thedendrop.com';
+      const cartUrl = `https://${shopDomain}/cart/${cartLines}`;
       
-      if (response && response.checkout && response.checkout.web_url) {
-        return response.checkout.web_url;
-      } else {
-        console.error('Invalid checkout response:', response);
-        return null;
-      }
+      console.log('Generated Shopify cart URL:', cartUrl);
+      console.log('Cart items:', cartItems.map(item => ({ 
+        id: item.product.id, 
+        name: item.product.name, 
+        quantity: item.quantity 
+      })));
+      
+      return cartUrl;
     } catch (error) {
       console.error('Error creating Shopify checkout:', error);
       return null;
