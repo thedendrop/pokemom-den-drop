@@ -10,18 +10,34 @@ import { Skeleton } from '@/components/ui/skeleton';
 export default function Products() {
   const params = useParams();
   const categorySlug = params.category;
+  
+  // Get search query from URL
+  const searchParams = new URLSearchParams(window.location.search);
+  const searchQuery = searchParams.get('search') || '';
 
   const { data: categories = [], isLoading: categoriesLoading } = useQuery<Category[]>({
     queryKey: ['/api/categories'],
   });
 
   const { data: products = [], isLoading: productsLoading } = useQuery<Product[]>({
-    queryKey: categorySlug ? ['/api/products', { category: categorySlug }] : ['/api/products'],
+    queryKey: categorySlug 
+      ? ['/api/products', { category: categorySlug, search: searchQuery }] 
+      : ['/api/products', { search: searchQuery }],
   });
 
   const currentCategory = categories.find(cat => cat.slug === categorySlug);
-  const pageTitle = currentCategory?.slug === 'stationery' ? 'Pokémom Stationery' : (currentCategory?.name || 'All Products');
-  const pageDescription = currentCategory?.description || 'Discover our complete collection of Pokémom products';
+  
+  // Update page title based on search or category
+  let pageTitle = 'All Products';
+  let pageDescription = 'Discover our complete collection of Pokémom products';
+  
+  if (searchQuery) {
+    pageTitle = `Search Results for "${searchQuery}"`;
+    pageDescription = `Search results for "${searchQuery}" - Find your perfect Pokémon mystery boxes and accessories`;
+  } else if (currentCategory) {
+    pageTitle = currentCategory.slug === 'stationery' ? 'Pokémom Stationery' : currentCategory.name;
+    pageDescription = currentCategory.description || `Browse our ${currentCategory.name} collection`;
+  }
 
   if (categoriesLoading || productsLoading) {
     return (
@@ -53,6 +69,18 @@ export default function Products() {
             {pageTitle}
           </h1>
         </div>
+
+        {/* Search Results Info */}
+        {searchQuery && (
+          <div className="mb-8 p-4 bg-white rounded-xl shadow-sm border border-gray-200">
+            <p className="text-gray-600">
+              {products.length > 0 
+                ? `Found ${products.length} result${products.length === 1 ? '' : 's'} for "${searchQuery}"`
+                : `No products found for "${searchQuery}". Try a different search term.`
+              }
+            </p>
+          </div>
+        )}
 
         {/* Category Filter Buttons */}
         <div className="flex flex-wrap justify-center gap-2 sm:gap-4 mb-8 sm:mb-12 px-2">

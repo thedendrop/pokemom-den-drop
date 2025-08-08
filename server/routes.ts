@@ -30,7 +30,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Products
   app.get("/api/products", async (req, res) => {
     try {
-      const { category, featured } = req.query;
+      const { category, featured, search } = req.query;
       
       let products;
       if (featured === "true") {
@@ -43,6 +43,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         products = await storage.getProductsByCategory(categoryData.id);
       } else {
         products = await storage.getProducts();
+      }
+
+      // Apply search filter if provided
+      if (search && typeof search === 'string') {
+        const searchTerm = search.toLowerCase().trim();
+        products = products.filter(product => 
+          product.name.toLowerCase().includes(searchTerm) ||
+          (product.description && product.description.toLowerCase().includes(searchTerm)) ||
+          (product.tags && Array.isArray(product.tags) && product.tags.some(tag => tag.toLowerCase().includes(searchTerm)))
+        );
       }
       
       res.json(products);

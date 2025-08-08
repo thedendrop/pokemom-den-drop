@@ -25,6 +25,19 @@ export default function Header() {
 
   const cartItemCount = getCartItemCount();
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      window.location.href = `/products?search=${encodeURIComponent(searchQuery.trim())}`;
+    }
+  };
+
+  const handleSearchInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      handleSearch(e);
+    }
+  };
+
   // Fetch categories dynamically from your Shopify store
   const { data: categories = [] } = useQuery<Category[]>({
     queryKey: ['/api/categories'],
@@ -56,16 +69,24 @@ export default function Header() {
 
           {/* Search Bar - Desktop */}
           <div className="hidden md:flex flex-1 max-w-lg mx-8">
-            <div className="relative w-full">
+            <form onSubmit={handleSearch} className="relative w-full">
               <Input
                 type="text"
                 placeholder="Search for mystery boxes, toys..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-full focus:ring-2 focus:ring-pokemom-purple focus:border-transparent"
+                onKeyDown={handleSearchInput}
+                className="w-full pl-10 pr-12 py-2 border border-gray-300 rounded-full focus:ring-2 focus:ring-pokemom-purple focus:border-transparent"
               />
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-            </div>
+              <Button
+                type="submit"
+                size="sm"
+                className="absolute right-1 top-1/2 transform -translate-y-1/2 bg-pokemom-purple hover:bg-purple-700 text-white rounded-full p-1.5 h-8 w-8"
+              >
+                <Search className="h-3 w-3" />
+              </Button>
+            </form>
           </div>
 
           {/* Navigation & Cart */}
@@ -111,16 +132,24 @@ export default function Header() {
                 </SheetHeader>
                 <div className="mt-6 space-y-4">
                   {/* Mobile Search */}
-                  <div className="relative">
+                  <form onSubmit={handleSearch} className="relative">
                     <Input
                       type="text"
                       placeholder="Search products..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-10"
+                      onKeyDown={handleSearchInput}
+                      className="w-full pl-10 pr-12"
                     />
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                  </div>
+                    <Button
+                      type="submit"
+                      size="sm"
+                      className="absolute right-1 top-1/2 transform -translate-y-1/2 bg-pokemom-purple hover:bg-purple-700 text-white rounded-full p-1.5 h-8 w-8"
+                    >
+                      <Search className="h-3 w-3" />
+                    </Button>
+                  </form>
 
                   {/* Mobile Navigation */}
                   <nav className="space-y-3">
