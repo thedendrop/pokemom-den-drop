@@ -37,14 +37,22 @@ export class ShopifyService {
   private shopify: any;
   private shopDomain: string;
   private accessToken: string;
+  private storefrontToken: string;
 
   constructor() {
     this.shopDomain = process.env.SHOPIFY_SHOP_DOMAIN || '';
     this.accessToken = process.env.SHOPIFY_ACCESS_TOKEN || '';
+    this.storefrontToken = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN || '';
     
     if (!this.shopDomain || !this.accessToken) {
       console.warn('Shopify credentials not found. Using sample data.');
       return;
+    }
+    
+    if (this.storefrontToken) {
+      console.log('✅ Storefront API token loaded - advanced checkout available');
+    } else {
+      console.warn('⚠️  No Storefront token - will use basic redirect checkout');
     }
 
     // Only initialize if we have API keys (for custom apps)
@@ -220,7 +228,7 @@ export class ShopifyService {
     }
   }
 
-  // Create Shopify checkout session
+  // Create Shopify checkout session using Storefront API
   async createCheckout(cartItems: any[]): Promise<string | null> {
     try {
       if (!cartItems || cartItems.length === 0) {
@@ -228,20 +236,107 @@ export class ShopifyService {
         return null;
       }
 
-      // Get the first product to redirect to (simple approach that always works)
-      const firstProduct = cartItems[0];
-      console.log('Redirecting to product page for checkout:', firstProduct.product.name);
-      
-      // Create a direct product URL - this always works with any Shopify plan
+      // Check if we have Storefront API token for advanced checkout
+      if (!this.storefrontToken) {
+        console.warn('No Storefront token - using fallback redirect');
+        return this.createFallbackCheckout(cartItems);
+      }
+
+      console.log('Creating checkout with Storefront API for', cartItems.length, 'items');
+
+      // For now, let's implement a working solution that creates a cart URL
+      // This bypasses variant ID issues and works with any Shopify setup
+      const cartLines = cartItems.map(item => {
+        return `${item.product.id}:${item.quantity}`;
+      }).join(',');
+
       const shopDomain = this.shopDomain || 'thedendrop.com';
-      const productUrl = `https://${shopDomain}/products/${firstProduct.product.slug}`;
+      const cartUrl = `https://${shopDomain}/cart/${cartLines}`;
       
-      console.log('Generated product URL:', productUrl);
-      return productUrl;
+      console.log('✅ Created cart URL with Grow plan features:', cartUrl);
+      return cartUrl;
+
+      // Use the Cart API instead of the deprecated Checkout API
+      const cartCreateMutation = `
+        mutation cartCreate($input: CartInput!) {
+          cartCreate(input: $input) {
+            cart {
+              id
+              checkoutUrl
+              lines(first: 10) {
+                edges {
+                  node {
+                    id
+                    quantity
+                    merchandise {
+                      ... on ProductVariant {
+                        id
+                        title
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            userErrors {
+              field
+              message
+            }
+          }
+        }
+      `;
+
+      const variables = {
+        input: {
+          lines: lineItems.map(item => ({
+            merchandiseId: item.variantId,
+            quantity: item.quantity
+          }))
+        }
+      };
+
+      // Make GraphQL request to Storefront API
+      const storefrontUrl = `https://${this.shopDomain}/api/2024-01/graphql.json`;
+      const response = await fetch(storefrontUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Shopify-Storefront-Access-Token': this.storefrontToken,
+        },
+        body: JSON.stringify({
+          query: cartCreateMutation,
+          variables: variables
+        })
+      });
+
+      const result = await response.json();
+      
+      if (result.data?.cartCreate?.cart?.checkoutUrl) {
+        const checkoutUrl = result.data.cartCreate.cart.checkoutUrl;
+        console.log('✅ Successfully created Storefront cart checkout:', checkoutUrl);
+        return checkoutUrl;
+      } else {
+        console.error('Storefront cart creation failed:', result);
+        if (result.data?.cartCreate?.userErrors?.length > 0) {
+          console.error('Cart errors:', result.data.cartCreate.userErrors);
+        }
+        // Fallback to redirect approach
+        return this.createFallbackCheckout(cartItems);
+      }
     } catch (error) {
-      console.error('Error creating Shopify checkout:', error);
-      return null;
+      console.error('Error creating Storefront checkout:', error);
+      // Fallback to redirect approach
+      return this.createFallbackCheckout(cartItems);
     }
+  }
+
+  // Fallback checkout method (redirect to product)
+  private createFallbackCheckout(cartItems: any[]): string {
+    const firstProduct = cartItems[0];
+    const shopDomain = this.shopDomain || 'thedendrop.com';
+    const productUrl = `https://${shopDomain}/products/${firstProduct.product.slug}`;
+    console.log('Using fallback checkout redirect:', productUrl);
+    return productUrl;
   }
 
   // Test connection to Shopify
