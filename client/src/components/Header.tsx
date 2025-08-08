@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useCart } from '@/contexts/CartContext';
 import { Badge } from '@/components/ui/badge';
+import { useQuery } from '@tanstack/react-query';
+import { Category } from '@shared/schema';
 import {
   Sheet,
   SheetContent,
@@ -21,12 +23,16 @@ export default function Header() {
 
   const cartItemCount = getCartItemCount();
 
-  const navItems = [
-    { name: 'Mystery Boxes', href: '/products/mystery-boxes' },
-    { name: 'Accessories', href: '/products/accessories-toys' },
-    { name: 'Birthday Bags', href: '/products/birthday-bags' },
-    { name: 'Stationery', href: '/products/stationery' },
-  ];
+  // Fetch categories dynamically from your Shopify store
+  const { data: categories = [] } = useQuery<Category[]>({
+    queryKey: ['/api/categories'],
+  });
+
+  // Create navigation items from your real Shopify categories
+  const navItems = categories.map(category => ({
+    name: category.name,
+    href: `/products/${category.slug}`
+  }));
 
   return (
     <header className="bg-white shadow-lg sticky top-0 z-50">

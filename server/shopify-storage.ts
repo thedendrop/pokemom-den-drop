@@ -89,9 +89,8 @@ export class ShopifyStorage implements IStorage {
       categories.forEach(cat => this.categories.set(cat.id, cat));
       console.log(`📦 Loaded ${categories.length} categories from Shopify`);
 
-      // Load products
-      const shopifyProducts = await shopifyService.getProducts();
-      const products = shopifyProducts.map(prod => shopifyService.convertProduct(prod, categories));
+      // Load products with proper collection associations
+      const products = await shopifyService.getProductsWithCollections();
       
       products.forEach(prod => this.products.set(prod.id, prod));
       console.log(`🛍️ Loaded ${products.length} products from Shopify`);

@@ -92,6 +92,16 @@ export class ShopifyService {
     }
   }
 
+  async getProductsInCollection(collectionId: string): Promise<string[]> {
+    try {
+      const response = await this.makeRequest(`collections/${collectionId}/products.json?limit=250&fields=id`);
+      return (response.products || []).map((p: any) => p.id.toString());
+    } catch (error) {
+      console.error(`Error fetching products for collection ${collectionId}:`, error);
+      return [];
+    }
+  }
+
   async getCollections(): Promise<ShopifyCollection[]> {
     try {
       const response = await this.makeRequest('custom_collections.json');
@@ -103,25 +113,19 @@ export class ShopifyService {
   }
 
   // Convert Shopify product to our internal format
-  convertProduct(shopifyProduct: ShopifyProduct, categories: any[]): any {
+  convertProduct(shopifyProduct: ShopifyProduct, categoryId: string | null = null): any {
     const variant = shopifyProduct.variants[0]; // Use first variant
     const mainImage = shopifyProduct.images[0];
-    
-    // Find category by product type
-    const category = categories.find(cat => 
-      cat.name.toLowerCase().includes(shopifyProduct.product_type.toLowerCase()) ||
-      shopifyProduct.product_type.toLowerCase().includes(cat.name.toLowerCase())
-    );
 
     return {
-      id: shopifyProduct.id,
+      id: shopifyProduct.id.toString(),
       name: shopifyProduct.title,
       slug: shopifyProduct.handle,
       description: shopifyProduct.body_html?.replace(/<[^>]*>/g, '') || '', // Strip HTML
       price: variant?.price || '0.00',
       originalPrice: variant?.compare_at_price || null,
       imageUrl: mainImage?.src || '',
-      categoryId: category?.id || null,
+      categoryId: categoryId,
       inStock: (variant?.inventory_quantity || 0) > 0,
       rating: "5.0", // Default rating since Shopify doesn't have reviews by default
       reviewCount: 0,
@@ -135,12 +139,56 @@ export class ShopifyService {
   // Convert Shopify collection to our internal format
   convertCollection(shopifyCollection: ShopifyCollection): any {
     return {
-      id: shopifyCollection.id,
+      id: shopifyCollection.id.toString(),
       name: shopifyCollection.title,
       slug: shopifyCollection.handle,
       description: shopifyCollection.body_html?.replace(/<[^>]*>/g, '') || '',
       imageUrl: shopifyCollection.image?.src || ''
     };
+  }
+
+  // Get products with their proper collection associations
+  async getProductsWithCollections(): Promise<any[]> {
+    try {
+      const [products, collections] = await Promise.all([
+        this.getProducts(),
+        this.getCollections()
+      ]);
+
+      const productsWithCategories: any[] = [];
+
+      // For each collection, get its products and associate them
+      for (const collection of collections) {
+        const productIds = await this.getProductsInCollection(collection.id);
+        
+        // Find products that belong to this collection
+        const collectionProducts = products.filter(product => 
+          productIds.includes(product.id.toString())
+        );
+
+        // Convert products with proper category association
+        collectionProducts.forEach(product => {
+          const convertedProduct = this.convertProduct(product, collection.id.toString());
+          productsWithCategories.push(convertedProduct);
+        });
+      }
+
+      // Also add products that aren't in any collection
+      const assignedProductIds = new Set(productsWithCategories.map(p => p.id));
+      const unassignedProducts = products.filter(product => 
+        !assignedProductIds.has(product.id.toString())
+      );
+
+      unassignedProducts.forEach(product => {
+        const convertedProduct = this.convertProduct(product, null);
+        productsWithCategories.push(convertedProduct);
+      });
+
+      return productsWithCategories;
+    } catch (error) {
+      console.error('Error getting products with collections:', error);
+      return [];
+    }
   }
 
   // Test connection to Shopify

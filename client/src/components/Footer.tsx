@@ -1,8 +1,15 @@
 import { Link } from 'wouter';
 import { Gift, Facebook, Instagram, Twitter } from 'lucide-react';
 import { SiTiktok } from 'react-icons/si';
+import { useQuery } from '@tanstack/react-query';
+import { Category } from '@shared/schema';
 
 export default function Footer() {
+  // Fetch categories dynamically from your Shopify store
+  const { data: categories = [] } = useQuery<Category[]>({
+    queryKey: ['/api/categories'],
+  });
+
   return (
     <footer className="bg-gray-900 text-white py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -41,26 +48,13 @@ export default function Footer() {
           <div>
             <h5 className="font-poppins font-bold text-lg mb-6">Quick Links</h5>
             <ul className="space-y-3">
-              <li>
-                <Link href="/products/mystery-boxes" className="text-gray-300 hover:text-white transition-colors">
-                  Mystery Boxes
-                </Link>
-              </li>
-              <li>
-                <Link href="/products/accessories-toys" className="text-gray-300 hover:text-white transition-colors">
-                  Accessories & Toys
-                </Link>
-              </li>
-              <li>
-                <Link href="/products/birthday-bags" className="text-gray-300 hover:text-white transition-colors">
-                  Birthday Bags
-                </Link>
-              </li>
-              <li>
-                <Link href="/products/stationery" className="text-gray-300 hover:text-white transition-colors">
-                  Stationery
-                </Link>
-              </li>
+              {categories.map((category) => (
+                <li key={category.id}>
+                  <Link href={`/products/${category.slug}`} className="text-gray-300 hover:text-white transition-colors">
+                    {category.name}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <a href="#" className="text-gray-300 hover:text-white transition-colors">
                   About Us
