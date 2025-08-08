@@ -53,7 +53,12 @@ export default function HeroSection() {
               <img
                 src={_20250806_193834__1_}
                 alt="Pokemom Den Mystery Boxes and Collectibles"
-                className="rounded-xl w-full h-auto object-cover max-h-[400px] shadow-lg"
+                className="rounded-xl w-full h-auto object-contain max-h-[450px] shadow-lg"
+                style={{
+                  imageRendering: 'crisp-edges' as const,
+                  filter: 'contrast(1.1) saturate(1.1) brightness(1.05)',
+                }}
+                loading="eager"
               />
               
               {/* Decorative elements matching your brand */}
