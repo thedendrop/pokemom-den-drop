@@ -31,7 +31,13 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Card className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
       <div className="relative">
-        
+        <Link href={`/product/${product.slug}`}>
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        </Link>
         {badgeInfo && (
           <Badge className={`absolute top-4 left-4 ${badgeInfo.color} text-white px-3 py-1 rounded-full text-sm font-bold`}>
             {badgeInfo.text}
