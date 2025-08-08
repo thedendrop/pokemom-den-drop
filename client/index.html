@@ -82,6 +82,26 @@
     <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
     <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js"></script>
     
+    <!-- Lucky Orange Tracking Code will be loaded dynamically -->
+    <script type='text/javascript'>
+      // Load Lucky Orange dynamically with site ID from environment
+      fetch('/api/config/lucky-orange')
+        .then(response => response.json())
+        .then(config => {
+          if (config.siteId) {
+            window.__lo_site_id = config.siteId;
+            
+            var wa = document.createElement('script'); 
+            wa.type = 'text/javascript'; 
+            wa.async = true;
+            wa.src = 'https://d10lpsik1i8c69.cloudfront.net/w.js';
+            var s = document.getElementsByTagName('script')[0]; 
+            s.parentNode.insertBefore(wa, s);
+          }
+        })
+        .catch(err => console.log('Lucky Orange not configured'));
+    </script>
+
     <!-- Google Analytics (replace with your tracking ID) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=GA_TRACKING_ID"></script>
     <script>

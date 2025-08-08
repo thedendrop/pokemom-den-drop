@@ -158,6 +158,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Lucky Orange configuration endpoint
+  app.get("/api/config/lucky-orange", async (req, res) => {
+    try {
+      res.json({
+        siteId: process.env.LUCKY_ORANGE_SITE_ID || null
+      });
+    } catch (error) {
+      res.status(500).json({ siteId: null });
+    }
+  });
+
   // Shopify connection status
   app.get("/api/shopify/status", async (req, res) => {
     try {
