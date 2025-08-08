@@ -8,7 +8,7 @@ import Newsletter from '@/components/Newsletter';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 
-import ownerPhoto from "@assets/20250806_193834 (1).jpg";
+import ownerPhoto from "@assets/494675124_3919258244886630_1586065810209003273_n_1754671785947.jpg";
 
 export default function Home() {
   const { data: categories = [], isLoading: categoriesLoading } = useQuery<Category[]>({
