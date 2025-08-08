@@ -62,24 +62,41 @@ export class ShopifyService {
     }
   }
 
-  private async makeRequest(endpoint: string) {
+  private async makeRequest(endpoint: string, retries = 3): Promise<any> {
     if (!this.shopDomain || !this.accessToken) {
       throw new Error('Shopify credentials not configured');
     }
 
     const url = `https://${this.shopDomain}/admin/api/2023-07/${endpoint}`;
-    const response = await fetch(url, {
-      headers: {
-        'X-Shopify-Access-Token': this.accessToken,
-        'Content-Type': 'application/json',
-      },
-    });
+    
+    for (let i = 0; i < retries; i++) {
+      try {
+        const response = await fetch(url, {
+          headers: {
+            'X-Shopify-Access-Token': this.accessToken,
+            'Content-Type': 'application/json',
+          },
+        });
 
-    if (!response.ok) {
-      throw new Error(`Shopify API error: ${response.status} ${response.statusText}`);
+        if (response.status === 429) {
+          // Rate limited, wait and retry
+          const delay = Math.pow(2, i) * 1000; // Exponential backoff
+          console.log(`Rate limited, waiting ${delay}ms before retry ${i + 1}`);
+          await new Promise(resolve => setTimeout(resolve, delay));
+          continue;
+        }
+
+        if (!response.ok) {
+          throw new Error(`Shopify API error: ${response.status} ${response.statusText}`);
+        }
+
+        return await response.json();
+      } catch (error) {
+        if (i === retries - 1) throw error;
+        // Wait before retry
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      }
     }
-
-    return await response.json();
   }
 
   async getProducts(): Promise<ShopifyProduct[]> {
@@ -147,7 +164,7 @@ export class ShopifyService {
     };
   }
 
-  // Get products with their proper collection associations
+  // Simplified approach: get products and associate with collections based on product_type
   async getProductsWithCollections(): Promise<any[]> {
     try {
       const [products, collections] = await Promise.all([
@@ -155,32 +172,37 @@ export class ShopifyService {
         this.getCollections()
       ]);
 
+      console.log(`Processing ${products.length} products with ${collections.length} collections`);
+
       const productsWithCategories: any[] = [];
 
-      // For each collection, get its products and associate them
-      for (const collection of collections) {
-        const productIds = await this.getProductsInCollection(collection.id);
+      // Associate products with collections based on product_type or title matching
+      products.forEach(product => {
+        let matchedCollectionId = null;
         
-        // Find products that belong to this collection
-        const collectionProducts = products.filter(product => 
-          productIds.includes(product.id.toString())
-        );
-
-        // Convert products with proper category association
-        collectionProducts.forEach(product => {
-          const convertedProduct = this.convertProduct(product, collection.id.toString());
-          productsWithCategories.push(convertedProduct);
-        });
-      }
-
-      // Also add products that aren't in any collection
-      const assignedProductIds = new Set(productsWithCategories.map(p => p.id));
-      const unassignedProducts = products.filter(product => 
-        !assignedProductIds.has(product.id.toString())
-      );
-
-      unassignedProducts.forEach(product => {
-        const convertedProduct = this.convertProduct(product, null);
+        // Try to match by product type or title keywords
+        const productType = product.product_type?.toLowerCase() || '';
+        const productTitle = product.title?.toLowerCase() || '';
+        
+        for (const collection of collections) {
+          const collectionName = collection.title.toLowerCase();
+          
+          // Match by keywords
+          if (
+            (collectionName.includes('mystery') && (productTitle.includes('mystery') || productType.includes('mystery'))) ||
+            (collectionName.includes('accessories') && (productTitle.includes('accessories') || productType.includes('accessories'))) ||
+            (collectionName.includes('toys') && (productTitle.includes('toy') || productType.includes('toy'))) ||
+            (collectionName.includes('plush') && (productTitle.includes('plush') || productType.includes('plush'))) ||
+            (collectionName.includes('stationery') && (productTitle.includes('stationery') || productType.includes('stationery'))) ||
+            (collectionName.includes('goodie') && (productTitle.includes('goodie') || productType.includes('goodie'))) ||
+            (collectionName.includes('birthday') && (productTitle.includes('birthday') || productType.includes('birthday')))
+          ) {
+            matchedCollectionId = collection.id.toString();
+            break;
+          }
+        }
+        
+        const convertedProduct = this.convertProduct(product, matchedCollectionId);
         productsWithCategories.push(convertedProduct);
       });
 
