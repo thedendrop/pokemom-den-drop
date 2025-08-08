@@ -49,18 +49,25 @@ export default function HeroSection() {
           </div>
           
           <div className="relative">
-            <img
-              src={_20250806_193834__1_}
-              alt="Colorful gift boxes and toys"
-              className="rounded-2xl shadow-2xl w-full h-auto transform hover:scale-105 transition-transform duration-300"
-            />
-            
-            {/* Floating elements for extra visual appeal */}
-            <div className="absolute -top-4 -right-4 bg-pokemon-amber text-white px-4 py-2 rounded-full font-bold text-sm transform rotate-12 shadow-lg">
-              NEW!
-            </div>
-            <div className="absolute -bottom-4 -left-4 bg-pokemon-emerald text-white px-4 py-2 rounded-full font-bold text-sm transform -rotate-12 shadow-lg">
-              Ages 5-10
+            <div className="bg-gradient-to-br from-pokemon-purple/10 to-pokemon-pink/10 rounded-2xl p-8 border-2 border-pokemon-purple/20">
+              <img
+                src={_20250806_193834__1_}
+                alt="Pokemom Den Mystery Boxes and Collectibles"
+                className="rounded-xl w-full h-auto object-cover max-h-[400px] shadow-lg"
+              />
+              
+              {/* Decorative elements matching your brand */}
+              <div className="absolute -top-3 -right-3 w-12 h-12 bg-gradient-to-br from-pokemon-purple to-pokemon-pink rounded-full flex items-center justify-center shadow-lg animate-pulse">
+                <span className="text-white text-xl">✨</span>
+              </div>
+              <div className="absolute -bottom-3 -left-3 w-12 h-12 bg-gradient-to-br from-pokemon-amber to-pokemon-emerald rounded-full flex items-center justify-center shadow-lg animate-bounce">
+                <span className="text-white text-xl">🎁</span>
+              </div>
+              
+              {/* Badge overlay */}
+              <div className="absolute top-4 left-4 bg-pokemon-purple text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                Featured Collection
+              </div>
             </div>
           </div>
         </div>
