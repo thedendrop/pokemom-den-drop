@@ -1,5 +1,5 @@
 import { Link } from 'wouter';
-import { Gift, Facebook, Instagram, Twitter } from 'lucide-react';
+import { Gift, Facebook, Instagram } from 'lucide-react';
 import { SiTiktok } from 'react-icons/si';
 import { useQuery } from '@tanstack/react-query';
 import { Category } from '@shared/schema';
@@ -38,9 +38,6 @@ export default function Footer() {
               </a>
               <a href="#" className="text-gray-400 hover:text-pokemom-purple transition-colors">
                 <Instagram className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-pokemom-purple transition-colors">
-                <Twitter className="h-5 w-5" />
               </a>
               <a href="#" className="text-gray-400 hover:text-pokemom-purple transition-colors">
                 <SiTiktok className="h-5 w-5" />
