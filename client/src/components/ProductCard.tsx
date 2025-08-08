@@ -48,15 +48,15 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
       </div>
 
-      <CardContent className="p-6">
+      <CardContent className="p-4 sm:p-6">
         <Link href={`/product/${product.slug}`}>
-          <h4 className="font-poppins font-bold text-lg text-gray-900 mb-2 hover:text-pokemom-purple transition-colors">
+          <h4 className="font-poppins font-bold text-base sm:text-lg text-gray-900 mb-2 hover:text-pokemom-purple transition-colors line-clamp-2">
             {product.name}
           </h4>
         </Link>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
-            <span className="text-2xl font-bold text-pokemom-purple">
+            <span className="text-xl sm:text-2xl font-bold text-pokemom-purple">
               ${product.price}
             </span>
             {product.originalPrice && (
@@ -76,11 +76,11 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
       </CardContent>
 
-      <CardFooter className="p-6 pt-0">
+      <CardFooter className="p-4 sm:p-6 pt-0">
         <Button
           onClick={handleAddToCart}
           disabled={isAddingToCart || !product.inStock}
-          className="w-full bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+          className="mobile-touch-target w-full bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none text-sm sm:text-base"
         >
           {!product.inStock ? 'Out of Stock' : 'Add to Cart'}
         </Button>

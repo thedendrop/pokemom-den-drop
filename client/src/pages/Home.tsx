@@ -48,14 +48,14 @@ export default function Home() {
       <HeroSection />
 
       {/* About Us Section */}
-      <section className="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
+      <section className="mobile-section-padding sm:py-16 bg-gradient-to-br from-purple-50 to-pink-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center mb-12">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-8 sm:mb-12">
             <div>
-              <h2 className="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-6">
+              <h2 className="font-poppins font-bold text-2xl sm:text-3xl md:text-4xl text-gray-900 mb-4 sm:mb-6">
                 About <span className="text-pokemom-purple">The Pokemom Den</span>
               </h2>
-              <p className="text-lg text-gray-600 leading-relaxed">
+              <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
                 Welcome to The Pokemom Den, where every package is crafted with love for young Pokémon trainers! 
                 We specialize in creating magical moments through carefully curated mystery boxes, accessories, and 
                 collectibles that spark imagination and joy. Our mission is to bring the wonder of Pokémon adventures 
@@ -71,36 +71,36 @@ export default function Home() {
             </div>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-8 text-center">
-            <div className="bg-white rounded-2xl p-6 shadow-lg">
-              <div className="w-16 h-16 bg-gradient-to-br from-pokemom-purple to-pokemom-pink rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">🎁</span>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 mobile-card-spacing md:gap-8 text-center">
+            <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-lg">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-pokemom-purple to-pokemom-pink rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                <span className="text-xl sm:text-2xl">🎁</span>
               </div>
-              <h3 className="font-bold text-lg text-gray-900 mb-2">Curated with Care</h3>
-              <p className="text-gray-600">Every mystery box is thoughtfully assembled with premium items and exclusive surprises.</p>
+              <h3 className="font-bold text-base sm:text-lg text-gray-900 mb-2">Curated with Care</h3>
+              <p className="text-sm sm:text-base text-gray-600">Every mystery box is thoughtfully assembled with premium items and exclusive surprises.</p>
             </div>
             
-            <div className="bg-white rounded-2xl p-6 shadow-lg">
-              <div className="w-16 h-16 bg-gradient-to-br from-pokemom-purple to-pokemom-pink rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">✨</span>
+            <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-lg">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-pokemom-purple to-pokemom-pink rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                <span className="text-xl sm:text-2xl">✨</span>
               </div>
-              <h3 className="font-bold text-lg text-gray-900 mb-2">Magic in Every Box</h3>
-              <p className="text-gray-600">We believe in creating moments of pure joy and excitement for every young trainer.</p>
+              <h3 className="font-bold text-base sm:text-lg text-gray-900 mb-2">Magic in Every Box</h3>
+              <p className="text-sm sm:text-base text-gray-600">We believe in creating moments of pure joy and excitement for every young trainer.</p>
             </div>
             
-            <div className="bg-white rounded-2xl p-6 shadow-lg">
-              <div className="w-16 h-16 bg-gradient-to-br from-pokemom-purple to-pokemom-pink rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">💝</span>
+            <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-lg sm:col-span-2 lg:col-span-1">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-pokemom-purple to-pokemom-pink rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                <span className="text-xl sm:text-2xl">💝</span>
               </div>
-              <h3 className="font-bold text-lg text-gray-900 mb-2">Family-First Approach</h3>
-              <p className="text-gray-600">Built by parents for parents, we understand what makes kids smile and families happy.</p>
+              <h3 className="font-bold text-base sm:text-lg text-gray-900 mb-2">Family-First Approach</h3>
+              <p className="text-sm sm:text-base text-gray-600">Built by parents for parents, we understand what makes kids smile and families happy.</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Den Drop Coming Soon Section */}
-      <section className="py-16 bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 relative overflow-hidden">
+      <section className="mobile-section-padding sm:py-16 bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 relative overflow-hidden">
         {/* Decorative sparkles */}
         <div className="absolute top-10 left-10 w-4 h-4 bg-yellow-300 rounded-full opacity-60 animate-pulse"></div>
         <div className="absolute top-32 right-20 w-3 h-3 bg-pink-300 rounded-full opacity-60 animate-pulse delay-1000"></div>
@@ -112,10 +112,10 @@ export default function Home() {
             <div className="inline-block bg-gradient-to-r from-pink-500 to-purple-500 text-white px-6 py-2 rounded-full text-sm font-semibold mb-6 shadow-lg">
               ✨ Coming Soon ✨
             </div>
-            <h2 className="font-poppins font-bold text-4xl md:text-5xl text-gray-900 mb-6">
+            <h2 className="font-poppins font-bold text-2xl sm:text-4xl md:text-5xl text-gray-900 mb-4 sm:mb-6">
               Introducing <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500">Den Drop</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               The magical emotional wellness toolkit that helps kids understand their big feelings through collectible creatures and story-based adventures
             </p>
           </div>

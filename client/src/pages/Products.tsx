@@ -48,18 +48,17 @@ export default function Products() {
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
-        <div className="text-center mb-12">
-          <h1 className="font-poppins font-bold text-4xl md:text-5xl text-gray-900 mb-4">
+        <div className="text-center mb-8 sm:mb-12">
+          <h1 className="font-poppins font-bold text-2xl sm:text-4xl md:text-5xl text-gray-900 mb-4">
             {pageTitle}
           </h1>
-          
         </div>
 
         {/* Category Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-4 mb-8 sm:mb-12 px-2">
           <Button
             variant={!categorySlug ? "default" : "outline"}
-            className={`rounded-full px-6 py-2 font-semibold transition-colors ${
+            className={`mobile-touch-target rounded-full px-4 sm:px-6 py-2 font-semibold transition-colors text-sm sm:text-base ${
               !categorySlug 
                 ? "bg-pokemom-purple text-white hover:bg-purple-700" 
                 : "border-pokemom-purple text-pokemom-purple hover:bg-pokemom-purple hover:text-white"
@@ -72,7 +71,7 @@ export default function Products() {
             <Button
               key={category.id}
               variant={categorySlug === category.slug ? "default" : "outline"}
-              className={`rounded-full px-6 py-2 font-semibold transition-colors ${
+              className={`mobile-touch-target rounded-full px-4 sm:px-6 py-2 font-semibold transition-colors text-sm sm:text-base ${
                 categorySlug === category.slug 
                   ? "bg-pokemom-purple text-white hover:bg-purple-700" 
                   : "border-pokemom-purple text-pokemom-purple hover:bg-pokemom-purple hover:text-white"
@@ -101,7 +100,7 @@ export default function Products() {
             </Button>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-8">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

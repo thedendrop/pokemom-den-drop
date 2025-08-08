@@ -13,26 +13,26 @@ export default function HeroSection() {
         <div className="absolute top-32 right-20 w-16 h-16 bg-pokemom-emerald rounded-full opacity-20 animate-pulse-slow"></div>
         <div className="absolute bottom-20 left-32 w-24 h-24 bg-pokemom-pink rounded-full opacity-20 animate-bounce-gentle"></div>
       </div>
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-20">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="text-center lg:text-left">
-            <h2 className="font-poppins font-bold text-4xl md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-6">
+            <h2 className="font-poppins font-bold text-3xl mobile-hero-text md:text-5xl lg:text-6xl text-gray-900 leading-tight mb-4 sm:mb-6">
               Packed with{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-pokemom-purple to-pokemom-pink">
                 Surprises
               </span>{' '}
               for Every Young Trainer
             </h2>
-            <p className="text-lg md:text-xl text-gray-600 mb-8 leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl text-gray-600 mb-6 sm:mb-8 leading-relaxed">
               Unbox cards, collectibles, and school-ready gear in every mystery kit! Perfect for birthdays, rewards, or just because.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
               <Link href="/products/mystery-boxes">
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200"
+                  className="mobile-touch-target w-full sm:w-auto bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-200"
                 >
-                  <Gift className="mr-2 h-5 w-5" />
+                  <Gift className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
                   Shop Mystery Boxes
                 </Button>
               </Link>
@@ -40,7 +40,7 @@ export default function HeroSection() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-2 border-pokemom-purple text-pokemom-purple px-8 py-4 rounded-full font-semibold text-lg hover:bg-pokemom-purple hover:text-white transition-colors"
+                  className="mobile-touch-target w-full sm:w-auto border-2 border-pokemom-purple text-pokemom-purple px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg hover:bg-pokemom-purple hover:text-white transition-colors"
                 >
                   View Collections
                 </Button>
