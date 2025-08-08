@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 
 import ownerPhoto from "@assets/494675124_3919258244886630_1586065810209003273_n_1754671785947.jpg";
+import viridiaImage from "@assets/chibi pokemon.ps_1754672564917.png";
 
 export default function Home() {
   const { data: categories = [], isLoading: categoriesLoading } = useQuery<Category[]>({
@@ -87,6 +88,105 @@ export default function Home() {
               </div>
               <h3 className="font-bold text-lg text-gray-900 mb-2">Family-First Approach</h3>
               <p className="text-gray-600">Built by parents for parents, we understand what makes kids smile and families happy.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Den Drop Coming Soon Section */}
+      <section className="py-16 bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 relative overflow-hidden">
+        {/* Decorative sparkles */}
+        <div className="absolute top-10 left-10 w-4 h-4 bg-yellow-300 rounded-full opacity-60 animate-pulse"></div>
+        <div className="absolute top-32 right-20 w-3 h-3 bg-pink-300 rounded-full opacity-60 animate-pulse delay-1000"></div>
+        <div className="absolute bottom-20 left-32 w-2 h-2 bg-blue-300 rounded-full opacity-60 animate-pulse delay-2000"></div>
+        <div className="absolute bottom-40 right-10 w-5 h-5 bg-purple-300 rounded-full opacity-60 animate-pulse delay-500"></div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-12">
+            <div className="inline-block bg-gradient-to-r from-pink-500 to-purple-500 text-white px-6 py-2 rounded-full text-sm font-semibold mb-6 shadow-lg">
+              ✨ Coming Soon ✨
+            </div>
+            <h2 className="font-poppins font-bold text-4xl md:text-5xl text-gray-900 mb-6">
+              Introducing <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500">Den Drop</span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              The magical emotional wellness toolkit that helps kids understand their big feelings through collectible creatures and story-based adventures
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+            <div className="order-2 lg:order-1">
+              <div className="space-y-8">
+                <div className="flex items-start space-x-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-pink-400 to-purple-400 rounded-2xl flex items-center justify-center flex-shrink-0">
+                    <span className="text-2xl">💕</span>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">Emotional Growth Made Fun</h3>
+                    <p className="text-gray-600">Transform learning about feelings into an exciting collectible card adventure that kids actually want to play</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-emerald-400 rounded-2xl flex items-center justify-center flex-shrink-0">
+                    <span className="text-2xl">🌱</span>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">Parent-Child Connection</h3>
+                    <p className="text-gray-600">Guided activities that bring families together while building emotional intelligence and coping skills</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start space-x-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-2xl flex items-center justify-center flex-shrink-0">
+                    <span className="text-2xl">✨</span>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">Screen-Free Magic</h3>
+                    <p className="text-gray-600">Physical cards, story scrolls, and hands-on activities that encourage real-world emotional practice</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="order-1 lg:order-2 flex justify-center">
+              <div className="relative">
+                <div className="w-80 h-80 bg-gradient-to-br from-emerald-100 to-green-200 rounded-full flex items-center justify-center shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src={viridiaImage} 
+                    alt="Viridia, a Den Drop creature that teaches patience and resilience" 
+                    className="w-64 h-64 object-contain"
+                  />
+                </div>
+                <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-white rounded-2xl px-6 py-3 shadow-lg">
+                  <p className="text-center">
+                    <span className="text-lg font-bold text-gray-900">Meet Viridia</span>
+                    <br />
+                    <span className="text-sm text-gray-600">Nature • Growth • Patience</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Waitlist Signup */}
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="bg-white rounded-3xl shadow-xl p-8">
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Join the Den Drop Waitlist</h3>
+              <p className="text-gray-600 mb-6">Be the first to know when Den Drop launches and get exclusive early access to our starter sets!</p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input 
+                  type="email" 
+                  placeholder="Enter your email address"
+                  className="flex-1 px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent"
+                />
+                <button className="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-8 py-3 rounded-2xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200 whitespace-nowrap">
+                  Join Waitlist
+                </button>
+              </div>
+              
+              <p className="text-xs text-gray-500 mt-4">No spam, just updates on our emotional wellness journey for kids</p>
             </div>
           </div>
         </div>
