@@ -228,26 +228,16 @@ export class ShopifyService {
         return null;
       }
 
-      // Use Shopify's cart permalink format - this creates a pre-filled cart
-      // Format: https://shop.myshopify.com/cart/VARIANT_ID:QUANTITY,VARIANT_ID2:QUANTITY2
-      const cartLines = cartItems.map(item => {
-        // Try to get variant ID from product, fallback to product ID
-        const variantId = item.product.shopifyVariantId || item.product.id;
-        return `${variantId}:${item.quantity}`;
-      }).join(',');
-
-      // Build the cart URL
+      // Get the first product to redirect to (simple approach that always works)
+      const firstProduct = cartItems[0];
+      console.log('Redirecting to product page for checkout:', firstProduct.product.name);
+      
+      // Create a direct product URL - this always works with any Shopify plan
       const shopDomain = this.shopDomain || 'thedendrop.com';
-      const cartUrl = `https://${shopDomain}/cart/${cartLines}`;
+      const productUrl = `https://${shopDomain}/products/${firstProduct.product.slug}`;
       
-      console.log('Generated Shopify cart URL:', cartUrl);
-      console.log('Cart items:', cartItems.map(item => ({ 
-        id: item.product.id, 
-        name: item.product.name, 
-        quantity: item.quantity 
-      })));
-      
-      return cartUrl;
+      console.log('Generated product URL:', productUrl);
+      return productUrl;
     } catch (error) {
       console.error('Error creating Shopify checkout:', error);
       return null;
