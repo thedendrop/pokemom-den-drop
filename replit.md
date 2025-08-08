@@ -1,0 +1,84 @@
+# Overview
+
+The Den Drop is a full-stack e-commerce web application built for selling Pokémon-themed mystery boxes and accessories for children. The application features a modern, playful design with a complete shopping cart system, product catalog with categories, and customer testimonials. It's designed as a "Pokémom" brand targeting parents purchasing surprise items for young Pokémon trainers.
+
+# User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+# System Architecture
+
+## Frontend Architecture
+- **React 18** with TypeScript for the user interface
+- **Vite** as the build tool and development server
+- **Wouter** for client-side routing (lightweight React router alternative)
+- **TanStack Query** for server state management and caching
+- **Tailwind CSS** with custom design system using CSS variables
+- **shadcn/ui** component library built on Radix UI primitives
+- **Custom design tokens** for Pokémon-themed colors (purple, pink, amber, emerald)
+
+## Backend Architecture
+- **Express.js** server with TypeScript
+- **RESTful API** design with structured route handling
+- **Memory-based storage** with interface for easy database migration
+- **Session-based cart management** using localStorage-generated session IDs
+- **Middleware stack** for logging, JSON parsing, and error handling
+
+## Data Layer
+- **Drizzle ORM** configured for PostgreSQL with schema-first approach
+- **Database schema** includes categories, products, cart items, and testimonials
+- **Type-safe database operations** with Zod validation schemas
+- **Migration system** using Drizzle Kit
+
+## State Management
+- **React Context** for cart state management across components
+- **TanStack Query** for server state with automatic caching and refetching
+- **Local storage** for cart session persistence
+- **Optimistic updates** for cart operations with error handling
+
+## UI/UX Design System
+- **Component-driven architecture** with reusable UI components
+- **Responsive design** with mobile-first approach
+- **Custom CSS properties** for consistent theming and spacing
+- **Animation system** using Tailwind and custom CSS animations
+- **Accessibility** built-in through Radix UI primitives
+
+## Development Tools
+- **TypeScript** for type safety across frontend and backend
+- **ESLint/Prettier** for code quality and formatting
+- **Vite plugins** for development experience (error overlay, hot reload)
+- **Path aliases** for clean imports (@/, @shared/, @assets/)
+
+# External Dependencies
+
+## Database
+- **Neon Database** (PostgreSQL) via `@neondatabase/serverless`
+- **Drizzle ORM** for database operations and migrations
+- **PostgreSQL session store** via `connect-pg-simple`
+
+## UI Framework
+- **Radix UI** comprehensive set of accessible component primitives
+- **Tailwind CSS** for utility-first styling
+- **Lucide React** for consistent iconography
+- **React Icons** for additional icon sets (TikTok, etc.)
+
+## Development Platform
+- **Replit** hosting and development environment
+- **Replit-specific plugins** for enhanced development experience
+- **Custom Vite configuration** optimized for Replit deployment
+
+## Form and Validation
+- **React Hook Form** with Hookform Resolvers
+- **Zod** for runtime type validation and schema validation
+- **Drizzle Zod** for automatic schema generation from database models
+
+## Utility Libraries
+- **date-fns** for date manipulation and formatting
+- **clsx** and **class-variance-authority** for conditional CSS classes
+- **Embla Carousel** for image carousels and sliders
+- **cmdk** for command palette and search functionality
+
+## Build and Deployment
+- **esbuild** for server-side bundling in production
+- **PostCSS** with Autoprefixer for CSS processing
+- **TypeScript compiler** for type checking during development

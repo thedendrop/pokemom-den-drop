@@ -1,0 +1,153 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { insertCartItemSchema } from "@shared/schema";
+import { randomUUID } from "crypto";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Categories
+  app.get("/api/categories", async (req, res) => {
+    try {
+      const categories = await storage.getCategories();
+      res.json(categories);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch categories" });
+    }
+  });
+
+  app.get("/api/categories/:slug", async (req, res) => {
+    try {
+      const category = await storage.getCategoryBySlug(req.params.slug);
+      if (!category) {
+        return res.status(404).json({ message: "Category not found" });
+      }
+      res.json(category);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch category" });
+    }
+  });
+
+  // Products
+  app.get("/api/products", async (req, res) => {
+    try {
+      const { category, featured } = req.query;
+      
+      let products;
+      if (featured === "true") {
+        products = await storage.getFeaturedProducts();
+      } else if (category) {
+        const categoryData = await storage.getCategoryBySlug(category as string);
+        if (!categoryData) {
+          return res.status(404).json({ message: "Category not found" });
+        }
+        products = await storage.getProductsByCategory(categoryData.id);
+      } else {
+        products = await storage.getProducts();
+      }
+      
+      res.json(products);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch products" });
+    }
+  });
+
+  app.get("/api/products/:slug", async (req, res) => {
+    try {
+      const product = await storage.getProductBySlug(req.params.slug);
+      if (!product) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+      res.json(product);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch product" });
+    }
+  });
+
+  // Cart
+  app.get("/api/cart", async (req, res) => {
+    try {
+      const sessionId = req.query.sessionId as string || "default";
+      const cartItems = await storage.getCartItems(sessionId);
+      res.json(cartItems);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch cart items" });
+    }
+  });
+
+  app.post("/api/cart", async (req, res) => {
+    try {
+      const sessionId = req.body.sessionId || "default";
+      const cartItemData = insertCartItemSchema.parse({
+        ...req.body,
+        sessionId
+      });
+      
+      const cartItem = await storage.addToCart(cartItemData);
+      res.status(201).json(cartItem);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid cart item data" });
+    }
+  });
+
+  app.put("/api/cart/:id", async (req, res) => {
+    try {
+      const { quantity } = req.body;
+      const cartItem = await storage.updateCartItem(req.params.id, quantity);
+      if (!cartItem) {
+        return res.status(404).json({ message: "Cart item not found" });
+      }
+      res.json(cartItem);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update cart item" });
+    }
+  });
+
+  app.delete("/api/cart/:id", async (req, res) => {
+    try {
+      const success = await storage.removeFromCart(req.params.id);
+      if (!success) {
+        return res.status(404).json({ message: "Cart item not found" });
+      }
+      res.json({ message: "Item removed from cart" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to remove cart item" });
+    }
+  });
+
+  app.delete("/api/cart", async (req, res) => {
+    try {
+      const sessionId = req.query.sessionId as string || "default";
+      await storage.clearCart(sessionId);
+      res.json({ message: "Cart cleared" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to clear cart" });
+    }
+  });
+
+  // Testimonials
+  app.get("/api/testimonials", async (req, res) => {
+    try {
+      const testimonials = await storage.getTestimonials();
+      res.json(testimonials);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch testimonials" });
+    }
+  });
+
+  // Newsletter signup
+  app.post("/api/newsletter", async (req, res) => {
+    try {
+      const { email } = req.body;
+      if (!email || !email.includes("@")) {
+        return res.status(400).json({ message: "Valid email is required" });
+      }
+      // In a real app, this would integrate with an email service
+      res.json({ message: "Successfully subscribed to newsletter" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to subscribe to newsletter" });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
