@@ -54,7 +54,16 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 md:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
+          <Link 
+            href="/" 
+            className="flex items-center space-x-2"
+            onClick={(e) => {
+              console.log('Logo clicked - navigating to home');
+              // Force navigation without relying on browser cache
+              e.preventDefault();
+              window.location.href = '/';
+            }}
+          >
             <img 
               src={logo_copy} 
               alt="The Pokemom Den Logo" 
