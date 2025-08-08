@@ -21,7 +21,7 @@ export default function CategoryCard({ category, colorClass = "from-purple-50 to
       <h4 className="font-poppins font-bold text-xl text-gray-900 mb-2">
         {category.name}
       </h4>
-      <p className="text-gray-600 mb-4">{category.description}</p>
+      
       <Link href={`/products/${category.slug}`}>
         <Button
           variant="ghost"
