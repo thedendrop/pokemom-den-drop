@@ -48,9 +48,9 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Shop Categories */}
           <div>
-            <h5 className="font-poppins font-bold text-lg mb-6">Quick Links</h5>
+            <h5 className="font-poppins font-bold text-lg mb-6">Shop Categories</h5>
             <ul className="space-y-3">
               {categories.map((category) => (
                 <li key={category.id}>
@@ -59,18 +59,23 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">
-                  About Us
-                </a>
-              </li>
             </ul>
           </div>
 
-          {/* Customer Service */}
+          {/* Quick Links */}
           <div>
-            <h5 className="font-poppins font-bold text-lg mb-6">Customer Service</h5>
+            <h5 className="font-poppins font-bold text-lg mb-6">Quick Links</h5>
             <ul className="space-y-3">
+              <li>
+                <Link href="/" className="text-gray-300 hover:text-white transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/products" className="text-gray-300 hover:text-white transition-colors">
+                  Shop All
+                </Link>
+              </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-white transition-colors">
                   Contact Us
@@ -78,22 +83,22 @@ export default function Footer() {
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-white transition-colors">
-                  Shipping Info
+                  Shipping Policy
                 </a>
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-white transition-colors">
-                  Returns & Exchanges
+                  Refund Policy
                 </a>
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-white transition-colors">
-                  Size Guide
+                  Privacy Policy
                 </a>
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-white transition-colors">
-                  FAQ
+                  Terms Of Service
                 </a>
               </li>
             </ul>
@@ -125,10 +130,7 @@ export default function Footer() {
                 Privacy Policy
               </a>
               <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                Terms of Service
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                Cookie Policy
+                Terms Of Service
               </a>
             </div>
           </div>
