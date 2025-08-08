@@ -77,27 +77,27 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">
+                <a href="/pages/contact-us" className="text-gray-300 hover:text-white transition-colors">
                   Contact Us
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">
+                <a href="/pages/shipping-policy" className="text-gray-300 hover:text-white transition-colors">
                   Shipping Policy
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">
+                <a href="/pages/refund-policy" className="text-gray-300 hover:text-white transition-colors">
                   Refund Policy
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">
+                <a href="/pages/privacy-policy" className="text-gray-300 hover:text-white transition-colors">
                   Privacy Policy
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">
+                <a href="/pages/terms-of-service" className="text-gray-300 hover:text-white transition-colors">
                   Terms Of Service
                 </a>
               </li>
@@ -126,10 +126,10 @@ export default function Footer() {
               © 2024 The Pokemom Den. All rights reserved.
             </p>
             <div className="flex space-x-6 text-sm">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a href="/pages/privacy-policy" className="text-gray-400 hover:text-white transition-colors">
                 Privacy Policy
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a href="/pages/terms-of-service" className="text-gray-400 hover:text-white transition-colors">
                 Terms Of Service
               </a>
             </div>
