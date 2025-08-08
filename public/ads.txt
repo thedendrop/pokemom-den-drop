@@ -1,0 +1,8 @@
+# ads.txt file for The Pokémom Den
+# This file helps prevent ad fraud by allowing publishers to publicly declare 
+# which companies are authorized to sell their ad inventory
+# Add your authorized ad networks here when you start using advertising
+
+# Example format:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# Replace with your actual Google AdSense publisher ID if using Google ads

@@ -4,6 +4,8 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/contexts/CartContext";
+import { usePageTracking } from "@/hooks/usePageTracking";
+import CookieConsent from "@/components/CookieConsent";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
@@ -37,6 +39,9 @@ function Router() {
 }
 
 function App() {
+  // Track page views for analytics
+  usePageTracking();
+  
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
@@ -50,6 +55,7 @@ function App() {
             <Footer />
           </div>
           <Toaster />
+          <CookieConsent />
         </CartProvider>
       </TooltipProvider>
     </QueryClientProvider>

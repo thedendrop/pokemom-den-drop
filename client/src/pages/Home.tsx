@@ -5,6 +5,8 @@ import CategoryCard from '@/components/CategoryCard';
 import ProductCard from '@/components/ProductCard';
 import TestimonialCard from '@/components/TestimonialCard';
 import Newsletter from '@/components/Newsletter';
+import SEO from '@/components/SEO';
+import LoadingSpinner from '@/components/LoadingSpinner';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 
@@ -38,6 +40,11 @@ export default function Home() {
 
   return (
     <div>
+      <SEO 
+        title="Home"
+        description="Discover magical Pokémon mystery boxes and accessories at The Pokémom Den. Curated collections for young trainers with free shipping on orders over $50!"
+        keywords="pokemon mystery boxes, pokemon accessories, kids toys, pokemon collectibles, mystery boxes for kids, pokemon gifts, pokemom den"
+      />
       <HeroSection />
 
       {/* About Us Section */}
@@ -232,10 +239,8 @@ export default function Home() {
           </div>
 
           {categoriesLoading ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {Array.from({ length: 4 }, (_, i) => (
-                <div key={i} className="bg-gray-200 animate-pulse rounded-2xl h-80"></div>
-              ))}
+            <div className="flex justify-center items-center py-16">
+              <LoadingSpinner size="lg" />
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -275,10 +280,8 @@ export default function Home() {
           </div>
 
           {testimonialsLoading ? (
-            <div className="grid md:grid-cols-3 gap-8">
-              {Array.from({ length: 3 }, (_, i) => (
-                <div key={i} className="bg-gray-200 animate-pulse rounded-2xl h-64"></div>
-              ))}
+            <div className="flex justify-center items-center py-16">
+              <LoadingSpinner size="lg" />
             </div>
           ) : (
             <div className="grid md:grid-cols-3 gap-8">

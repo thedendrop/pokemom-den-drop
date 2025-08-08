@@ -1,0 +1,13 @@
+Contact: mailto:security@thedendrop.com
+Expires: 2025-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://your-domain.replit.app/.well-known/security.txt
+
+# Security Policy for The Pokémom Den
+# Please report security vulnerabilities responsibly
+
+# If you discover a security vulnerability, please:
+# 1. Email us at security@thedendrop.com
+# 2. Include details about the vulnerability
+# 3. Allow us 90 days to address the issue before public disclosure
+# 4. We appreciate responsible disclosure and will acknowledge your contribution

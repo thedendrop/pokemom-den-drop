@@ -1,8 +1,14 @@
 import { FileText, AlertTriangle, Scale, CreditCard } from 'lucide-react';
+import SEO from '@/components/SEO';
 
 export default function TermsOfService() {
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO 
+        title="Terms of Service"
+        description="Read The Pokémom Den's Terms of Service for ordering Pokémon mystery boxes and accessories. Learn about our policies and customer agreement."
+        keywords="terms of service, pokemom den terms, customer agreement, purchase policy"
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="bg-white rounded-lg shadow-sm p-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-4">Terms Of Service</h1>

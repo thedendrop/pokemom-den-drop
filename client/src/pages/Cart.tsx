@@ -5,6 +5,7 @@ import { Separator } from '@/components/ui/separator';
 import { Link } from 'wouter';
 import { Minus, Plus, Trash2, ArrowLeft, ShoppingBag } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import SEO from '@/components/SEO';
 
 export default function Cart() {
   const { 
@@ -23,6 +24,11 @@ export default function Cart() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50 py-16">
+        <SEO 
+          title="Shopping Cart"
+          description="Review your Pokémon mystery box and accessory selections. Complete your magical shopping experience at The Pokémom Den."
+          keywords="shopping cart, pokemon mystery box checkout, pokemom den cart"
+        />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="animate-pulse">
             <div className="h-8 bg-gray-200 rounded mb-8 w-1/4"></div>
@@ -40,6 +46,10 @@ export default function Cart() {
   if (cartItems.length === 0) {
     return (
       <div className="min-h-screen bg-gray-50 py-16">
+        <SEO 
+          title="Shopping Cart - Empty"
+          description="Your cart is empty. Explore our magical Pokémon mystery boxes and accessories to start your adventure!"
+        />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="mb-8">
             <ShoppingBag className="mx-auto h-24 w-24 text-gray-300 mb-4" />
@@ -65,6 +75,11 @@ export default function Cart() {
 
   return (
     <div className="min-h-screen bg-gray-50 py-16">
+      <SEO 
+        title={`Shopping Cart (${itemCount} items)`}
+        description={`Review your ${itemCount} selected Pokémon mystery box${itemCount > 1 ? 'es' : ''} and complete your magical shopping experience at The Pokémom Den.`}
+        keywords="shopping cart, pokemon mystery box checkout, pokemom den cart, review order"
+      />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">

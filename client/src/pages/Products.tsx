@@ -2,6 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'wouter';
 import { Product, Category } from '@shared/schema';
 import ProductCard from '@/components/ProductCard';
+import SEO from '@/components/SEO';
+import LoadingSpinner from '@/components/LoadingSpinner';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -24,16 +26,13 @@ export default function Products() {
   if (categoriesLoading || productsLoading) {
     return (
       <div className="min-h-screen bg-gray-50 py-16">
+        <SEO 
+          title="Products"
+          description="Browse our complete collection of Pokémon mystery boxes, accessories, and collectibles"
+        />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <Skeleton className="h-12 w-64 mx-auto mb-4" />
-            <Skeleton className="h-6 w-96 mx-auto" />
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {Array.from({ length: 8 }, (_, i) => (
-              <Skeleton key={i} className="h-96 w-full rounded-2xl" />
-            ))}
+          <div className="flex justify-center items-center py-32">
+            <LoadingSpinner size="lg" />
           </div>
         </div>
       </div>
@@ -42,6 +41,11 @@ export default function Products() {
 
   return (
     <div className="min-h-screen bg-gray-50 py-16">
+      <SEO 
+        title={pageTitle}
+        description={`${pageDescription} - Premium Pokémon products for young trainers`}
+        keywords={`${pageTitle.toLowerCase()}, pokemon ${categorySlug || 'products'}, pokemon merchandise, kids toys`}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="text-center mb-12">

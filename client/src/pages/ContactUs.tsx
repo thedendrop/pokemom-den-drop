@@ -1,8 +1,14 @@
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import SEO from '@/components/SEO';
 
 export default function ContactUs() {
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO 
+        title="Contact Us"
+        description="Get in touch with The Pokémom Den. We're here to help with questions about our Pokémon mystery boxes and products. Monday-Friday 9AM-6PM EST."
+        keywords="contact pokemom den, customer service, pokemon mystery box help, pokemon product support"
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="bg-white rounded-lg shadow-sm p-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-8">Contact Us</h1>
