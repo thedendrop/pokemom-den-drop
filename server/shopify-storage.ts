@@ -25,6 +25,9 @@ export interface IStorage {
   // Testimonials
   getTestimonials(): Promise<Testimonial[]>;
   createTestimonial(testimonial: InsertTestimonial): Promise<Testimonial>;
+  
+  // Shopify refresh
+  refreshFromShopify(productName?: string): Promise<{ refreshed: number, found?: any }>;
 }
 
 export class ShopifyStorage implements IStorage {
@@ -224,6 +227,7 @@ export class ShopifyStorage implements IStorage {
         slug: "plush-collection-set",
         description: "Soft and cuddly characters perfect for bedtime adventures. Set of 3 adorable plush toys.",
         price: "34.99",
+        originalPrice: null,
         imageUrl: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
         categoryId: toysCat.id,
         inStock: true,
@@ -374,6 +378,55 @@ export class ShopifyStorage implements IStorage {
     };
     this.testimonials.set(id, testimonial);
     return testimonial;
+  }
+
+  // Refresh data from Shopify
+  async refreshFromShopify(productName?: string): Promise<{ refreshed: number, found?: any }> {
+    try {
+      const connected = await shopifyService.testConnection();
+      if (!connected) {
+        throw new Error("Not connected to Shopify");
+      }
+
+      if (productName) {
+        // Refresh specific product
+        const allProducts = await shopifyService.getProductsWithCollections();
+        const foundProduct = allProducts.find(p => 
+          p.name?.toLowerCase().includes(productName.toLowerCase()) || 
+          p.slug?.toLowerCase().includes(productName.toLowerCase())
+        );
+        
+        if (foundProduct) {
+          // Update the product in memory
+          this.products.set(foundProduct.id, foundProduct);
+          console.log(`🔄 Refreshed product: ${foundProduct.name} with image: ${foundProduct.imageUrl}`);
+          return { refreshed: 1, found: foundProduct };
+        } else {
+          throw new Error(`Product containing "${productName}" not found in Shopify`);
+        }
+      } else {
+        // Refresh all products
+        const allProducts = await shopifyService.getProductsWithCollections();
+        const products = allProducts.filter(product => {
+          const productName = product.name?.toLowerCase() || '';
+          if (productName.includes('charizard')) {
+            console.log(`🚫 Filtered out Charizard product: ${product.name}`);
+            return false;
+          }
+          return true;
+        });
+        
+        // Clear and reload all products
+        this.products.clear();
+        products.forEach(prod => this.products.set(prod.id, prod));
+        
+        console.log(`🔄 Refreshed ${products.length} products from Shopify`);
+        return { refreshed: products.length };
+      }
+    } catch (error) {
+      console.error('Failed to refresh from Shopify:', error);
+      throw error;
+    }
   }
 }
 

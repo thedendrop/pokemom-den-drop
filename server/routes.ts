@@ -180,6 +180,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Refresh Shopify data
+  app.post("/api/shopify/refresh", async (req, res) => {
+    try {
+      const { product } = req.query;
+      const { refreshProducts } = req.body;
+      
+      if (refreshProducts || product) {
+        const result = await storage.refreshFromShopify(product as string);
+        res.json({ 
+          success: true, 
+          message: product ? `Refreshed product: ${product}` : "All products refreshed from Shopify",
+          ...result
+        });
+      } else {
+        res.status(400).json({ message: "Specify refreshProducts=true in body or product query param" });
+      }
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: `Refresh failed: ${error instanceof Error ? error.message : 'Unknown error'}` 
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
