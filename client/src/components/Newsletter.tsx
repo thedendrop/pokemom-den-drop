@@ -5,6 +5,8 @@ import { useMutation } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 
+import logo_copy from "@assets/logo copy.png";
+
 export default function Newsletter() {
   const [email, setEmail] = useState('');
   const { toast } = useToast();
@@ -42,7 +44,7 @@ export default function Newsletter() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="mb-8">
           <img
-            src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&h=200"
+            src={logo_copy}
             alt="Gift box newsletter"
             className="w-32 h-32 mx-auto rounded-full shadow-lg object-cover"
           />
