@@ -13,7 +13,7 @@ export default function CategoryCard({ category, colorClass = "from-purple-50 to
     <div className={`group bg-gradient-to-br ${colorClass} rounded-2xl p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer`}>
       <div className="mb-4">
         <img
-          src={category.imageUrl || ''}
+          src={category.imageUrl || '/category-placeholder.webp'}
           alt={category.name}
           className="w-full h-48 object-cover rounded-xl"
         />
