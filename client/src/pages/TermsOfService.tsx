@@ -69,6 +69,15 @@ export default function TermsOfService() {
             </div>
             
             <div className="border-t pt-8">
+              <h2 className="text-xl font-semibold text-gray-900 mb-4">Trademark Disclaimer</h2>
+              <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-lg mb-6">
+                <p className="text-gray-600 font-medium">
+                  The Pokemom Den is not affiliated with, endorsed by, or sponsored by The Pokémon Company, Nintendo, Game Freak, or any of their sister companies or subsidiaries. All Pokémon names, trademarks, and copyrights are the property of their respective owners.
+                </p>
+              </div>
+            </div>
+            
+            <div className="border-t pt-8">
               <h2 className="text-xl font-semibold text-gray-900 mb-4">Intellectual Property</h2>
               <p className="text-gray-600 mb-4">
                 All content on this website, including text, graphics, logos, images, and software, is the property of The Pokemom Den or its content suppliers and is protected by copyright and other intellectual property laws.
