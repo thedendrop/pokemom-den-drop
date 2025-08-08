@@ -38,6 +38,49 @@ export default function Home() {
     <div>
       <HeroSection />
 
+      {/* About Us Section */}
+      <section className="py-16 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-4">
+              About <span className="text-pokemon-purple">The Pokemom Den</span>
+            </h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Welcome to The Pokemom Den, where every package is crafted with love for young Pokémon trainers! 
+              We specialize in creating magical moments through carefully curated mystery boxes, accessories, and 
+              collectibles that spark imagination and joy. Our mission is to bring the wonder of Pokémon adventures 
+              right to your doorstep, making every unboxing an unforgettable experience.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8 text-center">
+            <div className="bg-white rounded-2xl p-6 shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-br from-pokemon-purple to-pokemon-pink rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl">🎁</span>
+              </div>
+              <h3 className="font-bold text-lg text-gray-900 mb-2">Curated with Care</h3>
+              <p className="text-gray-600">Every mystery box is thoughtfully assembled with premium items and exclusive surprises.</p>
+            </div>
+            
+            <div className="bg-white rounded-2xl p-6 shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-br from-pokemon-purple to-pokemon-pink rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl">✨</span>
+              </div>
+              <h3 className="font-bold text-lg text-gray-900 mb-2">Magic in Every Box</h3>
+              <p className="text-gray-600">We believe in creating moments of pure joy and excitement for every young trainer.</p>
+            </div>
+            
+            <div className="bg-white rounded-2xl p-6 shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-br from-pokemon-purple to-pokemon-pink rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl">💝</span>
+              </div>
+              <h3 className="font-bold text-lg text-gray-900 mb-2">Family-First Approach</h3>
+              <p className="text-gray-600">Built by parents for parents, we understand what makes kids smile and families happy.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Product Categories */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -114,7 +157,7 @@ export default function Home() {
             <h3 className="font-poppins font-bold text-3xl md:text-4xl text-gray-900 mb-4">
               Loved by the <span className="text-pokemon-purple">Den Community</span>
             </h3>
-            <p className="text-lg text-gray-600">See what parents and kids are saying about their Den Drop experience</p>
+            <p className="text-lg text-gray-600">See what parents and kids are saying about their Pokemom Den experience</p>
           </div>
 
           {testimonialsLoading ? (

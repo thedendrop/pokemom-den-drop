@@ -18,7 +18,7 @@ export default function Newsletter() {
       setEmail('');
       toast({
         title: 'Success!',
-        description: 'Thank you for subscribing! Welcome to The Den Drop community.',
+        description: 'Thank you for subscribing! Welcome to The Pokemom Den community.',
       });
     },
     onError: () => {

@@ -21,7 +21,7 @@ export default function Footer() {
                 <Gift className="text-white text-lg" />
               </div>
               <div>
-                <h4 className="font-poppins font-bold text-xl">The Den Drop</h4>
+                <h4 className="font-poppins font-bold text-xl">The Pokemom Den</h4>
                 <p className="text-sm text-purple-300">Pokémom Adventures</p>
               </div>
             </div>
@@ -104,10 +104,6 @@ export default function Footer() {
                 <span className="text-gray-300">hello@thedendrop.com</span>
               </div>
               <div className="flex items-center space-x-3">
-                <span className="text-pokemon-purple">📞</span>
-                <span className="text-gray-300">1-800-DEN-DROP</span>
-              </div>
-              <div className="flex items-center space-x-3">
                 <span className="text-pokemon-purple">🕒</span>
                 <span className="text-gray-300">Mon-Fri 9am-6pm EST</span>
               </div>
@@ -118,7 +114,7 @@ export default function Footer() {
         <div className="border-t border-gray-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-400 text-sm mb-4 md:mb-0">
-              © 2024 The Den Drop. All rights reserved.
+              © 2024 The Pokemom Den. All rights reserved.
             </p>
             <div className="flex space-x-6 text-sm">
               <a href="#" className="text-gray-400 hover:text-white transition-colors">

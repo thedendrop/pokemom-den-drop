@@ -45,7 +45,7 @@ export default function Header() {
             </div>
             <div>
               <h1 className="font-poppins font-bold text-xl md:text-2xl text-gray-900">
-                The Den Drop
+                The Pokemom Den
               </h1>
               <p className="text-xs text-pokemon-purple font-medium">
                 Pokémom Adventures
