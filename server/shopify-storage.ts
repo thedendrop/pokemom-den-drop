@@ -90,10 +90,20 @@ export class ShopifyStorage implements IStorage {
       console.log(`📦 Loaded ${categories.length} categories from Shopify`);
 
       // Load products with proper collection associations
-      const products = await shopifyService.getProductsWithCollections();
+      const allProducts = await shopifyService.getProductsWithCollections();
+      
+      // Filter out Charizard products
+      const products = allProducts.filter(product => {
+        const productName = product.name?.toLowerCase() || '';
+        if (productName.includes('charizard')) {
+          console.log(`🚫 Filtered out Charizard product: ${product.name}`);
+          return false;
+        }
+        return true;
+      });
       
       products.forEach(prod => this.products.set(prod.id, prod));
-      console.log(`🛍️ Loaded ${products.length} products from Shopify`);
+      console.log(`🛍️ Loaded ${products.length} products from Shopify (${allProducts.length - products.length} filtered out)`);
 
       // Load sample testimonials (since Shopify doesn't have these by default)
       this.seedTestimonials();
