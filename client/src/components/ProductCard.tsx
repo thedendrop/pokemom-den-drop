@@ -54,9 +54,6 @@ export default function ProductCard({ product }: ProductCardProps) {
             {product.name}
           </h4>
         </Link>
-        <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-          {product.description}
-        </p>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
             <span className="text-2xl font-bold text-pokemom-purple">
