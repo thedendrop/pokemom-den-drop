@@ -16,9 +16,9 @@ interface ProductStock {
   sku: string | null;
   stockQuantity: number | null;
   lowStockThreshold: number | null;
-  cost: number | null;
-  price: number;
-  inventoryValue: number;
+  cost: number | string | null;
+  price: number | string;
+  inventoryValue: number | string;
   status: string;
   inStock: boolean;
 }
@@ -27,7 +27,7 @@ interface InventoryReport {
   products: ProductStock[];
   summary: {
     totalProducts: number;
-    totalValue: number;
+    totalValue: number | string;
     outOfStock: number;
     lowStock: number;
   };
@@ -185,7 +185,7 @@ export default function AdminInventory() {
               <TrendingUp className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">${inventoryData.summary.totalValue.toFixed(2)}</div>
+              <div className="text-2xl font-bold">${Number(inventoryData.summary.totalValue || 0).toFixed(2)}</div>
             </CardContent>
           </Card>
 
@@ -328,11 +328,11 @@ export default function AdminInventory() {
                         </span>
                       </TableCell>
                       <TableCell>
-                        ${(product.cost || product.price).toFixed(2)}
+                        ${Number(product.cost || product.price || 0).toFixed(2)}
                       </TableCell>
                       <TableCell>
                         <span className="font-mono">
-                          ${product.inventoryValue.toFixed(2)}
+                          ${Number(product.inventoryValue || 0).toFixed(2)}
                         </span>
                       </TableCell>
                       <TableCell>
