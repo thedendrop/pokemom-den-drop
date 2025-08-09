@@ -88,7 +88,14 @@ if (!customElements.get('product-info')) {
             if (valueUpdated !== null) current.setAttribute(attribute, valueUpdated);
           }
         } else {
-          current.innerHTML = updated.innerHTML;
+          // Clear existing content safely
+          while (current.firstChild) {
+            current.removeChild(current.firstChild);
+          }
+          // Copy nodes safely without innerHTML
+          while (updated.firstChild) {
+            current.appendChild(updated.firstChild.cloneNode(true));
+          }
         }
       }
     }
