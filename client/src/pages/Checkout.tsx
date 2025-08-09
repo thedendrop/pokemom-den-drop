@@ -8,8 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2 } from "lucide-react";
+import { Loader2, User, MapPin } from "lucide-react";
 import { useLocation } from "wouter";
+import { AddressManager } from "@/components/AddressManager";
+import type { Address } from "@shared/schema";
 
 // Make sure to call `loadStripe` outside of a component's render
 if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
@@ -122,6 +124,37 @@ export default function Checkout() {
   const { toast } = useToast();
   const [orderId, setOrderId] = useState<string | null>(null);
   const [step, setStep] = useState(1);
+  const [selectedAddressId, setSelectedAddressId] = useState<string | null>(null);
+  const [showAddressManager, setShowAddressManager] = useState(false);
+
+  const handleAddressSelect = (address: Address) => {
+    setShippingAddress({
+      addressLine1: address.addressLine1,
+      addressLine2: address.addressLine2 || "",
+      city: address.city,
+      state: address.state,
+      postalCode: address.postalCode,
+      country: address.country,
+    });
+    
+    // Also populate customer info if available
+    if (address.fullName) {
+      const nameParts = address.fullName.split(' ');
+      setCustomerInfo({
+        ...customerInfo,
+        firstName: nameParts[0] || "",
+        lastName: nameParts.slice(1).join(' ') || "",
+        phone: address.phone || customerInfo.phone,
+      });
+    }
+    
+    setSelectedAddressId(address.id);
+    setShowAddressManager(false);
+    toast({
+      title: "Address Selected",
+      description: "Your saved address has been applied to the checkout form",
+    });
+  };
 
   const handleCreatePaymentIntent = async () => {
     if (!customerInfo.email || !customerInfo.firstName || !customerInfo.lastName) {
@@ -235,9 +268,31 @@ export default function Checkout() {
           
           <Card className="mb-6">
             <CardHeader>
-              <CardTitle>Shipping Address</CardTitle>
+              <CardTitle className="flex items-center justify-between">
+                <span className="flex items-center gap-2">
+                  <MapPin className="h-5 w-5" />
+                  Shipping Address
+                </span>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowAddressManager(!showAddressManager)}
+                >
+                  {showAddressManager ? "Hide" : "Use Saved Address"}
+                </Button>
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
+              {showAddressManager && (
+                <div className="mb-6 p-4 border rounded-lg bg-gray-50">
+                  <AddressManager 
+                    onAddressSelect={handleAddressSelect}
+                    selectedAddressId={selectedAddressId}
+                    showSelection={true}
+                  />
+                </div>
+              )}
               <div className="space-y-2">
                 <Label htmlFor="addressLine1">Address Line 1 *</Label>
                 <Input
@@ -288,6 +343,18 @@ export default function Checkout() {
                   autoComplete="postal-code"
                   required
                 />
+              </div>
+              
+              {/* Save address option */}
+              <div className="flex items-center space-x-2 pt-4 border-t">
+                <input
+                  type="checkbox"
+                  id="saveAddress"
+                  className="rounded"
+                />
+                <Label htmlFor="saveAddress" className="text-sm text-gray-600">
+                  Save this address for future orders
+                </Label>
               </div>
             </CardContent>
           </Card>

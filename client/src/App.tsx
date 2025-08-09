@@ -22,6 +22,7 @@ import AdminChats from "@/pages/AdminChats";
 import AdminDashboard from "@/pages/AdminDashboard";
 import AdminInventory from "@/pages/AdminInventory";
 import AdminProductResearch from "@/pages/AdminProductResearch";
+import Profile from "@/pages/Profile";
 import ContactUs from "@/pages/ContactUs";
 import ShippingPolicy from "@/pages/ShippingPolicy";
 import RefundPolicy from "@/pages/RefundPolicy";
@@ -42,6 +43,7 @@ function Router() {
       <Route path="/cart" component={Cart} />
       <Route path="/checkout" component={Checkout} />
       <Route path="/login" component={Login} />
+      <Route path="/profile" component={Profile} />
       <Route path="/orders" component={OrderHistory} />
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/admin/subscribers" component={AdminSubscribers} />

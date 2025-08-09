@@ -938,6 +938,55 @@ export async function registerRoutes(app: Express): Promise<Server> {
   await taxShippingService.initializeTaxRates();
   await taxShippingService.initializeShippingRates();
 
+  // Address Management Routes
+  app.get('/api/addresses', isAuthenticated, async (req, res) => {
+    try {
+      const addresses = await databaseStorage.getUserAddresses(req.user.id);
+      res.json(addresses);
+    } catch (error) {
+      console.error('Get addresses error:', error);
+      res.status(500).json({ message: 'Failed to fetch addresses' });
+    }
+  });
+
+  app.post('/api/addresses', isAuthenticated, async (req, res) => {
+    try {
+      const addressData = {
+        ...req.body,
+        userId: req.user.id
+      };
+      const address = await databaseStorage.createAddress(addressData);
+      res.json(address);
+    } catch (error) {
+      console.error('Create address error:', error);
+      res.status(500).json({ message: 'Failed to create address' });
+    }
+  });
+
+  app.put('/api/addresses/:id', isAuthenticated, async (req, res) => {
+    try {
+      const address = await databaseStorage.updateAddress(req.params.id, req.body);
+      res.json(address);
+    } catch (error) {
+      console.error('Update address error:', error);
+      res.status(500).json({ message: 'Failed to update address' });
+    }
+  });
+
+  app.delete('/api/addresses/:id', isAuthenticated, async (req, res) => {
+    try {
+      const success = await databaseStorage.deleteAddress(req.params.id);
+      if (success) {
+        res.json({ message: 'Address deleted successfully' });
+      } else {
+        res.status(404).json({ message: 'Address not found' });
+      }
+    } catch (error) {
+      console.error('Delete address error:', error);
+      res.status(500).json({ message: 'Failed to delete address' });
+    }
+  });
+
   // AI Chat Support Routes
   app.post('/api/chat/message', async (req, res) => {
     try {

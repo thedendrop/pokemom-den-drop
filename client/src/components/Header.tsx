@@ -151,6 +151,16 @@ export default function Header() {
                 <>
                   {isAuthenticated ? (
                     <div className="flex items-center gap-2">
+                      <Link href="/profile">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="hidden sm:flex items-center gap-2"
+                        >
+                          <User className="h-4 w-4" />
+                          <span className="hidden md:inline">Profile</span>
+                        </Button>
+                      </Link>
                       <Link href="/orders">
                         <Button
                           size="sm"
@@ -252,6 +262,13 @@ export default function Header() {
                         <>
                           {isAuthenticated ? (
                             <>
+                              <Link
+                                href="/profile"
+                                className="block text-gray-700 hover:text-pokemom-purple font-medium transition-colors py-2"
+                                onClick={() => setMobileMenuOpen(false)}
+                              >
+                                My Profile
+                              </Link>
                               <Link
                                 href="/orders"
                                 className="block text-gray-700 hover:text-pokemom-purple font-medium transition-colors py-2"
