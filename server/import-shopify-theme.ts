@@ -112,7 +112,7 @@ async function importShopifyTheme() {
       description: "Complete party favor bags filled with Pokémon goodies. Pack of 10 bags ready for your celebration!",
       price: "39.99",
       originalPrice: "49.99",
-      imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Mystery box works for goodie bags too
+      imageUrl: "/api/images/rn-image_picker_lib_temp_c38e0808-e1f3-483b-81b6-38331b7acc38_1754712355610.png",  // Photos Coming Soon placeholder
       categoryId: insertedCategories[2].id,
       featured: true,
       tags: ["party", "birthday", "bulk"]
