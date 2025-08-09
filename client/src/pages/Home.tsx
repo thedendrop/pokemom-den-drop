@@ -254,6 +254,7 @@ export default function Home() {
                   value={waitlistEmail}
                   onChange={(e) => setWaitlistEmail(e.target.value)}
                   className="flex-1 px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent"
+                  autoComplete="email"
                   disabled={waitlistMutation.isPending}
                 />
                 <button 

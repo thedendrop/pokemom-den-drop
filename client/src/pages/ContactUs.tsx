@@ -58,6 +58,7 @@ export default function ContactUs() {
                     type="text"
                     id="name"
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-pokemom-purple"
+                    autoComplete="name"
                   />
                 </div>
                 
@@ -69,6 +70,7 @@ export default function ContactUs() {
                     type="email"
                     id="email"
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-pokemom-purple"
+                    autoComplete="email"
                   />
                 </div>
                 

@@ -64,6 +64,7 @@ export default function Login() {
                     placeholder="trainer@pokemom.com"
                     value={loginData.email}
                     onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
+                    autoComplete="email"
                     required
                   />
                 </div>
@@ -74,6 +75,7 @@ export default function Login() {
                     type="password"
                     value={loginData.password}
                     onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
+                    autoComplete="current-password"
                     required
                   />
                 </div>
@@ -104,6 +106,7 @@ export default function Login() {
                       placeholder="Ash"
                       value={registerData.firstName}
                       onChange={(e) => setRegisterData({ ...registerData, firstName: e.target.value })}
+                      autoComplete="given-name"
                     />
                   </div>
                   <div className="space-y-2">
@@ -113,6 +116,7 @@ export default function Login() {
                       placeholder="Ketchum"
                       value={registerData.lastName}
                       onChange={(e) => setRegisterData({ ...registerData, lastName: e.target.value })}
+                      autoComplete="family-name"
                     />
                   </div>
                 </div>
@@ -124,6 +128,7 @@ export default function Login() {
                     placeholder="trainer@pokemom.com"
                     value={registerData.email}
                     onChange={(e) => setRegisterData({ ...registerData, email: e.target.value })}
+                    autoComplete="email"
                     required
                   />
                 </div>
@@ -134,6 +139,7 @@ export default function Login() {
                     type="password"
                     value={registerData.password}
                     onChange={(e) => setRegisterData({ ...registerData, password: e.target.value })}
+                    autoComplete="new-password"
                     required
                   />
                 </div>
@@ -145,6 +151,7 @@ export default function Login() {
                     placeholder="555-0123"
                     value={registerData.phone}
                     onChange={(e) => setRegisterData({ ...registerData, phone: e.target.value })}
+                    autoComplete="tel"
                   />
                 </div>
                 <Button 

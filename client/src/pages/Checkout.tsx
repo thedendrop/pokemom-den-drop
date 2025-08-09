@@ -194,6 +194,7 @@ export default function Checkout() {
                     id="firstName"
                     value={customerInfo.firstName}
                     onChange={(e) => setCustomerInfo({ ...customerInfo, firstName: e.target.value })}
+                    autoComplete="given-name"
                     required
                   />
                 </div>
@@ -203,6 +204,7 @@ export default function Checkout() {
                     id="lastName"
                     value={customerInfo.lastName}
                     onChange={(e) => setCustomerInfo({ ...customerInfo, lastName: e.target.value })}
+                    autoComplete="family-name"
                     required
                   />
                 </div>
@@ -214,6 +216,7 @@ export default function Checkout() {
                   type="email"
                   value={customerInfo.email}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, email: e.target.value })}
+                  autoComplete="email"
                   required
                 />
               </div>
@@ -224,6 +227,7 @@ export default function Checkout() {
                   type="tel"
                   value={customerInfo.phone}
                   onChange={(e) => setCustomerInfo({ ...customerInfo, phone: e.target.value })}
+                  autoComplete="tel"
                 />
               </div>
             </CardContent>
@@ -240,6 +244,7 @@ export default function Checkout() {
                   id="addressLine1"
                   value={shippingAddress.addressLine1}
                   onChange={(e) => setShippingAddress({ ...shippingAddress, addressLine1: e.target.value })}
+                  autoComplete="address-line1"
                   required
                 />
               </div>
@@ -249,6 +254,7 @@ export default function Checkout() {
                   id="addressLine2"
                   value={shippingAddress.addressLine2}
                   onChange={(e) => setShippingAddress({ ...shippingAddress, addressLine2: e.target.value })}
+                  autoComplete="address-line2"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -258,6 +264,7 @@ export default function Checkout() {
                     id="city"
                     value={shippingAddress.city}
                     onChange={(e) => setShippingAddress({ ...shippingAddress, city: e.target.value })}
+                    autoComplete="address-level2"
                     required
                   />
                 </div>
@@ -267,6 +274,7 @@ export default function Checkout() {
                     id="state"
                     value={shippingAddress.state}
                     onChange={(e) => setShippingAddress({ ...shippingAddress, state: e.target.value })}
+                    autoComplete="address-level1"
                     required
                   />
                 </div>
@@ -277,6 +285,7 @@ export default function Checkout() {
                   id="postalCode"
                   value={shippingAddress.postalCode}
                   onChange={(e) => setShippingAddress({ ...shippingAddress, postalCode: e.target.value })}
+                  autoComplete="postal-code"
                   required
                 />
               </div>
