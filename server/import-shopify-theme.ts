@@ -197,7 +197,7 @@ async function importShopifyTheme() {
       name: "10-Card Pokemon Lots",
       slug: "10-card-pokemon-lots",
       description: "Kickstart your collection with our Pokémon Cards Starter Kit! This set includes a 10-card lot, carefully chosen to introduce new collectors to the exciting world of Pokémon. Each kit comes in a custom-designed souvenir case, perfect for gifting and protecting these treasured cards. Includes: 10 Pokémon Cards featuring beloved characters, custom souvenir case for storage and display. Great for new collectors and makes a fantastic gift!",
-      price: "14.99",
+      price: "5.00",
       imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Mystery box image
       categoryId: insertedCategories[0].id,
       isBestseller: true,
@@ -207,7 +207,7 @@ async function importShopifyTheme() {
       name: "Gift Wrapped Special",
       slug: "gift-wrapped-special",
       description: "Beautifully wrapped mystery gift perfect for any occasion. Contents vary!",
-      price: "19.99",
+      price: "8.00",
       imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Mystery box image
       categoryId: insertedCategories[0].id,
       tags: ["gift", "wrapped", "surprise"]
