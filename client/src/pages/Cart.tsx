@@ -58,7 +58,7 @@ export default function Cart() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 py-16">
+      <div className="min-h-screen bg-gray-50 py-8 sm:py-16">
         <SEO 
           title="Shopping Cart"
           description="Review your Pokémon mystery box and accessory selections. Complete your magical shopping experience at The Pokémom Den."
@@ -109,7 +109,7 @@ export default function Cart() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <div className="min-h-screen bg-gray-50 py-8 sm:py-16">
       <SEO 
         title={`Shopping Cart (${itemCount} items)`}
         description={`Review your ${itemCount} selected Pokémon mystery box${itemCount > 1 ? 'es' : ''} and complete your magical shopping experience at The Pokémom Den.`}

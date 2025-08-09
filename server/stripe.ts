@@ -169,7 +169,8 @@ export function setupStripe(app: Express) {
             
             // Check for low stock and send alerts if needed
             for (const item of orderItems) {
-              const product = await databaseStorage.getProductById(item.productId);
+              const products = await databaseStorage.getProducts();
+              const product = products.find(p => p.id === item.productId);
               if (product && product.stockQuantity !== null && product.stockQuantity <= 5) {
                 await emailService.sendLowStockAlert(product);
               }

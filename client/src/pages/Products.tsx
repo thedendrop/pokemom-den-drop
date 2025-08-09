@@ -57,7 +57,7 @@ export default function Products() {
 
   if (categoriesLoading || productsLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 py-16">
+      <div className="min-h-screen bg-gray-50 py-8 sm:py-16">
         <SEO 
           title="Products"
           description="Browse our complete collection of Pokémon mystery boxes, accessories, and collectibles"
@@ -72,7 +72,7 @@ export default function Products() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
+    <div className="min-h-screen bg-gray-50 py-8 sm:py-16">
       <SEO 
         title={pageTitle}
         description={`${pageDescription} - Premium Pokémon products for young trainers`}

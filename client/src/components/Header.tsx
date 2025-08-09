@@ -59,7 +59,7 @@ export default function Header() {
   return (
     <header className="bg-white shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 md:h-20">
+        <div className="flex justify-between items-center h-16 md:h-20 gap-2">
           {/* Logo */}
           <Link 
             href="/" 
@@ -74,7 +74,7 @@ export default function Header() {
             <img 
               src={logo_copy} 
               alt="The Pokemom Den Logo" 
-              className="w-12 h-12 object-contain"
+              className="w-10 h-10 sm:w-12 sm:h-12 object-contain"
               onError={(e) => {
                 console.error('Logo failed to load');
                 e.currentTarget.style.display = 'none';
@@ -106,7 +106,7 @@ export default function Header() {
           </div>
 
           {/* Navigation & Cart */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2 sm:space-x-4">
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex space-x-6">
               {navItems.map((item) => (
@@ -121,7 +121,7 @@ export default function Header() {
             </nav>
 
             {/* User Account & Cart Buttons */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 sm:gap-2">
               {/* Admin Links for admin users - check email for admin@thedendrop.com */}
               {!authLoading && isAuthenticated && user && (user as any).email === 'admin@thedendrop.com' && (
                 <div className="flex items-center gap-2">
