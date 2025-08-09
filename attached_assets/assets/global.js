@@ -297,7 +297,7 @@ Shopify.CountryProvinceSelector.prototype = {
       for (var i = 0; i < provinces.length; i++) {
         var opt = document.createElement('option');
         opt.value = provinces[i][0];
-        opt.innerHTML = provinces[i][1];
+        opt.textContent = provinces[i][1];
         this.provinceEl.appendChild(opt);
       }
 
@@ -315,7 +315,7 @@ Shopify.CountryProvinceSelector.prototype = {
     for (var i = 0, count = values.length; i < values.length; i++) {
       var opt = document.createElement('option');
       opt.value = values[i];
-      opt.innerHTML = values[i];
+      opt.textContent = values[i];
       selector.appendChild(opt);
     }
   }
