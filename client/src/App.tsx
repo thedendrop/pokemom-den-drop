@@ -51,6 +51,17 @@ function Router() {
       <Route path="/admin/quickbooks" component={AdminQuickBooks} />
       <Route path="/admin/chats" component={AdminChats} />
       <Route path="/admin/product-research" component={AdminProductResearch} />
+      <Route path="/admin/orders" component={NotFound} />
+      <Route path="/admin/returns" component={NotFound} />
+      <Route path="/admin/products" component={NotFound} />
+      <Route path="/admin/customers" component={NotFound} />
+      <Route path="/admin/reports" component={NotFound} />
+      <Route path="/admin/analytics" component={NotFound} />
+      <Route path="/admin/tax-shipping" component={NotFound} />
+      <Route path="/admin/email-templates" component={NotFound} />
+      <Route path="/admin/bulk-import" component={NotFound} />
+      <Route path="/admin/bulk-export" component={NotFound} />
+      <Route path="/admin/send-newsletter" component={NotFound} />
       <Route path="/contact-us" component={ContactUs} />
       <Route path="/shipping-policy" component={ShippingPolicy} />
       <Route path="/refund-policy" component={RefundPolicy} />
