@@ -73,8 +73,14 @@ export const users = pgTable("users", {
   firstName: text("first_name"),
   lastName: text("last_name"),
   phone: varchar("phone"),
+  address: text("address"),
   role: varchar("role").default("customer"), // customer, admin, staff
+  totalSpent: decimal("total_spent", { precision: 10, scale: 2 }).default("0"),
+  totalOrders: integer("total_orders").default(0),
   stripeCustomerId: varchar("stripe_customer_id"), // Stripe customer ID for payments
+  shopifyCustomerId: varchar("shopify_customer_id"),
+  tags: text("tags"),
+  notes: text("notes"),
   isActive: boolean("is_active").default(true),
   emailVerified: boolean("email_verified").default(false),
   lastLogin: timestamp("last_login"),
@@ -225,6 +231,87 @@ export const subscribers = pgTable("subscribers", {
   isActive: boolean("is_active").default(true),
   subscribedAt: timestamp("subscribed_at").defaultNow(),
   unsubscribedAt: timestamp("unsubscribed_at"),
+});
+
+// Password Reset Tokens
+export const passwordResets = pgTable("password_resets", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id, { onDelete: "cascade" }),
+  token: varchar("token").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  used: boolean("used").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Email Templates
+export const emailTemplates = pgTable("email_templates", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: varchar("name").notNull().unique(),
+  subject: varchar("subject").notNull(),
+  htmlBody: text("html_body").notNull(),
+  textBody: text("text_body"),
+  variables: text("variables").array(),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Returns/Refunds
+export const returns = pgTable("returns", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  orderId: varchar("order_id").references(() => orders.id).notNull(),
+  userId: varchar("user_id").references(() => users.id),
+  returnNumber: varchar("return_number").notNull().unique(),
+  reason: text("reason").notNull(),
+  status: varchar("status").notNull().default("pending"), // pending, approved, rejected, received, refunded
+  refundAmount: decimal("refund_amount", { precision: 10, scale: 2 }),
+  refundMethod: varchar("refund_method"), // original_payment, store_credit
+  trackingNumber: varchar("tracking_number"),
+  notes: text("notes"),
+  processedAt: timestamp("processed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => [
+  index("returns_order_idx").on(table.orderId),
+  index("returns_user_idx").on(table.userId),
+]);
+
+// Return Items
+export const returnItems = pgTable("return_items", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  returnId: varchar("return_id").references(() => returns.id, { onDelete: "cascade" }).notNull(),
+  orderItemId: varchar("order_item_id").references(() => orderItems.id).notNull(),
+  quantity: integer("quantity").notNull(),
+  condition: varchar("condition"), // new, opened, damaged
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Tax Rates by State
+export const taxRates = pgTable("tax_rates", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  state: varchar("state", { length: 2 }).notNull().unique(),
+  stateName: varchar("state_name").notNull(),
+  rate: decimal("rate", { precision: 5, scale: 4 }).notNull(), // e.g., 0.0825 for 8.25%
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Shipping Rates
+export const shippingRates = pgTable("shipping_rates", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: varchar("name").notNull(),
+  description: text("description"),
+  minWeight: decimal("min_weight", { precision: 10, scale: 2 }).default("0"),
+  maxWeight: decimal("max_weight", { precision: 10, scale: 2 }),
+  minTotal: decimal("min_total", { precision: 10, scale: 2 }).default("0"),
+  maxTotal: decimal("max_total", { precision: 10, scale: 2 }),
+  rate: decimal("rate", { precision: 10, scale: 2 }).notNull(),
+  estimatedDays: integer("estimated_days"),
+  isActive: boolean("is_active").default(true),
+  displayOrder: integer("display_order").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Define relations

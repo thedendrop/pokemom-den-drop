@@ -10,6 +10,7 @@ import type {
 } from "@shared/schema";
 import { IStorage } from "./storage";
 import bcrypt from "bcryptjs";
+import crypto from "crypto";
 
 export interface CartItemWithProduct extends CartItem {
   product: Product;
@@ -187,7 +188,7 @@ export class DatabaseStorage implements IStorage {
   async removeFromCart(id: string): Promise<boolean> {
     const result = await db.delete(schema.cartItems)
       .where(eq(schema.cartItems.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   async clearCart(sessionId: string): Promise<void> {
@@ -290,6 +291,25 @@ export class DatabaseStorage implements IStorage {
     const [orderItem] = await db.insert(schema.orderItems)
       .values(insertOrderItem)
       .returning();
+    
+    // Deduct inventory
+    await db.update(schema.products)
+      .set({
+        stockQuantity: sql`${schema.products.stockQuantity} - ${insertOrderItem.quantity}`,
+        updatedAt: new Date()
+      })
+      .where(eq(schema.products.id, insertOrderItem.productId));
+    
+    // Check if product is now out of stock or low stock
+    const [product] = await db.select().from(schema.products)
+      .where(eq(schema.products.id, insertOrderItem.productId));
+    
+    if (product && product.stockQuantity <= 0) {
+      await db.update(schema.products)
+        .set({ inStock: false })
+        .where(eq(schema.products.id, insertOrderItem.productId));
+    }
+    
     return orderItem;
   }
 
@@ -424,20 +444,23 @@ export class DatabaseStorage implements IStorage {
         eq(schema.wishlistItems.userId, userId),
         eq(schema.wishlistItems.productId, productId)
       ));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   // Coupons
   async getCouponByCode(code: string): Promise<Coupon | undefined> {
+    const now = new Date();
     const [coupon] = await db.select().from(schema.coupons)
       .where(and(
         eq(schema.coupons.code, code),
-        eq(schema.coupons.isActive, true),
-        or(
-          eq(schema.coupons.validUntil, null),
-          gte(schema.coupons.validUntil, new Date())
-        )
+        eq(schema.coupons.isActive, true)
       ));
+    
+    // Check validity date manually since Drizzle has issues with null date comparisons
+    if (coupon && coupon.validUntil && coupon.validUntil < now) {
+      return undefined;
+    }
+    
     return coupon;
   }
 
@@ -463,7 +486,7 @@ export class DatabaseStorage implements IStorage {
     const result = await db.update(schema.subscribers)
       .set({ isActive: false, unsubscribedAt: new Date() })
       .where(eq(schema.subscribers.email, email));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
   }
 
   async getSubscribers(): Promise<Subscriber[]> {
@@ -518,7 +541,99 @@ export class DatabaseStorage implements IStorage {
   async deleteAddress(id: string): Promise<boolean> {
     const result = await db.delete(schema.addresses)
       .where(eq(schema.addresses.id, id));
-    return result.rowCount > 0;
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  // Password Reset Methods
+  async createPasswordResetToken(userId: string): Promise<string> {
+    // Generate secure token
+    const token = Array.from(crypto.getRandomValues(new Uint8Array(32)))
+      .map(b => b.toString(16).padStart(2, '0'))
+      .join('');
+    
+    // Token expires in 1 hour
+    const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
+    
+    // Mark any existing tokens as used
+    await db.update(schema.passwordResets)
+      .set({ used: true })
+      .where(and(
+        eq(schema.passwordResets.userId, userId),
+        eq(schema.passwordResets.used, false)
+      ));
+    
+    // Create new token
+    await db.insert(schema.passwordResets)
+      .values({
+        userId,
+        token,
+        expiresAt
+      });
+    
+    return token;
+  }
+
+  async validatePasswordResetToken(token: string): Promise<{ valid: boolean; userId?: string }> {
+    const [resetRecord] = await db.select().from(schema.passwordResets)
+      .where(and(
+        eq(schema.passwordResets.token, token),
+        eq(schema.passwordResets.used, false),
+        gte(schema.passwordResets.expiresAt, new Date())
+      ));
+    
+    if (!resetRecord) {
+      return { valid: false };
+    }
+    
+    return { valid: true, userId: resetRecord.userId };
+  }
+
+  async resetPassword(token: string, newPassword: string): Promise<boolean> {
+    const validation = await this.validatePasswordResetToken(token);
+    
+    if (!validation.valid || !validation.userId) {
+      return false;
+    }
+    
+    // Hash new password
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    
+    // Update user password
+    await db.update(schema.users)
+      .set({ 
+        password: hashedPassword,
+        updatedAt: new Date()
+      })
+      .where(eq(schema.users.id, validation.userId));
+    
+    // Mark token as used
+    await db.update(schema.passwordResets)
+      .set({ used: true })
+      .where(eq(schema.passwordResets.token, token));
+    
+    return true;
+  }
+
+  // Inventory Management - Deduct stock when order is placed
+  async deductInventory(orderItems: any[]): Promise<void> {
+    for (const item of orderItems) {
+      await db.update(schema.products)
+        .set({
+          stockQuantity: sql`${schema.products.stockQuantity} - ${item.quantity}`,
+          updatedAt: new Date()
+        })
+        .where(eq(schema.products.id, item.productId));
+      
+      // Check if product is now out of stock
+      const [product] = await db.select().from(schema.products)
+        .where(eq(schema.products.id, item.productId));
+      
+      if (product && product.stockQuantity <= 0) {
+        await db.update(schema.products)
+          .set({ inStock: false })
+          .where(eq(schema.products.id, item.productId));
+      }
+    }
   }
 }
 

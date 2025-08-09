@@ -9,6 +9,11 @@ import * as path from "path";
 import { fileURLToPath } from "url";
 import { setupAuth, isAuthenticated } from "./auth";
 import { setupStripe } from "./stripe";
+import { emailService } from "./email-service";
+import { adminService } from "./admin-service";
+import { taxShippingService } from "./tax-shipping-service";
+import { returnService } from "./return-service";
+import { bulkOperationsService } from "./bulk-operations-service";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -309,6 +314,320 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/placeholder/:width/:height", (_req, res) => {
     res.redirect(`https://via.placeholder.com/${_req.params.width}x${_req.params.height}`);
   });
+
+  // Password Reset Endpoints
+  app.post("/api/auth/forgot-password", async (req, res) => {
+    try {
+      const { email } = req.body;
+      const user = await databaseStorage.getUserByEmail(email);
+      
+      if (user) {
+        const token = await databaseStorage.createPasswordResetToken(user.id);
+        await emailService.sendPasswordReset(email, token);
+      }
+      
+      // Always return success to prevent email enumeration
+      res.json({ message: "If the email exists, a reset link has been sent" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to process password reset" });
+    }
+  });
+
+  app.post("/api/auth/reset-password", async (req, res) => {
+    try {
+      const { token, password } = req.body;
+      const success = await databaseStorage.resetPassword(token, password);
+      
+      if (success) {
+        res.json({ message: "Password reset successfully" });
+      } else {
+        res.status(400).json({ message: "Invalid or expired token" });
+      }
+    } catch (error) {
+      res.status(500).json({ message: "Failed to reset password" });
+    }
+  });
+
+  // Admin Dashboard Endpoints
+  app.get("/api/admin/dashboard", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const stats = await adminService.getDashboardStats();
+      res.json(stats);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch dashboard stats" });
+    }
+  });
+
+  app.get("/api/admin/sales-report", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const { startDate, endDate, groupBy } = req.query;
+      const report = await adminService.getSalesReport(
+        new Date(startDate as string),
+        new Date(endDate as string),
+        groupBy as 'day' | 'week' | 'month'
+      );
+      res.json(report);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to generate sales report" });
+    }
+  });
+
+  app.get("/api/admin/customer-report", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const report = await adminService.getCustomerReport();
+      res.json(report);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to generate customer report" });
+    }
+  });
+
+  app.get("/api/admin/inventory-report", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const report = await adminService.getInventoryReport();
+      res.json(report);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to generate inventory report" });
+    }
+  });
+
+  app.get("/api/admin/best-sellers", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const bestSellers = await adminService.getBestSellers();
+      res.json(bestSellers);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch best sellers" });
+    }
+  });
+
+  // Returns and Refunds
+  app.post("/api/returns", isAuthenticated, async (req, res) => {
+    try {
+      const returnRequest = await returnService.createReturn({
+        ...req.body,
+        userId: req.user.id
+      });
+      res.json(returnRequest);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to create return request" });
+    }
+  });
+
+  app.get("/api/returns/:id", isAuthenticated, async (req, res) => {
+    try {
+      const returnRequest = await returnService.getReturn(req.params.id);
+      if (!returnRequest) {
+        return res.status(404).json({ message: "Return not found" });
+      }
+      res.json(returnRequest);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch return" });
+    }
+  });
+
+  app.put("/api/returns/:id/status", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const { status, notes } = req.body;
+      const updated = await returnService.updateReturnStatus(req.params.id, status, notes);
+      res.json(updated);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update return status" });
+    }
+  });
+
+  app.post("/api/returns/:id/refund", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const { refundMethod } = req.body;
+      const result = await returnService.processRefund(req.params.id, refundMethod);
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to process refund" });
+    }
+  });
+
+  // Tax and Shipping
+  app.get("/api/tax-rates", async (req, res) => {
+    try {
+      const rates = await taxShippingService.getAllTaxRates();
+      res.json(rates);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch tax rates" });
+    }
+  });
+
+  app.get("/api/shipping-rates", async (req, res) => {
+    try {
+      const { subtotal, weight } = req.query;
+      if (subtotal && weight) {
+        const rates = await taxShippingService.getShippingRates(
+          parseFloat(subtotal as string),
+          parseFloat(weight as string)
+        );
+        res.json(rates);
+      } else {
+        const rates = await taxShippingService.getAllShippingRates();
+        res.json(rates);
+      }
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch shipping rates" });
+    }
+  });
+
+  app.post("/api/calculate-tax", async (req, res) => {
+    try {
+      const { subtotal, state } = req.body;
+      const tax = await taxShippingService.calculateTax(subtotal, state);
+      res.json({ tax });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to calculate tax" });
+    }
+  });
+
+  app.post("/api/calculate-shipping", async (req, res) => {
+    try {
+      const { subtotal, weight, method } = req.body;
+      const shipping = await taxShippingService.calculateShipping(subtotal, weight, method);
+      res.json({ shipping });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to calculate shipping" });
+    }
+  });
+
+  // Bulk Operations (Admin only)
+  app.post("/api/admin/bulk/export-products", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const csv = await bulkOperationsService.exportProducts();
+      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Disposition', 'attachment; filename="products.csv"');
+      res.send(csv);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to export products" });
+    }
+  });
+
+  app.post("/api/admin/bulk/import-products", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const { csvData } = req.body;
+      const result = await bulkOperationsService.importProducts(csvData);
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to import products" });
+    }
+  });
+
+  app.post("/api/admin/bulk/export-customers", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const csv = await bulkOperationsService.exportCustomers();
+      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Disposition', 'attachment; filename="customers.csv"');
+      res.send(csv);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to export customers" });
+    }
+  });
+
+  app.post("/api/admin/bulk/export-orders", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const { startDate, endDate } = req.body;
+      const csv = await bulkOperationsService.exportOrders(
+        startDate ? new Date(startDate) : undefined,
+        endDate ? new Date(endDate) : undefined
+      );
+      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Disposition', 'attachment; filename="orders.csv"');
+      res.send(csv);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to export orders" });
+    }
+  });
+
+  app.put("/api/admin/bulk/update-prices", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const { updates } = req.body;
+      const count = await bulkOperationsService.bulkUpdatePrices(updates);
+      res.json({ updated: count });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update prices" });
+    }
+  });
+
+  app.put("/api/admin/bulk/update-stock", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const { updates } = req.body;
+      const count = await bulkOperationsService.bulkUpdateStock(updates);
+      res.json({ updated: count });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update stock" });
+    }
+  });
+
+  // Initialize tax and shipping rates
+  await taxShippingService.initializeTaxRates();
+  await taxShippingService.initializeShippingRates();
 
   const httpServer = createServer(app);
   return httpServer;
