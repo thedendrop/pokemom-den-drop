@@ -652,6 +652,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // QuickBooks disconnect endpoint
+  app.get("/api/quickbooks/disconnect", async (req, res) => {
+    try {
+      // Clear QuickBooks integration from database
+      await db.delete(schema.integrations).where(eq(schema.integrations.name, 'quickbooks'));
+      
+      // Redirect to admin page with success message
+      res.redirect('/admin/quickbooks?disconnected=true');
+    } catch (error) {
+      console.error('QuickBooks disconnect error:', error);
+      res.redirect('/admin/quickbooks?error=disconnect_failed');
+    }
+  });
+
   app.get("/api/quickbooks/callback", async (req, res) => {
     try {
       await quickBooksService.handleCallback(req.url);
