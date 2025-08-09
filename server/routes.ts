@@ -6,11 +6,18 @@ import { randomUUID } from "crypto";
 import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
+import { setupAuth } from "./auth";
+import { setupStripe } from "./stripe";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Setup authentication routes
+  setupAuth(app);
+  
+  // Setup Stripe payment routes
+  setupStripe(app);
   // Categories
   app.get("/api/categories", async (req, res) => {
     try {

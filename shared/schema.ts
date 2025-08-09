@@ -54,6 +54,17 @@ export const products = pgTable("products", {
   index("products_slug_idx").on(table.slug),
 ]);
 
+// Session storage table for authentication
+export const sessions = pgTable(
+  "sessions",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: jsonb("sess").notNull(),
+    expire: timestamp("expire").notNull(),
+  },
+  (table) => [index("IDX_session_expire").on(table.expire)],
+);
+
 // Users table for customers and admins
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -63,6 +74,7 @@ export const users = pgTable("users", {
   lastName: text("last_name"),
   phone: varchar("phone"),
   role: varchar("role").default("customer"), // customer, admin, staff
+  stripeCustomerId: varchar("stripe_customer_id"), // Stripe customer ID for payments
   isActive: boolean("is_active").default(true),
   emailVerified: boolean("email_verified").default(false),
   lastLogin: timestamp("last_login"),
@@ -101,6 +113,8 @@ export const orders = pgTable("orders", {
   status: varchar("status").notNull().default("pending"), // pending, processing, shipped, delivered, cancelled
   paymentStatus: varchar("payment_status").notNull().default("pending"), // pending, paid, failed, refunded
   paymentMethod: varchar("payment_method"), // card, paypal, etc.
+  stripePaymentIntentId: varchar("stripe_payment_intent_id"), // Stripe payment intent ID
+  stripePaymentMethodId: varchar("stripe_payment_method_id"), // Stripe payment method ID
   subtotal: decimal("subtotal", { precision: 10, scale: 2 }).notNull(),
   tax: decimal("tax", { precision: 10, scale: 2 }).default("0"),
   shipping: decimal("shipping", { precision: 10, scale: 2 }).default("0"),
@@ -325,6 +339,7 @@ export const insertSubscriberSchema = createInsertSchema(subscribers).omit({
 });
 
 // Type exports
+export type Session = typeof sessions.$inferSelect;
 export type Category = typeof categories.$inferSelect;
 export type Product = typeof products.$inferSelect;
 export type User = typeof users.$inferSelect;

@@ -1,25 +1,31 @@
-import { useStripe, Elements, PaymentElement, useElements } from '@stripe/react-stripe-js';
-import { loadStripe } from '@stripe/stripe-js';
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
+import { useStripe, Elements, PaymentElement, useElements } from "@stripe/react-stripe-js";
+import { loadStripe } from "@stripe/stripe-js";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2, ShoppingCart } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Loader2 } from "lucide-react";
+import { useLocation } from "wouter";
 
-// Make sure to call `loadStripe` outside of a component's render to avoid
-// recreating the `Stripe` object on every render.
+// Make sure to call `loadStripe` outside of a component's render
 if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
-  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
+  throw new Error("Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY");
 }
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
-const CheckoutForm = () => {
+function CheckoutForm() {
   const stripe = useStripe();
   const elements = useElements();
   const { toast } = useToast();
+  const { clearCart } = useCart();
+  const [, setLocation] = useLocation();
   const [isProcessing, setIsProcessing] = useState(false);
-
+  const [orderId, setOrderId] = useState<string | null>(null);
+  
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -29,164 +35,271 @@ const CheckoutForm = () => {
 
     setIsProcessing(true);
 
-    try {
-      const { error } = await stripe.confirmPayment({
-        elements,
-        confirmParams: {
-          return_url: window.location.origin + "/order-confirmation",
-        },
-      });
+    const { error, paymentIntent } = await stripe.confirmPayment({
+      elements,
+      confirmParams: {
+        return_url: window.location.origin + "/order-confirmation",
+      },
+      redirect: "if_required",
+    });
 
-      if (error) {
-        toast({
-          title: "Payment Failed",
-          description: error.message,
-          variant: "destructive",
-        });
-      } else {
-        toast({
-          title: "Payment Successful",
-          description: "Thank you for your purchase!",
-        });
-      }
-    } catch (error) {
+    if (error) {
       toast({
-        title: "Payment Error",
-        description: "An unexpected error occurred. Please try again.",
+        title: "Payment Failed",
+        description: error.message,
         variant: "destructive",
       });
-    } finally {
       setIsProcessing(false);
+    } else if (paymentIntent && paymentIntent.status === "succeeded") {
+      // Confirm payment on backend
+      const sessionId = localStorage.getItem("sessionId");
+      await apiRequest("POST", "/api/confirm-payment", {
+        paymentIntentId: paymentIntent.id,
+        orderId: orderId,
+        sessionId: sessionId,
+      });
+      
+      clearCart();
+      toast({
+        title: "Payment Successful!",
+        description: "Thank you for your purchase!",
+      });
+      
+      setLocation("/order-confirmation");
     }
+    
+    setIsProcessing(false);
   };
 
   return (
-    <Card className="w-full max-w-md mx-auto">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <ShoppingCart className="h-5 w-5" />
-          Complete Your Order
-        </CardTitle>
-        <CardDescription>
-          Enter your payment details to complete your purchase
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Payment Information</CardTitle>
+          <CardDescription>Enter your payment details to complete your order</CardDescription>
+        </CardHeader>
+        <CardContent>
           <PaymentElement />
-          <Button 
-            type="submit" 
-            className="w-full" 
-            disabled={!stripe || !elements || isProcessing}
-          >
-            {isProcessing ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Processing...
-              </>
-            ) : (
-              'Complete Payment'
-            )}
-          </Button>
-        </form>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+      
+      <Button 
+        type="submit" 
+        disabled={!stripe || !elements || isProcessing}
+        className="w-full"
+        size="lg"
+      >
+        {isProcessing ? (
+          <>
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            Processing Payment...
+          </>
+        ) : (
+          "Complete Order"
+        )}
+      </Button>
+    </form>
   );
-};
+}
 
 export default function Checkout() {
   const [clientSecret, setClientSecret] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [customerInfo, setCustomerInfo] = useState({
+    email: "",
+    firstName: "",
+    lastName: "",
+    phone: "",
+  });
+  const [shippingAddress, setShippingAddress] = useState({
+    addressLine1: "",
+    addressLine2: "",
+    city: "",
+    state: "",
+    postalCode: "",
+    country: "US",
+  });
+  const { cartItems: cart } = useCart();
+  const { toast } = useToast();
+  const [orderId, setOrderId] = useState<string | null>(null);
+  const [step, setStep] = useState(1);
 
-  useEffect(() => {
-    // Get cart from localStorage
-    const sessionId = localStorage.getItem('cartSessionId') || 'default';
-    
-    // Create PaymentIntent as soon as the page loads
-    apiRequest("POST", "/api/create-payment-intent", { sessionId })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.clientSecret) {
-          setClientSecret(data.clientSecret);
-        } else {
-          setError(data.message || "Failed to create payment session");
-        }
-      })
-      .catch((err) => {
-        setError("Failed to initialize checkout. Please try again.");
-        console.error('Checkout initialization error:', err);
-      })
-      .finally(() => {
-        setLoading(false);
+  const handleCreatePaymentIntent = async () => {
+    if (!customerInfo.email || !customerInfo.firstName || !customerInfo.lastName) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all required fields",
+        variant: "destructive",
       });
-  }, []);
+      return;
+    }
+    
+    if (!shippingAddress.addressLine1 || !shippingAddress.city || 
+        !shippingAddress.state || !shippingAddress.postalCode) {
+      toast({
+        title: "Missing Address",
+        description: "Please fill in all address fields",
+        variant: "destructive",
+      });
+      return;
+    }
 
-  if (loading) {
+    try {
+      const sessionId = localStorage.getItem("sessionId");
+      const data = await apiRequest("POST", "/api/create-payment-intent", {
+        sessionId,
+        customerInfo,
+        shippingAddress,
+      });
+      
+      setClientSecret(data.clientSecret);
+      setOrderId(data.orderId);
+      setStep(2);
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to initialize checkout",
+        variant: "destructive",
+      });
+    }
+  };
+
+  if (!cart || cart.length === 0) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-pink-50">
-        <Card className="w-full max-w-md mx-auto">
+      <div className="min-h-screen flex items-center justify-center">
+        <Card className="w-full max-w-md">
           <CardContent className="pt-6">
-            <div className="flex items-center justify-center space-x-2">
-              <Loader2 className="h-6 w-6 animate-spin text-purple-600" />
-              <span>Loading checkout...</span>
-            </div>
+            <p className="text-center text-gray-600">Your cart is empty</p>
           </CardContent>
         </Card>
       </div>
     );
   }
 
-  if (error) {
+  if (step === 1) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-pink-50 p-4">
-        <Card className="w-full max-w-md mx-auto">
-          <CardHeader>
-            <CardTitle className="text-red-600">Checkout Error</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-gray-600 mb-4">{error}</p>
-            <Button 
-              onClick={() => window.location.href = '/cart'} 
-              variant="outline" 
-              className="w-full"
-            >
-              Return to Cart
-            </Button>
-          </CardContent>
-        </Card>
+      <div className="min-h-screen bg-gradient-to-b from-purple-50 to-pink-50 p-4">
+        <div className="max-w-2xl mx-auto">
+          <h1 className="text-3xl font-bold mb-8">Checkout</h1>
+          
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>Customer Information</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="firstName">First Name *</Label>
+                  <Input
+                    id="firstName"
+                    value={customerInfo.firstName}
+                    onChange={(e) => setCustomerInfo({ ...customerInfo, firstName: e.target.value })}
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="lastName">Last Name *</Label>
+                  <Input
+                    id="lastName"
+                    value={customerInfo.lastName}
+                    onChange={(e) => setCustomerInfo({ ...customerInfo, lastName: e.target.value })}
+                    required
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email">Email *</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={customerInfo.email}
+                  onChange={(e) => setCustomerInfo({ ...customerInfo, email: e.target.value })}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="phone">Phone</Label>
+                <Input
+                  id="phone"
+                  type="tel"
+                  value={customerInfo.phone}
+                  onChange={(e) => setCustomerInfo({ ...customerInfo, phone: e.target.value })}
+                />
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>Shipping Address</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="addressLine1">Address Line 1 *</Label>
+                <Input
+                  id="addressLine1"
+                  value={shippingAddress.addressLine1}
+                  onChange={(e) => setShippingAddress({ ...shippingAddress, addressLine1: e.target.value })}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="addressLine2">Address Line 2</Label>
+                <Input
+                  id="addressLine2"
+                  value={shippingAddress.addressLine2}
+                  onChange={(e) => setShippingAddress({ ...shippingAddress, addressLine2: e.target.value })}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="city">City *</Label>
+                  <Input
+                    id="city"
+                    value={shippingAddress.city}
+                    onChange={(e) => setShippingAddress({ ...shippingAddress, city: e.target.value })}
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="state">State *</Label>
+                  <Input
+                    id="state"
+                    value={shippingAddress.state}
+                    onChange={(e) => setShippingAddress({ ...shippingAddress, state: e.target.value })}
+                    required
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="postalCode">ZIP Code *</Label>
+                <Input
+                  id="postalCode"
+                  value={shippingAddress.postalCode}
+                  onChange={(e) => setShippingAddress({ ...shippingAddress, postalCode: e.target.value })}
+                  required
+                />
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Button onClick={handleCreatePaymentIntent} className="w-full" size="lg">
+            Continue to Payment
+          </Button>
+        </div>
       </div>
     );
   }
 
-  if (!clientSecret) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-pink-50 p-4">
-        <Card className="w-full max-w-md mx-auto">
-          <CardHeader>
-            <CardTitle>No Payment Required</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-gray-600 mb-4">Your cart appears to be empty.</p>
-            <Button 
-              onClick={() => window.location.href = '/products'} 
-              className="w-full"
-            >
-              Continue Shopping
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
-  // Make SURE to wrap the form in <Elements> which provides the stripe context.
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 p-4 pt-20">
-      <div className="container mx-auto">
-        <Elements stripe={stripePromise} options={{ clientSecret }}>
-          <CheckoutForm />
-        </Elements>
+    <div className="min-h-screen bg-gradient-to-b from-purple-50 to-pink-50 p-4">
+      <div className="max-w-2xl mx-auto">
+        <h1 className="text-3xl font-bold mb-8">Complete Your Order</h1>
+        
+        {clientSecret && (
+          <Elements stripe={stripePromise} options={{ clientSecret }}>
+            <CheckoutForm />
+          </Elements>
+        )}
       </div>
     </div>
   );

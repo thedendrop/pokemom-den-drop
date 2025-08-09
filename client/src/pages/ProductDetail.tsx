@@ -158,6 +158,30 @@ export default function ProductDetail() {
               )}
             </div>
 
+            {/* Stock Status */}
+            <div className="mb-6 p-3 bg-gray-50 rounded-lg">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium text-gray-600">Availability:</span>
+                {product.inStock ? (
+                  <div className="flex items-center gap-2">
+                    <span className="text-green-600 font-semibold">In Stock</span>
+                    {product.trackInventory && product.stockQuantity !== null && (
+                      <Badge variant="secondary" className="text-xs">
+                        {product.stockQuantity} available
+                      </Badge>
+                    )}
+                  </div>
+                ) : (
+                  <span className="text-red-600 font-semibold">Out of Stock</span>
+                )}
+              </div>
+              {product.trackInventory && product.stockQuantity !== null && product.stockQuantity <= 5 && product.stockQuantity > 0 && (
+                <p className="text-xs text-orange-600 mt-2">
+                  ⚡ Only {product.stockQuantity} left - order soon!
+                </p>
+              )}
+            </div>
+
 
             {/* Tags */}
             {product.tags && product.tags.length > 0 && (

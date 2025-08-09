@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Search, ShoppingCart, Menu, Gift } from 'lucide-react';
+import { Search, ShoppingCart, Menu, Gift, User, LogOut, Package } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useCart } from '@/contexts/CartContext';
 import { Badge } from '@/components/ui/badge';
 import { useQuery } from '@tanstack/react-query';
 import { Category } from '@shared/schema';
+import { useAuth, useLogout } from '@/hooks/useAuth';
 import {
   Sheet,
   SheetContent,
@@ -20,10 +21,16 @@ import logo_copy from "@assets/logo copy.png";
 export default function Header() {
   const [location] = useLocation();
   const { getCartItemCount } = useCart();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
+  const logoutMutation = useLogout();
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const cartItemCount = getCartItemCount();
+  
+  const handleLogout = () => {
+    logoutMutation.mutate();
+  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -113,20 +120,61 @@ export default function Header() {
               ))}
             </nav>
 
-            {/* Cart Button */}
-            <Link href="/cart" className="relative">
-              <Button
-                size="sm"
-                className="bg-pokemom-purple text-white hover:bg-purple-700 transition-colors rounded-full p-2"
-              >
-                <ShoppingCart className="h-4 w-4" />
-              </Button>
-              {cartItemCount > 0 && (
-                <Badge className="absolute -top-2 -right-2 bg-pokemom-pink text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
-                  {cartItemCount}
-                </Badge>
+            {/* User Account & Cart Buttons */}
+            <div className="flex items-center gap-2">
+              {!authLoading && (
+                <>
+                  {isAuthenticated ? (
+                    <div className="flex items-center gap-2">
+                      <Link href="/orders">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="hidden sm:flex items-center gap-2"
+                        >
+                          <Package className="h-4 w-4" />
+                          <span className="hidden md:inline">Orders</span>
+                        </Button>
+                      </Link>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={handleLogout}
+                        className="hidden sm:flex items-center gap-2"
+                      >
+                        <LogOut className="h-4 w-4" />
+                        <span className="hidden md:inline">Logout</span>
+                      </Button>
+                    </div>
+                  ) : (
+                    <Link href="/login">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="hidden sm:flex items-center gap-2"
+                      >
+                        <User className="h-4 w-4" />
+                        <span className="hidden md:inline">Login</span>
+                      </Button>
+                    </Link>
+                  )}
+                </>
               )}
-            </Link>
+              
+              <Link href="/cart" className="relative">
+                <Button
+                  size="sm"
+                  className="bg-pokemom-purple text-white hover:bg-purple-700 transition-colors rounded-full p-2"
+                >
+                  <ShoppingCart className="h-4 w-4" />
+                </Button>
+                {cartItemCount > 0 && (
+                  <Badge className="absolute -top-2 -right-2 bg-pokemom-pink text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
+                    {cartItemCount}
+                  </Badge>
+                )}
+              </Link>
+            </div>
 
             {/* Mobile Menu */}
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -172,6 +220,42 @@ export default function Header() {
                         {item.name}
                       </Link>
                     ))}
+                    
+                    {/* Mobile Auth Links */}
+                    <div className="pt-4 border-t">
+                      {!authLoading && (
+                        <>
+                          {isAuthenticated ? (
+                            <>
+                              <Link
+                                href="/orders"
+                                className="block text-gray-700 hover:text-pokemom-purple font-medium transition-colors py-2"
+                                onClick={() => setMobileMenuOpen(false)}
+                              >
+                                My Orders
+                              </Link>
+                              <button
+                                onClick={() => {
+                                  handleLogout();
+                                  setMobileMenuOpen(false);
+                                }}
+                                className="block w-full text-left text-gray-700 hover:text-pokemom-purple font-medium transition-colors py-2"
+                              >
+                                Logout
+                              </button>
+                            </>
+                          ) : (
+                            <Link
+                              href="/login"
+                              className="block text-gray-700 hover:text-pokemom-purple font-medium transition-colors py-2"
+                              onClick={() => setMobileMenuOpen(false)}
+                            >
+                              Login / Sign Up
+                            </Link>
+                          )}
+                        </>
+                      )}
+                    </div>
                   </nav>
                 </div>
               </SheetContent>

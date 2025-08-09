@@ -263,6 +263,18 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
+  async updateUserLastLogin(userId: string): Promise<void> {
+    await db.update(schema.users)
+      .set({ lastLogin: new Date() })
+      .where(eq(schema.users.id, userId));
+  }
+
+  async updateUserStripeCustomerId(userId: string, stripeCustomerId: string): Promise<void> {
+    await db.update(schema.users)
+      .set({ stripeCustomerId, updatedAt: new Date() })
+      .where(eq(schema.users.id, userId));
+  }
+
   // Orders
   async createOrder(insertOrder: InsertOrder): Promise<Order> {
     // Generate order number
@@ -318,6 +330,29 @@ export class DatabaseStorage implements IStorage {
       .where(eq(schema.orders.id, id))
       .returning();
     return order;
+  }
+
+  async updateOrderPaymentStatus(orderId: string, paymentStatus: string, orderStatus: string): Promise<void> {
+    await db.update(schema.orders)
+      .set({ 
+        paymentStatus,
+        status: orderStatus,
+        updatedAt: new Date()
+      })
+      .where(eq(schema.orders.id, orderId));
+  }
+
+  async getOrderNumber(orderId: string): Promise<string | undefined> {
+    const [order] = await db.select({ orderNumber: schema.orders.orderNumber })
+      .from(schema.orders)
+      .where(eq(schema.orders.id, orderId));
+    return order?.orderNumber;
+  }
+
+  async getUserOrders(userId: string): Promise<Order[]> {
+    return await db.select().from(schema.orders)
+      .where(eq(schema.orders.userId, userId))
+      .orderBy(desc(schema.orders.createdAt));
   }
 
   // Reviews
