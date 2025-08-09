@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./shopify-storage";
+import { databaseStorage } from "./database-storage";
 import { insertCartItemSchema } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -134,10 +135,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Testimonials
+  // Testimonials - use database storage for testimonials
   app.get("/api/testimonials", async (req, res) => {
     try {
-      const testimonials = await storage.getTestimonials();
+      const testimonials = await databaseStorage.getTestimonials();
       res.json(testimonials);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch testimonials" });
