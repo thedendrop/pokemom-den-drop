@@ -74,17 +74,32 @@ class FacetFiltersForm extends HTMLElement {
   }
 
   static renderProductGridContainer(html) {
-    document.getElementById('ProductGridContainer').innerHTML = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductGridContainer').innerHTML;
+    const parsedDoc = new DOMParser().parseFromString(html, 'text/html');
+    const sourceContainer = parsedDoc.getElementById('ProductGridContainer');
+    const targetContainer = document.getElementById('ProductGridContainer');
+    
+    if (sourceContainer && targetContainer) {
+      // Clear target and clone content safely
+      targetContainer.innerHTML = '';
+      const clonedContent = sourceContainer.cloneNode(true);
+      while (clonedContent.firstChild) {
+        targetContainer.appendChild(clonedContent.firstChild);
+      }
+    }
   }
 
   static renderProductCount(html) {
-    const count = new DOMParser().parseFromString(html, 'text/html').getElementById('ProductCount').innerHTML
+    const parsedDoc = new DOMParser().parseFromString(html, 'text/html');
+    const sourceCount = parsedDoc.getElementById('ProductCount');
     const container = document.getElementById('ProductCount');
     const containerDesktop = document.getElementById('ProductCountDesktop');
-    container.innerHTML = count;
-    container.classList.remove('loading');
-    if (containerDesktop) {
-      containerDesktop.innerHTML = count;
+    
+    if (sourceCount && container) {
+      container.textContent = sourceCount.textContent;
+      container.classList.remove('loading');
+    }
+    if (sourceCount && containerDesktop) {
+      containerDesktop.textContent = sourceCount.textContent;
       containerDesktop.classList.remove('loading');
     }
   }
@@ -102,7 +117,14 @@ class FacetFiltersForm extends HTMLElement {
     const countsToRender = Array.from(facetDetailsElements).find(matchesIndex);
 
     facetsToRender.forEach((element) => {
-      document.querySelector(`.js-filter[data-index="${element.dataset.index}"]`).innerHTML = element.innerHTML;
+      const target = document.querySelector(`.js-filter[data-index="${element.dataset.index}"]`);
+      if (target) {
+        target.innerHTML = '';
+        const clonedElement = element.cloneNode(true);
+        while (clonedElement.firstChild) {
+          target.appendChild(clonedElement.firstChild);
+        }
+      }
     });
 
     FacetFiltersForm.renderActiveFacets(parsedHTML);
@@ -116,8 +138,14 @@ class FacetFiltersForm extends HTMLElement {
 
     activeFacetElementSelectors.forEach((selector) => {
       const activeFacetsElement = html.querySelector(selector);
-      if (!activeFacetsElement) return;
-      document.querySelector(selector).innerHTML = activeFacetsElement.innerHTML;
+      const target = document.querySelector(selector);
+      if (!activeFacetsElement || !target) return;
+      
+      target.innerHTML = '';
+      const clonedElement = activeFacetsElement.cloneNode(true);
+      while (clonedElement.firstChild) {
+        target.appendChild(clonedElement.firstChild);
+      }
     })
 
     FacetFiltersForm.toggleActiveFacets(false);
@@ -127,8 +155,15 @@ class FacetFiltersForm extends HTMLElement {
     const mobileElementSelectors = ['.mobile-facets__open', '.mobile-facets__count', '.sorting'];
 
     mobileElementSelectors.forEach((selector) => {
-      if (!html.querySelector(selector)) return;
-      document.querySelector(selector).innerHTML = html.querySelector(selector).innerHTML;
+      const sourceElement = html.querySelector(selector);
+      const target = document.querySelector(selector);
+      if (!sourceElement || !target) return;
+      
+      target.innerHTML = '';
+      const clonedElement = sourceElement.cloneNode(true);
+      while (clonedElement.firstChild) {
+        target.appendChild(clonedElement.firstChild);
+      }
     });
 
     document.getElementById('FacetFiltersFormMobile').closest('menu-drawer').bindEvents();
@@ -142,11 +177,13 @@ class FacetFiltersForm extends HTMLElement {
     const sourceElementAccessibility = source.querySelector('.facets__summary');
 
     if (sourceElement && targetElement) {
-      target.querySelector('.facets__selected').outerHTML = source.querySelector('.facets__selected').outerHTML;
+      const clonedElement = sourceElement.cloneNode(true);
+      targetElement.parentNode.replaceChild(clonedElement, targetElement);
     }
 
     if (targetElementAccessibility && sourceElementAccessibility) {
-      target.querySelector('.facets__summary').outerHTML = source.querySelector('.facets__summary').outerHTML;
+      const clonedElementAccessibility = sourceElementAccessibility.cloneNode(true);
+      targetElementAccessibility.parentNode.replaceChild(clonedElementAccessibility, targetElementAccessibility);
     }
   }
 
