@@ -61,8 +61,8 @@ export default function QuickView({ product, children }: QuickViewProps) {
     setIsOpen(false);
   };
 
-  const discountPercentage = product.compareAtPrice 
-    ? Math.round(((Number(product.compareAtPrice) - Number(product.price)) / Number(product.compareAtPrice)) * 100)
+  const discountPercentage = product.originalPrice 
+    ? Math.round(((Number(product.originalPrice) - Number(product.price)) / Number(product.originalPrice)) * 100)
     : 0;
 
   return (
@@ -130,9 +130,9 @@ export default function QuickView({ product, children }: QuickViewProps) {
               <span className="text-3xl font-bold text-pokemom-purple">
                 ${typeof product.price === 'string' ? product.price : Number(product.price).toFixed(2)}
               </span>
-              {product.compareAtPrice && (
+              {product.originalPrice && (
                 <span className="text-xl text-gray-500 line-through">
-                  ${typeof product.compareAtPrice === 'string' ? product.compareAtPrice : Number(product.compareAtPrice).toFixed(2)}
+                  ${typeof product.originalPrice === 'string' ? product.originalPrice : Number(product.originalPrice).toFixed(2)}
                 </span>
               )}
             </div>
@@ -148,10 +148,12 @@ export default function QuickView({ product, children }: QuickViewProps) {
             </div>
 
             {/* Description */}
-            <div 
-              className="text-gray-600 leading-relaxed prose prose-sm max-w-none"
-              dangerouslySetInnerHTML={{ __html: product.description }}
-            />
+            {product.description && (
+              <div 
+                className="text-gray-600 leading-relaxed prose prose-sm max-w-none"
+                dangerouslySetInnerHTML={{ __html: product.description }}
+              />
+            )}
 
             {/* Tags */}
             {product.tags && product.tags.length > 0 && (

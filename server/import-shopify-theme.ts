@@ -124,7 +124,13 @@ async function importShopifyTheme() {
       description: "Premium Loungefly mini backpack featuring Bulbasaur design. Shiny green with grass-type details. Perfect for Pokémon trainers!",
       price: "75.00",
       originalPrice: "85.00",
-      imageUrl: "/api/images/08b556bad64c4099af1c59d3b0b3dbd2lg_1754668625701.webp",  // Correct - Bulbasaur backpack
+      imageUrl: "/api/images/08b556bad64c4099af1c59d3b0b3dbd2lg_1754712075060.webp",  // Main Bulbasaur image
+      images: [
+        "/api/images/08b556bad64c4099af1c59d3b0b3dbd2lg_1754712075060.webp",
+        "/api/images/5ef4350be29f41b9927e61b1be143a19sm_1754712075058.jpg",
+        "/api/images/be4598d7098f4d65afd66914d16a289fsm_1754712075059.webp",
+        "/api/images/7beb61147f01478bb5515e9c94b67b77sm_1754712075059.webp"
+      ],
       categoryId: insertedCategories[4].id,
       featured: true,
       tags: ["loungefly", "pokemon", "backpack", "bulbasaur"]
@@ -135,7 +141,15 @@ async function importShopifyTheme() {
       description: "Adorable Loungefly mini backpack featuring My Melody and Kuromi in a sweet cake design. Pink, black and white with heart details!",
       price: "75.00",
       originalPrice: "85.00",
-      imageUrl: "/api/images/Sanrio%20My%20Melody%20%26%20Kuromi%20Cake%20Mini%20Backpack%2C%20%2C%20hi-res_1754711984733.png",
+      imageUrl: "/api/images/Sanrio%20My%20Melody%20%26%20Kuromi%20Cake%20Mini%20Backpack%2C%20%2C%20hi-res_1754711984732.jpg",
+      images: [
+        "/api/images/Sanrio%20My%20Melody%20%26%20Kuromi%20Cake%20Mini%20Backpack%2C%20%2C%20hi-res_1754711984732.jpg",
+        "/api/images/Sanrio%20My%20Melody%20%26%20Kuromi%20Cake%20Mini%20Backpack%2C%20%2C%20hi-res_1754711984733.png",
+        "/api/images/Sanrio%20My%20Melody%20%26%20Kuromi%20Cake%20Mini%20Backpack%2C%20%2C%20hi-res%20(1)_1754711984730.png",
+        "/api/images/Sanrio%20My%20Melody%20%26%20Kuromi%20Cake%20Mini%20Backpack%2C%20%2C%20hi-res%20(2)_1754711984728.png",
+        "/api/images/Sanrio%20My%20Melody%20%26%20Kuromi%20Cake%20Mini%20Backpack%2C%20%2C%20hi-res%20(3)_1754711984726.png",
+        "/api/images/Sanrio%20My%20Melody%20%26%20Kuromi%20Cake%20Mini%20Backpack%2C%20%2C%20hi-res%20(4)_1754711984724.png"
+      ],
       categoryId: insertedCategories[4].id,
       tags: ["loungefly", "sanrio", "backpack", "my-melody", "kuromi"]
     },
@@ -144,7 +158,15 @@ async function importShopifyTheme() {
       slug: "demon-slayer-nezuko-kamado-cosplay-mini-backpack",
       description: "Premium Loungefly backpack featuring Nezuko Kamado design. Pink geometric pattern with bamboo and character details!",
       price: "70.00",
-      imageUrl: "/api/images/Demon%20Slayer%20Nezuko%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res_1754711984737.png",
+      imageUrl: "/api/images/Demon%20Slayer%20Nezuko%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res_1754711984737.jpg",
+      images: [
+        "/api/images/Demon%20Slayer%20Nezuko%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res_1754711984737.jpg",
+        "/api/images/Demon%20Slayer%20Nezuko%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res_1754711984737.png",
+        "/api/images/Demon%20Slayer%20Nezuko%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res%20(1)_1754711984736.jpg",
+        "/api/images/Demon%20Slayer%20Nezuko%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res%20(1)_1754711984736.png",
+        "/api/images/Demon%20Slayer%20Nezuko%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res%20(2)_1754711984735.png",
+        "/api/images/Demon%20Slayer%20Nezuko%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res%20(3)_1754711984734.png"
+      ],
       categoryId: insertedCategories[4].id,
       isNew: true,
       tags: ["loungefly", "demon-slayer", "backpack", "nezuko", "anime"]
@@ -154,7 +176,14 @@ async function importShopifyTheme() {
       slug: "demon-slayer-tanjiro-kamado-cosplay-mini-backpack",
       description: "Premium Loungefly backpack featuring Tanjiro Kamado design. Green checkered pattern with character outfit details!",
       price: "70.00",
-      imageUrl: "/api/images/Demon%20Slayer%20Tanjiro%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res%20(3)_1754711984738.png",
+      imageUrl: "/api/images/Demon%20Slayer%20Tanjiro%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res_1754712075057.jpg",
+      images: [
+        "/api/images/Demon%20Slayer%20Tanjiro%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res_1754712075057.jpg",
+        "/api/images/Demon%20Slayer%20Tanjiro%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res_1754712075058.png",
+        "/api/images/Demon%20Slayer%20Tanjiro%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res%20(1)_1754712075057.png",
+        "/api/images/Demon%20Slayer%20Tanjiro%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res%20(2)_1754712075056.png",
+        "/api/images/Demon%20Slayer%20Tanjiro%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res%20(3)_1754711984738.png"
+      ],
       categoryId: insertedCategories[4].id,
       tags: ["loungefly", "demon-slayer", "backpack", "tanjiro", "anime"]
     },
