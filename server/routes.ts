@@ -3,6 +3,12 @@ import { createServer, type Server } from "http";
 import { databaseStorage } from "./database-storage";
 import { insertCartItemSchema } from "@shared/schema";
 import { randomUUID } from "crypto";
+import * as fs from "fs";
+import * as path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Categories
@@ -194,9 +200,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(500).json({ message: "Payment system not configured" });
       }
 
-      const Stripe = require('stripe');
+      const { default: Stripe } = await import('stripe');
       const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-        apiVersion: "2023-10-16",
+        apiVersion: "2025-07-30.basil",
       });
 
       const paymentIntent = await stripe.paymentIntents.create({
@@ -221,6 +227,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Legacy checkout endpoint - redirect to new checkout page
   app.post("/api/create-checkout", async (req, res) => {
     res.json({ checkoutUrl: "/checkout" });
+  });
+
+  // Serve actual product images from attached_assets
+  app.get("/api/images/:filename", (req, res) => {
+    const filename = req.params.filename;
+    const imagePath = path.join(__dirname, "../attached_assets", filename);
+    
+    // Check if file exists
+    if (!fs.existsSync(imagePath)) {
+      return res.status(404).json({ error: "Image not found" });
+    }
+    
+    res.sendFile(imagePath);
+  });
+  
+  // Serve placeholder images when no real image available
+  app.get("/api/placeholder/:width/:height", (_req, res) => {
+    res.redirect(`https://via.placeholder.com/${_req.params.width}x${_req.params.height}`);
   });
 
   const httpServer = createServer(app);
