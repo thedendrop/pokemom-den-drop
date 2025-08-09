@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { databaseStorage } from "./database-storage";
+import { storage } from "./storage";
 import { insertCartItemSchema } from "@shared/schema";
 import { randomUUID } from "crypto";
 import * as fs from "fs";
