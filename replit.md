@@ -6,6 +6,12 @@ The Den Drop is a production-ready, full-stack e-commerce web application built 
 
 # Recent Major Updates (January 2025)
 
+## Newsletter & Waitlist System Implementation (August 11, 2025)
+- **Join Waitlist Button Fixed**: Implemented complete functionality for Den Drop waitlist signup
+- **Newsletter Subscription Active**: Full email subscription system with database storage
+- **SendGrid Integration**: API key configured, awaiting sender email verification
+- **Category Images Updated**: All product categories now display correct user-provided images
+
 ## Brand Consistency Update (August 11, 2025)
 - **Complete Brand Alignment**: Replaced all "Pokemon" references with "Pokemom" throughout the entire codebase
 - **Database Updates**: Updated all product names, descriptions, categories, and tags to use "Pokemom" branding

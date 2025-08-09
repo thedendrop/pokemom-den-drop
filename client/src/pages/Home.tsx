@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { useQuery, useMutation } from '@tanstack/react-query';
 import { Category, Product, Testimonial } from '@shared/schema';
 import HeroSection from '@/components/HeroSection';
 import CategoryCard from '@/components/CategoryCard';
@@ -10,12 +11,18 @@ import LoadingSpinner from '@/components/LoadingSpinner';
 import RecentlyViewed from '@/components/RecentlyViewed';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
+import { useToast } from '@/hooks/use-toast';
+import { apiRequest } from '@/lib/queryClient';
+import { trackWaitlistSignup } from '@/utils/analytics';
 
 import ownerPhoto from "@assets/494675124_3919258244886630_1586065810209003273_n_1754671785947.jpg";
 import viridiaImage from "@assets/chibi pokemon.ps_1754672564917.png";
 import lemoraImage from "@assets/photo (19)_1754673243472.jpeg";
 
 export default function Home() {
+  const [waitlistEmail, setWaitlistEmail] = useState('');
+  const { toast } = useToast();
+  
   const { data: categories = [], isLoading: categoriesLoading } = useQuery<Category[]>({
     queryKey: ['/api/categories'],
   });
@@ -25,6 +32,40 @@ export default function Home() {
   const { data: testimonials = [], isLoading: testimonialsLoading } = useQuery<Testimonial[]>({
     queryKey: ['/api/testimonials'],
   });
+
+  const waitlistMutation = useMutation({
+    mutationFn: async (data: { email: string; name?: string }) => {
+      return await apiRequest('POST', '/api/newsletter', data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "You're on the list!",
+        description: "Thanks for joining the Den Drop waitlist. We'll notify you when we launch!",
+      });
+      setWaitlistEmail('');
+      trackWaitlistSignup();
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Oops, something went wrong",
+        description: error.message || "Please try again later",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleWaitlistSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!waitlistEmail) {
+      toast({
+        title: "Email required",
+        description: "Please enter your email address",
+        variant: "destructive",
+      });
+      return;
+    }
+    waitlistMutation.mutate({ email: waitlistEmail, name: 'Den Drop Waitlist' });
+  };
 
   const categoryColorClasses = [
     "from-purple-50 to-pink-50",
@@ -203,16 +244,23 @@ export default function Home() {
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Join the Den Drop Waitlist</h3>
               <p className="text-gray-600 mb-6">Be the first to know when Den Drop launches and get exclusive early access to our starter sets!</p>
               
-              <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+              <form onSubmit={handleWaitlistSubmit} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
                 <input 
                   type="email" 
                   placeholder="Enter your email address"
+                  value={waitlistEmail}
+                  onChange={(e) => setWaitlistEmail(e.target.value)}
                   className="flex-1 px-4 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent"
+                  disabled={waitlistMutation.isPending}
                 />
-                <button className="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-8 py-3 rounded-2xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200 whitespace-nowrap">
-                  Join Waitlist
+                <button 
+                  type="submit"
+                  disabled={waitlistMutation.isPending}
+                  className="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-8 py-3 rounded-2xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {waitlistMutation.isPending ? 'Joining...' : 'Join Waitlist'}
                 </button>
-              </div>
+              </form>
               
               <p className="text-xs text-gray-500 mt-4">No spam, just updates on our emotional wellness journey for kids</p>
             </div>
