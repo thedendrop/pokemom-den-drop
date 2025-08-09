@@ -76,8 +76,8 @@ async function importShopifyTheme() {
       name: "Pokémom Back-to-School Mystery Kit",
       slug: "pokemom-back-to-school-mystery-kit",
       description: "Perfect for young trainers heading back to school! Each kit includes surprise Pokémon cards, themed stationery, and fun accessories.",
-      price: "24.99",
-      originalPrice: "29.99",
+      price: "34.99",
+      originalPrice: "39.99",
       imageUrl: "/api/images/20250806_193834%20(1).jpg",  // This is the actual mystery box image
       categoryId: insertedCategories[1].id,
       featured: true,

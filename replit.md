@@ -22,6 +22,7 @@ The Den Drop is a production-ready, full-stack e-commerce web application built 
   - My Super Awesome Pokémon Journey Notebook with 365 days of activities (5 product images)
   - Mystery boxes with actual product photos
   - Birthday goodie bags with "Photos Coming Soon" placeholder
+- **Pricing Strategy**: Main mystery box at $34.99 (57-71% margin), Mini at $9.99, School Day at $19.99
 - **Authentication Ready**: Implemented bcrypt password hashing for user authentication
 - **Admin Credentials**: admin@thedendrop.com / admin123
 
