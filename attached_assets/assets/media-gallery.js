@@ -70,7 +70,7 @@ if (!customElements.get('media-gallery')) {
       if (!image) return;
       image.onload = () => {
         this.elements.liveRegion.setAttribute('aria-hidden', false);
-        this.elements.liveRegion.innerHTML = window.accessibilityStrings.imageAvailable.replace(
+        this.elements.liveRegion.textContent = window.accessibilityStrings.imageAvailable.replace(
           '[index]',
           position
         );
