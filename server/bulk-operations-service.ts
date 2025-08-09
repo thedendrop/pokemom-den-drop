@@ -45,11 +45,19 @@ export class BulkOperationsService {
     let imported = 0;
 
     try {
-      const records = parse(csvData, {
+      // Remove BOM character if present
+      const cleanCsvData = csvData.replace(/^\uFEFF/, '');
+      
+      const records = parse(cleanCsvData, {
         columns: true,
         skip_empty_lines: true,
         trim: true
       });
+
+      console.log('CSV parsing complete. Records found:', records.length);
+      if (records.length > 0) {
+        console.log('First record:', records[0]);
+      }
 
       for (let index = 0; index < records.length; index++) {
         const record = records[index];
