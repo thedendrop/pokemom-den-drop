@@ -23,6 +23,7 @@ import ShippingPolicy from "@/pages/ShippingPolicy";
 import RefundPolicy from "@/pages/RefundPolicy";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
+import Terms from "@/pages/Terms";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PromoBar from "@/components/PromoBar";
@@ -45,7 +46,10 @@ function Router() {
       <Route path="/shipping-policy" component={ShippingPolicy} />
       <Route path="/refund-policy" component={RefundPolicy} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
+      <Route path="/terms" component={Terms} />
+      <Route path="/eula" component={Terms} />
       <Route component={NotFound} />
     </Switch>
   );

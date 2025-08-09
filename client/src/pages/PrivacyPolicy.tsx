@@ -1,127 +1,143 @@
-import { Shield, Eye, Lock, Users } from 'lucide-react';
-import SEO from '@/components/SEO';
+import { useEffect } from 'react';
+import { Card } from '@/components/ui/card';
 
 export default function PrivacyPolicy() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      <SEO 
-        title="Privacy Policy"
-        description="Read The Pokémom Den's Privacy Policy. We respect your privacy and protect your personal information when shopping for Pokémon mystery boxes."
-        keywords="privacy policy, pokemom den privacy, data protection, personal information"
-      />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-white rounded-lg shadow-sm p-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">Privacy Policy</h1>
-          <p className="text-gray-600 mb-8">Last updated: January 2024</p>
-          
-          <div className="space-y-8">
-            <div className="flex items-start space-x-4">
-              <Shield className="h-6 w-6 text-pokemom-purple mt-1 flex-shrink-0" />
-              <div>
-                <h2 className="text-xl font-semibold text-gray-900 mb-4">Our Privacy Commitment</h2>
-                <p className="text-gray-600">
-                  At The Pokemom Den, we respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website or make purchases.
-                </p>
-              </div>
+    <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <Card className="p-8">
+        <h1 className="text-3xl font-bold mb-8">Privacy Policy</h1>
+        <p className="text-sm text-muted-foreground mb-6">Last updated: January 11, 2025</p>
+
+        <div className="space-y-6 text-sm">
+          <section>
+            <h2 className="text-xl font-semibold mb-3">1. Introduction</h2>
+            <p>
+              The Den Drop ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website thedendrop.com and use our services.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">2. Information We Collect</h2>
+            <h3 className="text-lg font-medium mb-2">Personal Information</h3>
+            <ul className="list-disc pl-6 space-y-1">
+              <li>Name and contact information (email address, phone number, shipping address)</li>
+              <li>Payment information (credit card details processed securely through Stripe)</li>
+              <li>Account credentials (username and encrypted password)</li>
+              <li>Order history and preferences</li>
+              <li>Communication preferences and newsletter subscriptions</li>
+            </ul>
+
+            <h3 className="text-lg font-medium mb-2 mt-4">Automatically Collected Information</h3>
+            <ul className="list-disc pl-6 space-y-1">
+              <li>Device information (browser type, operating system)</li>
+              <li>IP address and location data</li>
+              <li>Cookies and usage data</li>
+              <li>Shopping cart information</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">3. How We Use Your Information</h2>
+            <ul className="list-disc pl-6 space-y-1">
+              <li>Process and fulfill your orders</li>
+              <li>Send order confirmations and shipping updates</li>
+              <li>Respond to customer service requests</li>
+              <li>Send marketing communications (with your consent)</li>
+              <li>Improve our website and services</li>
+              <li>Prevent fraud and enhance security</li>
+              <li>Comply with legal obligations</li>
+              <li>Sync order and customer data with QuickBooks for accounting purposes</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">4. Information Sharing</h2>
+            <p>We may share your information with:</p>
+            <ul className="list-disc pl-6 space-y-1 mt-2">
+              <li><strong>Service Providers:</strong> Including Stripe for payment processing, SendGrid for email services, and QuickBooks for accounting</li>
+              <li><strong>Shipping Partners:</strong> To deliver your orders</li>
+              <li><strong>Legal Requirements:</strong> When required by law or to protect our rights</li>
+              <li><strong>Business Transfers:</strong> In connection with a merger or sale of our business</li>
+            </ul>
+            <p className="mt-2">We do not sell, rent, or trade your personal information to third parties for their marketing purposes.</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">5. Data Security</h2>
+            <p>
+              We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. This includes:
+            </p>
+            <ul className="list-disc pl-6 space-y-1 mt-2">
+              <li>SSL encryption for data transmission</li>
+              <li>Secure password hashing using bcrypt</li>
+              <li>PCI-compliant payment processing through Stripe</li>
+              <li>Regular security audits and updates</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">6. Cookies</h2>
+            <p>
+              We use cookies and similar tracking technologies to enhance your experience. You can control cookie preferences through your browser settings. Essential cookies required for the website to function cannot be disabled.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">7. Children's Privacy</h2>
+            <p>
+              While our products are designed for children, our website is intended for use by adults. We do not knowingly collect personal information from children under 13. If you are under 13, please have your parent or guardian complete any purchases.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">8. Your Rights</h2>
+            <p>You have the right to:</p>
+            <ul className="list-disc pl-6 space-y-1 mt-2">
+              <li>Access your personal information</li>
+              <li>Correct inaccurate data</li>
+              <li>Request deletion of your data</li>
+              <li>Opt-out of marketing communications</li>
+              <li>Data portability</li>
+            </ul>
+            <p className="mt-2">To exercise these rights, contact us at support@thedendrop.com</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">9. Third-Party Links</h2>
+            <p>
+              Our website may contain links to third-party websites. We are not responsible for the privacy practices of these external sites. We encourage you to review their privacy policies.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">10. International Data Transfers</h2>
+            <p>
+              Your information may be transferred to and processed in countries other than your own. We ensure appropriate safeguards are in place to protect your information in accordance with this Privacy Policy.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">11. Changes to This Policy</h2>
+            <p>
+              We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">12. Contact Us</h2>
+            <p>If you have questions about this Privacy Policy, please contact us:</p>
+            <div className="mt-2">
+              <p>The Den Drop</p>
+              <p>Email: support@thedendrop.com</p>
+              <p>Website: https://thedendrop.com</p>
             </div>
-            
-            <div className="flex items-start space-x-4">
-              <Eye className="h-6 w-6 text-pokemom-purple mt-1 flex-shrink-0" />
-              <div>
-                <h2 className="text-xl font-semibold text-gray-900 mb-4">Information We Collect</h2>
-                <div className="space-y-4 text-gray-600">
-                  <div>
-                    <h3 className="font-medium text-gray-900 mb-2">Information You Provide</h3>
-                    <ul className="list-disc list-inside space-y-1 ml-4">
-                      <li>Name, email address, and shipping address</li>
-                      <li>Payment information (processed securely by our payment processor)</li>
-                      <li>Order history and preferences</li>
-                      <li>Messages you send us through contact forms</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="font-medium text-gray-900 mb-2">Automatically Collected Information</h3>
-                    <ul className="list-disc list-inside space-y-1 ml-4">
-                      <li>Browser type and version</li>
-                      <li>Device information and IP address</li>
-                      <li>Pages visited and time spent on site</li>
-                      <li>Referring website information</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="flex items-start space-x-4">
-              <Users className="h-6 w-6 text-pokemom-purple mt-1 flex-shrink-0" />
-              <div>
-                <h2 className="text-xl font-semibold text-gray-900 mb-4">How We Use Your Information</h2>
-                <ul className="list-disc list-inside space-y-2 text-gray-600 ml-4">
-                  <li>Process and fulfill your orders</li>
-                  <li>Send order confirmations and shipping updates</li>
-                  <li>Provide customer support</li>
-                  <li>Improve our website and services</li>
-                  <li>Send promotional emails (only with your consent)</li>
-                  <li>Comply with legal obligations</li>
-                </ul>
-              </div>
-            </div>
-            
-            <div className="flex items-start space-x-4">
-              <Lock className="h-6 w-6 text-pokemom-purple mt-1 flex-shrink-0" />
-              <div>
-                <h2 className="text-xl font-semibold text-gray-900 mb-4">Information Protection</h2>
-                <div className="space-y-4 text-gray-600">
-                  <div className="bg-green-50 border border-green-200 p-4 rounded-lg">
-                    <h3 className="font-medium text-gray-900 mb-2">Security Measures</h3>
-                    <p>We use SSL encryption, secure servers, and industry-standard security measures to protect your information</p>
-                  </div>
-                  <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg">
-                    <h3 className="font-medium text-gray-900 mb-2">Payment Security</h3>
-                    <p>Credit card information is processed securely through Shopify Payments and is never stored on our servers</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="border-t pt-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Information Sharing</h2>
-              <p className="text-gray-600 mb-4">
-                We do not sell, trade, or rent your personal information to third parties. We may share information only in these limited circumstances:
-              </p>
-              <ul className="list-disc list-inside space-y-2 text-gray-600 ml-4">
-                <li>With service providers who help us operate our business (shipping, payment processing)</li>
-                <li>When required by law or to protect our rights</li>
-                <li>In connection with a business transfer or sale</li>
-              </ul>
-            </div>
-            
-            <div className="border-t pt-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Your Rights</h2>
-              <ul className="list-disc list-inside space-y-2 text-gray-600 ml-4">
-                <li>Access the personal information we have about you</li>
-                <li>Request corrections to your information</li>
-                <li>Request deletion of your information (subject to legal requirements)</li>
-                <li>Opt out of promotional communications at any time</li>
-              </ul>
-            </div>
-            
-            <div className="border-t pt-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Cookies</h2>
-              <p className="text-gray-600 mb-4">
-                We use cookies to enhance your browsing experience, remember your preferences, and analyze site traffic. You can control cookies through your browser settings.
-              </p>
-            </div>
-            
-            <div className="border-t pt-8">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Contact Us</h2>
-              <p className="text-gray-600">
-                If you have questions about this Privacy Policy or your personal information, please contact us at hello@thedendrop.com.
-              </p>
-            </div>
-          </div>
+          </section>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }
