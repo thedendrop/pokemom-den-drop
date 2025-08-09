@@ -130,34 +130,33 @@ async function importShopifyTheme() {
       tags: ["loungefly", "pokemon", "backpack", "bulbasaur"]
     },
     {
-      name: "Pikachu Yellow Lightning Mini-Backpack",
-      slug: "pikachu-yellow-lightning-mini-backpack",
-      description: "Premium Loungefly mini backpack featuring Pikachu design. Electric yellow with lightning bolt details!",
+      name: "Sanrio My Melody & Kuromi Cake Mini Backpack",
+      slug: "sanrio-my-melody-kuromi-cake-mini-backpack",
+      description: "Adorable Loungefly mini backpack featuring My Melody and Kuromi in a sweet cake design. Pink, black and white with heart details!",
       price: "75.00",
       originalPrice: "85.00",
-      imageUrl: "/api/images/ChatGPT%20Image%20Jul%2018,%2025,%2001_39_12%20PM.png",  // Use Pokémom Den logo as placeholder
+      imageUrl: "/api/images/Sanrio%20My%20Melody%20%26%20Kuromi%20Cake%20Mini%20Backpack%2C%20%2C%20hi-res_1754711984733.png",
       categoryId: insertedCategories[4].id,
-      tags: ["loungefly", "pokemon", "backpack", "pikachu"]
+      tags: ["loungefly", "sanrio", "backpack", "my-melody", "kuromi"]
     },
     {
-      name: "Eevee Evolution Collection Mini Backpack",
-      slug: "eevee-evolution-collection-mini-backpack",
-      description: "Adorable Loungefly backpack featuring Eevee and all evolutions. Premium quality construction!",
+      name: "Demon Slayer Nezuko Kamado Cosplay Mini Backpack",
+      slug: "demon-slayer-nezuko-kamado-cosplay-mini-backpack",
+      description: "Premium Loungefly backpack featuring Nezuko Kamado design. Pink geometric pattern with bamboo and character details!",
       price: "70.00",
-      imageUrl: "/api/images/ChatGPT%20Image%20Jun%2026,%2025,%2001_37_29%20PM_1754667477619.png",  // Use Pokémom Den brand logo
+      imageUrl: "/api/images/Demon%20Slayer%20Nezuko%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res_1754711984737.png",
       categoryId: insertedCategories[4].id,
       isNew: true,
-      tags: ["loungefly", "pokemon", "backpack", "eevee"]
+      tags: ["loungefly", "demon-slayer", "backpack", "nezuko", "anime"]
     },
-    // Stationery
     {
-      name: "Den Drop Viridia™ Emotional Wellness Journal",
-      slug: "den-drop-viridia-emotional-wellness-journal",
-      description: "Help your child understand emotions with Viridia™! This special journal features our nature-themed emotional wellness character.",
-      price: "12.99",
-      imageUrl: "/api/images/chibi%20pokemon.ps_1754672564917.png",  // Viridia character
-      categoryId: insertedCategories[3].id,
-      tags: ["notebook", "stationery", "den-drop", "viridia"]
+      name: "Demon Slayer Tanjiro Kamado Cosplay Mini Backpack",
+      slug: "demon-slayer-tanjiro-kamado-cosplay-mini-backpack",
+      description: "Premium Loungefly backpack featuring Tanjiro Kamado design. Green checkered pattern with character outfit details!",
+      price: "70.00",
+      imageUrl: "/api/images/Demon%20Slayer%20Tanjiro%20Kamado%20Cosplay%20Mini%20Backpack%2C%20%2C%20hi-res%20(3)_1754711984738.png",
+      categoryId: insertedCategories[4].id,
+      tags: ["loungefly", "demon-slayer", "backpack", "tanjiro", "anime"]
     },
     // Accessories
     {
@@ -165,21 +164,10 @@ async function importShopifyTheme() {
       slug: "10-card-pokemon-lots",
       description: "Mystery pack of 10 authentic Pokémon cards. May include rare and holo cards!",
       price: "14.99",
-      imageUrl: "/api/images/ChatGPT%20Image%20Jun%2026,%2025,%2001_37_29%20PM_1754667477619.png",  // Pokémom Den brand logo
+      imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Mystery box image
       categoryId: insertedCategories[0].id,
       isBestseller: true,
       tags: ["cards", "pokémon", "collectible"]
-    },
-    {
-      name: "Den Drop Emotional Wellness Starter Kit",
-      slug: "den-drop-emotional-wellness-starter-kit",
-      description: "Introducing Viridia™ - your child's emotional wellness companion! Includes journal, stickers, and activity cards.",
-      price: "29.99",
-      originalPrice: "34.99",
-      imageUrl: "/api/images/ChatGPT%20Image%20Jul%2018,%2025,%2001_39_12%20PM.png",  // Pokémom Den cat logo
-      categoryId: insertedCategories[0].id,
-      isNew: true,
-      tags: ["den-drop", "viridia", "wellness", "emotional-health"]
     },
     {
       name: "Gift Wrapped Special",
