@@ -15,6 +15,37 @@ interface QuickViewProps {
   children: React.ReactNode;
 }
 
+// Helper functions for image handling
+const getProductImages = (product: Product): string[] => {
+  const images: string[] = [];
+  
+  // Add main image if available
+  if (product.imageUrl) {
+    images.push(product.imageUrl);
+  }
+  
+  // Add additional images if available (from Shopify data)
+  if (product.images && Array.isArray(product.images)) {
+    product.images.forEach(img => {
+      if (typeof img === 'string' && !images.includes(img)) {
+        images.push(img);
+      }
+    });
+  }
+  
+  // Fallback to Pokemon-themed placeholder if no images
+  if (images.length === 0) {
+    images.push('https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop&crop=center');
+  }
+  
+  return images;
+};
+
+const getProductImage = (product: Product, index: number = 0): string => {
+  const images = getProductImages(product);
+  return images[index] || images[0] || 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop&crop=center';
+};
+
 export default function QuickView({ product, children }: QuickViewProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -51,9 +82,12 @@ export default function QuickView({ product, children }: QuickViewProps) {
           <div className="space-y-4">
             <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-100">
               <img
-                src={_20250806_193834__1_}
+                src={getProductImage(product, selectedImageIndex)}
                 alt={product.name}
                 className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.currentTarget.src = 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop&crop=center';
+                }}
               />
               {discountPercentage > 0 && (
                 <Badge className="absolute top-4 left-4 bg-red-500 text-white font-bold">
@@ -63,9 +97,9 @@ export default function QuickView({ product, children }: QuickViewProps) {
             </div>
             
             {/* Image Thumbnails */}
-            {product.images && product.images.length > 1 && (
+            {getProductImages(product).length > 1 && (
               <div className="flex gap-2 overflow-x-auto pb-2">
-                {product.images.map((image, index) => (
+                {getProductImages(product).map((image, index) => (
                   <button
                     key={index}
                     onClick={() => setSelectedImageIndex(index)}
@@ -79,6 +113,9 @@ export default function QuickView({ product, children }: QuickViewProps) {
                       src={image}
                       alt={`${product.name} ${index + 1}`}
                       className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.src = 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=100&h=100&fit=crop&crop=center';
+                      }}
                     />
                   </button>
                 ))}

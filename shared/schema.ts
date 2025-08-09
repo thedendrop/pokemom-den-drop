@@ -19,6 +19,7 @@ export const products = pgTable("products", {
   price: decimal("price", { precision: 10, scale: 2 }).notNull(),
   originalPrice: decimal("original_price", { precision: 10, scale: 2 }),
   imageUrl: text("image_url").notNull(),
+  images: text("images").array(), // Additional images for QuickView
   categoryId: varchar("category_id").references(() => categories.id),
   inStock: boolean("in_stock").default(true),
   rating: decimal("rating", { precision: 2, scale: 1 }).default("0"),

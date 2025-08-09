@@ -148,6 +148,9 @@ export class ShopifyService {
   convertProduct(shopifyProduct: ShopifyProduct, categoryId: string | null = null): any {
     const variant = shopifyProduct.variants[0]; // Use first variant
     const mainImage = shopifyProduct.images[0];
+    
+    // Extract all image URLs for QuickView
+    const allImages = shopifyProduct.images?.map(img => img.src).filter(Boolean) || [];
 
     return {
       id: shopifyProduct.id.toString(),
@@ -157,6 +160,7 @@ export class ShopifyService {
       price: variant?.price || '0.00',
       originalPrice: variant?.compare_at_price || null,
       imageUrl: mainImage?.src || '',
+      images: allImages, // All images for gallery view
       categoryId: categoryId,
       inStock: (variant?.inventory_quantity || 0) > 0,
       rating: "5.0", // Default rating since Shopify doesn't have reviews by default

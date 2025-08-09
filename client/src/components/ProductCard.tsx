@@ -29,16 +29,26 @@ export default function ProductCard({ product }: ProductCardProps) {
     e.preventDefault();
     e.stopPropagation();
     addToCart(product.id);
+    // Track recently viewed when adding to cart
+    addToRecentlyViewed(product.id);
+  };
+
+  const handleProductClick = () => {
+    // Track recently viewed when clicking product
+    addToRecentlyViewed(product.id);
   };
 
   return (
     <Card className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
       <div className="relative">
-        <Link href={`/product/${product.slug}`}>
+        <Link href={`/product/${product.slug}`} onClick={handleProductClick}>
           <img
             src={product.imageUrl}
             alt={product.name}
             className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+            onError={(e) => {
+              e.currentTarget.src = 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop&crop=center';
+            }}
           />
         </Link>
         {badgeInfo && (

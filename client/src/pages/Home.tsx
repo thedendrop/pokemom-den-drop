@@ -7,6 +7,7 @@ import TestimonialCard from '@/components/TestimonialCard';
 import Newsletter from '@/components/Newsletter';
 import SEO from '@/components/SEO';
 import LoadingSpinner from '@/components/LoadingSpinner';
+import RecentlyViewed from '@/components/RecentlyViewed';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 
@@ -268,6 +269,9 @@ export default function Home() {
       </section>
 
 
+
+      {/* Recently Viewed Products */}
+      <RecentlyViewed />
 
       {/* Testimonials */}
       <section className="py-16 bg-white">

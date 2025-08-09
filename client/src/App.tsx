@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/contexts/CartContext";
 import { usePageTracking } from "@/hooks/usePageTracking";
 import CookieConsent from "@/components/CookieConsent";
+import LiveChat from "@/components/LiveChat";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
@@ -56,6 +57,7 @@ function App() {
           </div>
           <Toaster />
           <CookieConsent />
+          <LiveChat />
         </CartProvider>
       </TooltipProvider>
     </QueryClientProvider>
