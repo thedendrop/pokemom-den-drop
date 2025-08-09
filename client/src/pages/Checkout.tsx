@@ -52,7 +52,7 @@ function CheckoutForm() {
       setIsProcessing(false);
     } else if (paymentIntent && paymentIntent.status === "succeeded") {
       // Confirm payment on backend
-      const sessionId = localStorage.getItem("sessionId");
+      const sessionId = localStorage.getItem("cartSessionId");
       await apiRequest("POST", "/api/confirm-payment", {
         paymentIntentId: paymentIntent.id,
         orderId: orderId,
@@ -144,12 +144,13 @@ export default function Checkout() {
     }
 
     try {
-      const sessionId = localStorage.getItem("sessionId");
-      const data = await apiRequest("POST", "/api/create-payment-intent", {
+      const sessionId = localStorage.getItem("cartSessionId");
+      const response = await apiRequest("POST", "/api/create-payment-intent", {
         sessionId,
         customerInfo,
         shippingAddress,
       });
+      const data = await response.json();
       
       setClientSecret(data.clientSecret);
       setOrderId(data.orderId);
