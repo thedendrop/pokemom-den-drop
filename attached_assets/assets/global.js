@@ -1088,7 +1088,15 @@ class ProductRecommendations extends HTMLElement {
           const recommendations = html.querySelector('product-recommendations');
 
           if (recommendations && recommendations.innerHTML.trim().length) {
-            this.innerHTML = recommendations.innerHTML;
+            // Clear existing content safely
+            while (this.firstChild) {
+              this.removeChild(this.firstChild);
+            }
+            
+            // Safely copy child elements instead of using innerHTML
+            while (recommendations.firstChild) {
+              this.appendChild(recommendations.firstChild);
+            }
           }
 
           if (!this.querySelector('slideshow-component') && this.classList.contains('complementary-products')) {
