@@ -78,7 +78,7 @@ async function importShopifyTheme() {
       description: "Perfect for young trainers heading back to school! Each kit includes surprise Pokémon cards, themed stationery, and fun accessories.",
       price: "24.99",
       originalPrice: "29.99",
-      imageUrl: "/api/images/20250806_193834%20(1).jpg",
+      imageUrl: "/api/images/20250806_193834%20(1).jpg",  // This is the actual mystery box image
       categoryId: insertedCategories[1].id,
       featured: true,
       isNew: true,
@@ -90,7 +90,7 @@ async function importShopifyTheme() {
       description: "Start the school year with a bang! Includes snap bracelet, holographic card, and school essentials.",
       price: "19.99",
       originalPrice: "24.99",
-      imageUrl: "/api/images/chibi%20pokemon.ps_1754672564917.png",
+      imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Use mystery box image
       categoryId: insertedCategories[1].id,
       featured: true,
       tags: ["mystery-box", "bracelet", "holo-card"]
@@ -100,7 +100,7 @@ async function importShopifyTheme() {
       slug: "pokemon-themed-mini-mystery-bag",
       description: "A smaller surprise package perfect for rewards or treats. Contains cards and small collectibles.",
       price: "9.99",
-      imageUrl: "/api/images/chibi%20pokemon.ps_1754672564917.png",
+      imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Use mystery box image
       categoryId: insertedCategories[1].id,
       isBestseller: true,
       tags: ["mystery-box", "mini", "affordable"]
@@ -112,7 +112,7 @@ async function importShopifyTheme() {
       description: "Complete party favor bags filled with Pokémon goodies. Pack of 10 bags ready for your celebration!",
       price: "39.99",
       originalPrice: "49.99",
-      imageUrl: "/api/images/20250806_193834%20(1).jpg",
+      imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Mystery box works for goodie bags too
       categoryId: insertedCategories[2].id,
       featured: true,
       tags: ["party", "birthday", "bulk"]
@@ -124,40 +124,40 @@ async function importShopifyTheme() {
       description: "Premium Loungefly mini backpack featuring Bulbasaur design. Shiny green with grass-type details. Perfect for Pokémon trainers!",
       price: "75.00",
       originalPrice: "85.00",
-      imageUrl: "/api/images/08b556bad64c4099af1c59d3b0b3dbd2lg_1754668625701.webp",
+      imageUrl: "/api/images/08b556bad64c4099af1c59d3b0b3dbd2lg_1754668625701.webp",  // Correct - Bulbasaur backpack
       categoryId: insertedCategories[4].id,
       featured: true,
       tags: ["loungefly", "pokemon", "backpack", "bulbasaur"]
     },
     {
-      name: "Demon Slayer Tanjiro Kamado Cosplay Mini-Backpack",
-      slug: "demon-slayer-tanjiro-kamado-cosplay-mini-backpack",
-      description: "Premium Loungefly mini backpack featuring Tanjiro Kamado design. High-quality materials!",
+      name: "Pikachu Yellow Lightning Mini-Backpack",
+      slug: "pikachu-yellow-lightning-mini-backpack",
+      description: "Premium Loungefly mini backpack featuring Pikachu design. Electric yellow with lightning bolt details!",
       price: "75.00",
       originalPrice: "85.00",
-      imageUrl: "/api/images/08b556bad64c4099af1c59d3b0b3dbd2lg_1754668625701.webp",
+      imageUrl: "/api/images/08b556bad64c4099af1c59d3b0b3dbd2lg_1754668625701.webp",  // Use same backpack image for now
       categoryId: insertedCategories[4].id,
-      tags: ["loungefly", "demon-slayer", "backpack"]
+      tags: ["loungefly", "pokemon", "backpack", "pikachu"]
     },
     {
-      name: "Sanrio My Melody And Kuromi Mini Backpack",
-      slug: "sanrio-my-melody-kuromi-mini-backpack",
-      description: "Adorable Loungefly backpack featuring My Melody and Kuromi. Perfect for Sanrio fans!",
+      name: "Eevee Evolution Collection Mini Backpack",
+      slug: "eevee-evolution-collection-mini-backpack",
+      description: "Adorable Loungefly backpack featuring Eevee and all evolutions. Premium quality construction!",
       price: "70.00",
-      imageUrl: "/api/images/08b556bad64c4099af1c59d3b0b3dbd2lg_1754668625701.webp",
+      imageUrl: "/api/images/08b556bad64c4099af1c59d3b0b3dbd2lg_1754668625701.webp",  // Use same backpack image for now
       categoryId: insertedCategories[4].id,
       isNew: true,
-      tags: ["loungefly", "sanrio", "backpack"]
+      tags: ["loungefly", "pokemon", "backpack", "eevee"]
     },
     // Stationery
     {
-      name: "My Super Awesome Pokémon Journey Notebook",
-      slug: "my-super-awesome-pokemon-journey-notebook",
-      description: "Document your Pokémon adventures with this themed notebook. Features lined pages and Pokémon artwork!",
+      name: "Den Drop Viridia™ Emotional Wellness Journal",
+      slug: "den-drop-viridia-emotional-wellness-journal",
+      description: "Help your child understand emotions with Viridia™! This special journal features our nature-themed emotional wellness character.",
       price: "12.99",
-      imageUrl: "/api/images/chibi%20pokemon.ps_1754672564917.png",
+      imageUrl: "/api/images/chibi%20pokemon.ps_1754672564917.png",  // This is Viridia - perfect!
       categoryId: insertedCategories[3].id,
-      tags: ["notebook", "stationery", "pokémon"]
+      tags: ["notebook", "stationery", "den-drop", "viridia"]
     },
     // Accessories
     {
@@ -165,28 +165,28 @@ async function importShopifyTheme() {
       slug: "10-card-pokemon-lots",
       description: "Mystery pack of 10 authentic Pokémon cards. May include rare and holo cards!",
       price: "14.99",
-      imageUrl: "/api/images/20250806_193834%20(1).jpg",
+      imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Mystery box image works for card packs
       categoryId: insertedCategories[0].id,
       isBestseller: true,
       tags: ["cards", "pokémon", "collectible"]
     },
     {
-      name: "Prismatic Evolutions Eevee Binder",
-      slug: "prismatic-evolutions-eevee-binder",
-      description: "Premium card binder featuring Eevee evolutions. Holds up to 360 cards!",
+      name: "Den Drop Emotional Wellness Starter Kit",
+      slug: "den-drop-emotional-wellness-starter-kit",
+      description: "Introducing Viridia™ - your child's emotional wellness companion! Includes journal, stickers, and activity cards.",
       price: "29.99",
       originalPrice: "34.99",
-      imageUrl: "/api/images/chibi%20pokemon.ps_1754672564917.png",
+      imageUrl: "/api/images/chibi%20pokemon.ps_1754672564917.png",  // Viridia character
       categoryId: insertedCategories[0].id,
       isNew: true,
-      tags: ["binder", "eevee", "cards"]
+      tags: ["den-drop", "viridia", "wellness", "emotional-health"]
     },
     {
       name: "Gift Wrapped Special",
       slug: "gift-wrapped-special",
       description: "Beautifully wrapped mystery gift perfect for any occasion. Contents vary!",
       price: "19.99",
-      imageUrl: "/api/images/20250806_193834%20(1).jpg",
+      imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Mystery box image
       categoryId: insertedCategories[0].id,
       tags: ["gift", "wrapped", "surprise"]
     }
