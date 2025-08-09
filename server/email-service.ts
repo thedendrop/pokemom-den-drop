@@ -184,6 +184,117 @@ export class EmailService {
     }
   }
 
+  // Send admin notification for new orders
+  async sendAdminOrderNotification(order: any, orderItems: any[]): Promise<void> {
+    if (!process.env.SENDGRID_API_KEY) {
+      console.log('SendGrid not configured - skipping admin notification');
+      return;
+    }
+
+    const itemsHtml = orderItems.map(item => `
+      <tr>
+        <td style="padding: 8px; border-bottom: 1px solid #ddd;">${item.productName}</td>
+        <td style="padding: 8px; border-bottom: 1px solid #ddd; text-align: center;">${item.quantity}</td>
+        <td style="padding: 8px; border-bottom: 1px solid #ddd; text-align: right;">$${item.price}</td>
+        <td style="padding: 8px; border-bottom: 1px solid #ddd; text-align: right;">$${item.total}</td>
+      </tr>
+    `).join('');
+
+    const msg = {
+      to: this.adminEmail,
+      from: this.from,
+      subject: `🎉 NEW ORDER: ${order.orderNumber} - $${order.total}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h1 style="color: #7c3aed; background-color: #f3f4f6; padding: 20px; text-align: center;">🎉 NEW ORDER RECEIVED!</h1>
+          
+          <div style="background-color: #ecfdf5; padding: 15px; border-radius: 8px; margin: 20px 0;">
+            <h2 style="margin-top: 0; color: #065f46;">Order: ${order.orderNumber}</h2>
+            <p><strong>Total:</strong> <span style="color: #059669; font-size: 18px;">$${order.total}</span></p>
+            <p><strong>Customer:</strong> ${order.customerName} (${order.customerEmail})</p>
+            <p><strong>Order Date:</strong> ${new Date(order.createdAt).toLocaleString()}</p>
+            <p><strong>Payment Status:</strong> ${order.status || 'Paid'}</p>
+          </div>
+          
+          <h3>Items Ordered:</h3>
+          <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+            <thead>
+              <tr style="background-color: #f3f4f6;">
+                <th style="padding: 10px; text-align: left;">Product</th>
+                <th style="padding: 10px; text-align: center;">Qty</th>
+                <th style="padding: 10px; text-align: right;">Price</th>
+                <th style="padding: 10px; text-align: right;">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${itemsHtml}
+            </tbody>
+          </table>
+          
+          <div style="background-color: #f3f4f6; padding: 15px; border-radius: 8px;">
+            <h3>Shipping Address:</h3>
+            <p>${JSON.parse(order.shippingAddress || '{}').address || 'Address details to be updated'}</p>
+          </div>
+          
+          <div style="text-align: center; margin: 30px 0;">
+            <a href="https://thedendrop.com/admin" style="background-color: #7c3aed; color: white; padding: 12px 30px; text-decoration: none; border-radius: 6px; display: inline-block;">View in Admin Dashboard</a>
+          </div>
+          
+          <p style="color: #666; font-size: 14px;">This notification was sent to ${this.adminEmail} for order management.</p>
+        </div>
+      `
+    };
+
+    try {
+      await sgMail.send(msg);
+      console.log(`Admin order notification sent for ${order.orderNumber}`);
+    } catch (error) {
+      console.error('Error sending admin notification:', error);
+    }
+  }
+
+  // Send low stock alert to admin
+  async sendLowStockAlert(product: any): Promise<void> {
+    if (!process.env.SENDGRID_API_KEY) {
+      console.log('SendGrid not configured - skipping low stock alert');
+      return;
+    }
+
+    const msg = {
+      to: this.adminEmail,
+      from: this.from,
+      subject: `⚠️ LOW STOCK ALERT: ${product.name}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h1 style="color: #dc2626; background-color: #fef2f2; padding: 20px; text-align: center;">⚠️ LOW STOCK ALERT</h1>
+          
+          <div style="background-color: #fef3c7; padding: 15px; border-radius: 8px; margin: 20px 0;">
+            <h2 style="margin-top: 0; color: #92400e;">${product.name}</h2>
+            <p><strong>Current Stock:</strong> <span style="color: #dc2626; font-size: 18px;">${product.stockQuantity} units</span></p>
+            <p><strong>Product ID:</strong> ${product.id}</p>
+            <p><strong>Price:</strong> $${product.price}</p>
+          </div>
+          
+          ${product.stockQuantity === 0 ? 
+            '<p style="color: #dc2626; font-weight: bold;">🚨 PRODUCT IS NOW OUT OF STOCK</p>' : 
+            '<p>Consider restocking this popular item soon.</p>'
+          }
+          
+          <div style="text-align: center; margin: 30px 0;">
+            <a href="https://thedendrop.com/admin" style="background-color: #dc2626; color: white; padding: 12px 30px; text-decoration: none; border-radius: 6px; display: inline-block;">Manage Inventory</a>
+          </div>
+        </div>
+      `
+    };
+
+    try {
+      await sgMail.send(msg);
+      console.log(`Low stock alert sent for ${product.name}`);
+    } catch (error) {
+      console.error('Error sending low stock alert:', error);
+    }
+  }
+
   // Send welcome email to new subscribers
   async sendWelcomeEmail(email: string, name?: string): Promise<void> {
     if (!process.env.SENDGRID_API_KEY) {

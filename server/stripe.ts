@@ -151,6 +151,37 @@ export function setupStripe(app: Express) {
         // Update order status
         await databaseStorage.updateOrderPaymentStatus(orderId, "paid", "processing");
         
+        // Get order details for email notifications
+        const order = await databaseStorage.getOrderById(orderId);
+        const orderItems = await databaseStorage.getOrderItems(orderId);
+        
+        if (order && orderItems) {
+          try {
+            // Send email notifications
+            const { EmailService } = await import('./email-service');
+            const emailService = new EmailService();
+            
+            // Send customer confirmation email
+            await emailService.sendOrderConfirmation(order, orderItems);
+            
+            // Send admin notification email
+            await emailService.sendAdminOrderNotification(order, orderItems);
+            
+            // Check for low stock and send alerts if needed
+            for (const item of orderItems) {
+              const product = await databaseStorage.getProductById(item.productId);
+              if (product && product.stockQuantity !== null && product.stockQuantity <= 5) {
+                await emailService.sendLowStockAlert(product);
+              }
+            }
+            
+            console.log(`Email notifications sent for order ${order.orderNumber}`);
+          } catch (emailError) {
+            console.error('Error sending email notifications:', emailError);
+            // Don't fail the order confirmation if emails fail
+          }
+        }
+        
         // Clear cart
         if (sessionId) {
           await databaseStorage.clearCart(sessionId);
