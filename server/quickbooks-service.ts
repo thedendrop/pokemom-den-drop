@@ -10,13 +10,21 @@ export class QuickBooksService {
   private companyId: string = '';
   
   constructor() {
-    if (process.env.QUICKBOOKS_CLIENT_ID && process.env.QUICKBOOKS_CLIENT_SECRET) {
-      this.oauthClient = new OAuthClient({
-        clientId: process.env.QUICKBOOKS_CLIENT_ID,
-        clientSecret: process.env.QUICKBOOKS_CLIENT_SECRET,
-        environment: process.env.QUICKBOOKS_ENVIRONMENT || 'sandbox',
-        redirectUri: process.env.QUICKBOOKS_REDIRECT_URI || 'https://thedendrop.com/api/quickbooks/callback'
-      });
+    try {
+      if (process.env.QUICKBOOKS_CLIENT_ID && process.env.QUICKBOOKS_CLIENT_SECRET) {
+        this.oauthClient = new OAuthClient({
+          clientId: process.env.QUICKBOOKS_CLIENT_ID,
+          clientSecret: process.env.QUICKBOOKS_CLIENT_SECRET,
+          environment: process.env.QUICKBOOKS_ENVIRONMENT || 'sandbox',
+          redirectUri: process.env.QUICKBOOKS_REDIRECT_URI || 'https://thedendrop.com/api/quickbooks/callback'
+        });
+        console.log('QuickBooks OAuth client initialized successfully');
+      } else {
+        console.error('QuickBooks credentials not found in environment');
+      }
+    } catch (error) {
+      console.error('Failed to initialize QuickBooks OAuth client:', error);
+      this.oauthClient = null;
     }
   }
 

@@ -34,6 +34,8 @@ export const isAuthenticated: RequestHandler = (req, res, next) => {
   if (!req.session?.userId) {
     return res.status(401).json({ message: "Unauthorized" });
   }
+  // Set req.user for downstream middleware
+  req.user = { id: req.session.userId };
   next();
 };
 

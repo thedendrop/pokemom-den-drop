@@ -629,7 +629,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // QuickBooks Integration Endpoints
   app.get("/api/quickbooks/auth", isAuthenticated, async (req, res) => {
     try {
-      const user = await databaseStorage.getUserById(req.user.id);
+      // Get user ID from the session
+      const userId = req.user?.id || (req as any).session?.userId;
+      if (!userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      
+      const user = await databaseStorage.getUserById(userId);
       if (!user || user.role !== 'admin') {
         return res.status(403).json({ message: "Forbidden" });
       }
@@ -637,7 +643,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const authUrl = quickBooksService.getAuthorizationUrl();
       res.json({ authUrl });
     } catch (error) {
-      res.status(500).json({ message: "Failed to get QuickBooks auth URL" });
+      console.error('QuickBooks auth URL error:', error);
+      res.status(500).json({ 
+        message: "Failed to get QuickBooks auth URL",
+        error: error.message,
+        details: "Check server logs for more information" 
+      });
     }
   });
 

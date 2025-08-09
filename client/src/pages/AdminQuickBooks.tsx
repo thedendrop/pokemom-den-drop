@@ -33,32 +33,31 @@ export default function AdminQuickBooks() {
   const statusLoading = false;
   const refetchStatus = () => {};
 
-  // Connect to QuickBooks - opens OAuth URL directly
-  const connectToQuickBooks = () => {
-    // Generate the QuickBooks OAuth URL
-    const clientId = 'ABVJiAu4uqKFzoHXvhVLKjGN6VhQjsyqx5OLgOEQBkBqJajxJm';
-    const redirectUri = encodeURIComponent('https://thedendrop.com/api/quickbooks/callback');
-    const scope = 'com.intuit.quickbooks.accounting';
-    const state = Math.random().toString(36).substring(7);
-    
-    // Store state for security
-    sessionStorage.setItem('qb_oauth_state', state);
-    
-    // QuickBooks sandbox OAuth URL
-    const authUrl = `https://appcenter.intuit.com/connect/oauth2?` +
-      `client_id=${clientId}` +
-      `&scope=${scope}` +
-      `&redirect_uri=${redirectUri}` +
-      `&response_type=code` +
-      `&state=${state}`;
-    
-    // Open QuickBooks OAuth in new window
-    window.open(authUrl, '_blank', 'width=800,height=600');
-    
-    toast({
-      title: 'Connecting to QuickBooks',
-      description: 'Please authorize access in the new window',
-    });
+  // Connect to QuickBooks - use server endpoint for proper OAuth
+  const connectToQuickBooks = async () => {
+    try {
+      // Get the auth URL from the server which has the correct credentials
+      const response = await fetch('/api/quickbooks/auth');
+      const data = await response.json();
+      
+      if (data.authUrl) {
+        // Open QuickBooks OAuth in new window
+        window.open(data.authUrl, '_blank', 'width=800,height=600');
+        
+        toast({
+          title: 'Connecting to QuickBooks',
+          description: 'Please authorize access in the new window',
+        });
+      } else {
+        throw new Error('No auth URL received');
+      }
+    } catch (error) {
+      toast({
+        title: 'Connection Failed',
+        description: 'Failed to initiate QuickBooks connection. Please try again.',
+        variant: 'destructive',
+      });
+    }
   };
 
   // Disconnect QuickBooks
@@ -265,8 +264,9 @@ export default function AdminQuickBooks() {
             <p>4. Once connected, you can sync products, customers, and create invoices automatically</p>
             <div className="mt-4 p-3 bg-yellow-100 rounded-lg text-yellow-800">
               <p className="font-semibold">Your QuickBooks Credentials:</p>
-              <p className="text-sm mt-1">Client ID: ABVJiAu4uqKFzoHXvhVLKjGN6VhQjsyqx5OLgOEQBkBqJajxJm</p>
+              <p className="text-sm mt-1">Client ID: ABBQJaTvQAAVUH0TzC2nOkM4ZK9swyO1hjtUOWYsiAn0U7GNYy</p>
               <p className="text-sm">Environment: Sandbox (for testing)</p>
+              <p className="text-sm">Status: Ready to connect</p>
             </div>
           </CardContent>
         </Card>
