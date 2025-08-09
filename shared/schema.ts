@@ -474,3 +474,107 @@ export type CartItemWithProduct = CartItem & {
 export type ProductWithCategory = Product & {
   category: Category | null;
 };
+
+// Inventory movements table for tracking stock changes across channels
+export const inventoryMovements = pgTable("inventory_movements", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  productId: varchar("product_id").references(() => products.id).notNull(),
+  channel: varchar("channel").notNull(), // 'amazon', 'walmart', 'ebay', 'website'
+  quantityChange: integer("quantity_change").notNull(), // positive for additions, negative for sales
+  reason: varchar("reason").notNull(), // 'sale', 'return', 'adjustment', 'restock'
+  orderId: varchar("order_id"), // Reference to order if applicable
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Inventory alerts table for low stock and out of stock notifications
+export const inventoryAlerts = pgTable("inventory_alerts", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  productId: varchar("product_id").references(() => products.id).notNull(),
+  alertType: varchar("alert_type").notNull(), // 'low_stock', 'out_of_stock', 'overstocked'
+  message: text("message").notNull(),
+  threshold: integer("threshold"),
+  currentValue: integer("current_value"),
+  resolved: boolean("resolved").default(false),
+  resolvedAt: timestamp("resolved_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Product research opportunities table
+export const productOpportunities = pgTable("product_opportunities", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  asin: varchar("asin"),
+  title: text("title").notNull(),
+  category: varchar("category").notNull(),
+  currentPrice: decimal("current_price", { precision: 10, scale: 2 }).notNull(),
+  avgPrice30Days: decimal("avg_price_30_days", { precision: 10, scale: 2 }),
+  salesRank: integer("sales_rank"),
+  estimatedSales: integer("estimated_sales"),
+  sellerCount: integer("seller_count"),
+  fbaSellers: integer("fba_sellers"),
+  avgRating: decimal("avg_rating", { precision: 2, scale: 1 }),
+  totalReviews: integer("total_reviews"),
+  estimatedCost: decimal("estimated_cost", { precision: 10, scale: 2 }),
+  amazonFees: decimal("amazon_fees", { precision: 10, scale: 2 }),
+  shippingCost: decimal("shipping_cost", { precision: 10, scale: 2 }),
+  netProfit: decimal("net_profit", { precision: 10, scale: 2 }),
+  profitMargin: decimal("profit_margin", { precision: 5, scale: 2 }),
+  roi: decimal("roi", { precision: 5, scale: 2 }),
+  opportunityScore: integer("opportunity_score"), // 1-100
+  recommendation: varchar("recommendation"), // 'buy', 'avoid', 'research_more'
+  barriers: jsonb("barriers"), // JSON object with barrier flags
+  isTracked: boolean("is_tracked").default(false),
+  lastUpdated: timestamp("last_updated").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => [
+  index("product_opportunities_score_idx").on(table.opportunityScore),
+  index("product_opportunities_asin_idx").on(table.asin),
+]);
+
+// Market analysis table for category insights
+export const marketAnalysis = pgTable("market_analysis", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  category: varchar("category").notNull(),
+  totalProducts: integer("total_products"),
+  avgPrice: decimal("avg_price", { precision: 10, scale: 2 }),
+  avgSalesRank: integer("avg_sales_rank"),
+  competitionLevel: varchar("competition_level"), // 'low', 'medium', 'high'
+  topKeywords: text("top_keywords").array(),
+  seasonalTrends: jsonb("seasonal_trends"),
+  barriers: text("barriers").array(),
+  lastAnalyzed: timestamp("last_analyzed").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => [
+  index("market_analysis_category_idx").on(table.category),
+]);
+
+// Relations for inventory movements
+export const inventoryMovementsRelations = relations(inventoryMovements, ({ one }) => ({
+  product: one(products, {
+    fields: [inventoryMovements.productId],
+    references: [products.id],
+  }),
+}));
+
+// Relations for inventory alerts
+export const inventoryAlertsRelations = relations(inventoryAlerts, ({ one }) => ({
+  product: one(products, {
+    fields: [inventoryAlerts.productId],
+    references: [products.id],
+  }),
+}));
+
+// Schema exports for inventory and product research
+export const insertInventoryMovementSchema = createInsertSchema(inventoryMovements);
+export const insertInventoryAlertSchema = createInsertSchema(inventoryAlerts);
+export const insertProductOpportunitySchema = createInsertSchema(productOpportunities);
+export const insertMarketAnalysisSchema = createInsertSchema(marketAnalysis);
+
+export type InsertInventoryMovement = z.infer<typeof insertInventoryMovementSchema>;
+export type InventoryMovement = typeof inventoryMovements.$inferSelect;
+export type InsertInventoryAlert = z.infer<typeof insertInventoryAlertSchema>;
+export type InventoryAlert = typeof inventoryAlerts.$inferSelect;
+export type InsertProductOpportunity = z.infer<typeof insertProductOpportunitySchema>;
+export type ProductOpportunity = typeof productOpportunities.$inferSelect;
+export type InsertMarketAnalysis = z.infer<typeof insertMarketAnalysisSchema>;
+export type MarketAnalysis = typeof marketAnalysis.$inferSelect;

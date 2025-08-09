@@ -627,6 +627,110 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Product Research Endpoints
+  app.post("/api/product-research/analyze", isAuthenticated, async (req, res) => {
+    try {
+      const { category, maxPrice } = req.body;
+      
+      // Check if user is admin
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+
+      // Import the service here to avoid circular dependencies
+      const { productResearchService } = await import('./product-research-service');
+      const opportunities = await productResearchService.analyzeAmazonOpportunities(category, maxPrice);
+      
+      res.json({ 
+        success: true, 
+        opportunities,
+        message: `Found ${opportunities.length} opportunities in ${category}` 
+      });
+    } catch (error) {
+      console.error('Product research error:', error);
+      res.status(500).json({ 
+        message: "Failed to analyze opportunities",
+        error: error.message 
+      });
+    }
+  });
+
+  app.get("/api/product-research/opportunities", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+
+      // Get stored opportunities from database
+      const opportunities = await db.select().from(schema.productOpportunities)
+        .orderBy(desc(schema.productOpportunities.opportunityScore))
+        .limit(50);
+      
+      res.json(opportunities);
+    } catch (error) {
+      console.error('Get opportunities error:', error);
+      res.status(500).json({ message: "Failed to get opportunities" });
+    }
+  });
+
+  app.get("/api/product-research/trending", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+
+      const { productResearchService } = await import('./product-research-service');
+      const trending = await productResearchService.getTrendingProducts(20);
+      
+      res.json(trending);
+    } catch (error) {
+      console.error('Get trending error:', error);
+      res.status(500).json({ message: "Failed to get trending products" });
+    }
+  });
+
+  app.post("/api/product-research/track/:id", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+
+      const opportunityId = req.params.id;
+      
+      // Mark opportunity as tracked
+      await db.update(schema.productOpportunities)
+        .set({ isTracked: true })
+        .where(eq(schema.productOpportunities.id, opportunityId));
+      
+      res.json({ success: true, message: "Product added to tracking" });
+    } catch (error) {
+      console.error('Track product error:', error);
+      res.status(500).json({ message: "Failed to track product" });
+    }
+  });
+
+  app.get("/api/product-research/market-analysis/:category", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+
+      const category = req.params.category;
+      const { productResearchService } = await import('./product-research-service');
+      const analysis = await productResearchService.generateMarketAnalysis(category);
+      
+      res.json(analysis);
+    } catch (error) {
+      console.error('Market analysis error:', error);
+      res.status(500).json({ message: "Failed to generate market analysis" });
+    }
+  });
+
   // QuickBooks Integration Endpoints
   app.get("/api/quickbooks/auth", isAuthenticated, async (req, res) => {
     try {
