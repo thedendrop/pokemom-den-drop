@@ -643,6 +643,24 @@ export class DatabaseStorage implements IStorage {
       }
     }
   }
+
+  // Statistics methods
+  async getProductCount(): Promise<number> {
+    const [result] = await db.select({ count: sql<number>`count(*)` }).from(schema.products);
+    return result.count;
+  }
+
+  async getOrderCount(): Promise<number> {
+    const [result] = await db.select({ count: sql<number>`count(*)` }).from(schema.orders);
+    return result.count;
+  }
+
+  async getCustomerCount(): Promise<number> {
+    const [result] = await db.select({ count: sql<number>`count(*)` })
+      .from(schema.users)
+      .where(eq(schema.users.role, 'customer'));
+    return result.count;
+  }
 }
 
 export const databaseStorage = new DatabaseStorage();

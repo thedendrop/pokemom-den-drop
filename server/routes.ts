@@ -1058,6 +1058,112 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Bulk Import/Export endpoints
+  app.get("/api/admin/export-stats", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const productCount = await databaseStorage.getProductCount();
+      const orderCount = await databaseStorage.getOrderCount();
+      const customerCount = await databaseStorage.getCustomerCount();
+      
+      res.json({
+        productCount,
+        orderCount,
+        customerCount
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch export statistics" });
+    }
+  });
+
+  app.post("/api/admin/bulk-export", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const { type, dateRange, includeImages, status } = req.body;
+      let csvContent = '';
+      let filename = '';
+      
+      switch (type) {
+        case 'products':
+          csvContent = await bulkOperationsService.exportProducts();
+          filename = `products-export-${new Date().toISOString().split('T')[0]}.csv`;
+          break;
+        case 'orders':
+          let startDate, endDate;
+          if (dateRange && dateRange !== 'all') {
+            const now = new Date();
+            switch (dateRange) {
+              case 'today':
+                startDate = new Date(now.setHours(0, 0, 0, 0));
+                endDate = new Date(now.setHours(23, 59, 59, 999));
+                break;
+              case 'week':
+                startDate = new Date(now.setDate(now.getDate() - 7));
+                endDate = new Date();
+                break;
+              case 'month':
+                startDate = new Date(now.setMonth(now.getMonth() - 1));
+                endDate = new Date();
+                break;
+              case 'year':
+                startDate = new Date(now.setFullYear(now.getFullYear() - 1));
+                endDate = new Date();
+                break;
+            }
+          }
+          csvContent = await bulkOperationsService.exportOrders(startDate, endDate);
+          filename = `orders-export-${new Date().toISOString().split('T')[0]}.csv`;
+          break;
+        case 'customers':
+          csvContent = await bulkOperationsService.exportCustomers();
+          filename = `customers-export-${new Date().toISOString().split('T')[0]}.csv`;
+          break;
+        default:
+          return res.status(400).json({ message: "Invalid export type" });
+      }
+      
+      res.json({ csvContent, filename });
+    } catch (error) {
+      console.error('Export error:', error);
+      res.status(500).json({ message: "Failed to export data" });
+    }
+  });
+
+  app.post("/api/admin/bulk-import/products", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      // Handle file upload - for now we'll expect the CSV data in the body
+      const csvData = req.body.csvData;
+      if (!csvData) {
+        return res.status(400).json({ message: "No CSV data provided" });
+      }
+      
+      const result = await bulkOperationsService.importProducts(csvData);
+      
+      res.json({
+        successful: result.imported,
+        failed: result.errors.length,
+        total: result.imported + result.errors.length,
+        errors: result.errors
+      });
+    } catch (error) {
+      console.error('Import error:', error);
+      res.status(500).json({ message: "Failed to import products" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

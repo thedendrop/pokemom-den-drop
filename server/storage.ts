@@ -50,6 +50,11 @@ export interface IStorage {
   updateUser(id: string, data: Partial<InsertUser>): Promise<User>;
   verifyPassword(email: string, password: string): Promise<User | null>;
   
+  // Statistics
+  getProductCount(): Promise<number>;
+  getOrderCount(): Promise<number>;
+  getCustomerCount(): Promise<number>;
+  
   // Orders
   createOrder(order: InsertOrder): Promise<Order>;
   createOrderItem(orderItem: InsertOrderItem): Promise<OrderItem>;

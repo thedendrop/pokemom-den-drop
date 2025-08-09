@@ -22,6 +22,8 @@ import AdminChats from "@/pages/AdminChats";
 import AdminDashboard from "@/pages/AdminDashboard";
 import AdminInventory from "@/pages/AdminInventory";
 import AdminProductResearch from "@/pages/AdminProductResearch";
+import AdminBulkImport from "@/pages/AdminBulkImport";
+import AdminBulkExport from "@/pages/AdminBulkExport";
 import Profile from "@/pages/Profile";
 import ContactUs from "@/pages/ContactUs";
 import ShippingPolicy from "@/pages/ShippingPolicy";
@@ -59,8 +61,8 @@ function Router() {
       <Route path="/admin/analytics" component={NotFound} />
       <Route path="/admin/tax-shipping" component={NotFound} />
       <Route path="/admin/email-templates" component={NotFound} />
-      <Route path="/admin/bulk-import" component={NotFound} />
-      <Route path="/admin/bulk-export" component={NotFound} />
+      <Route path="/admin/bulk-import" component={AdminBulkImport} />
+      <Route path="/admin/bulk-export" component={AdminBulkExport} />
       <Route path="/admin/send-newsletter" component={NotFound} />
       <Route path="/contact-us" component={ContactUs} />
       <Route path="/shipping-policy" component={ShippingPolicy} />

@@ -51,7 +51,8 @@ export class BulkOperationsService {
         trim: true
       });
 
-      for (const [index, record] of records.entries()) {
+      for (let index = 0; index < records.length; index++) {
+        const record = records[index];
         try {
           // Find or create category
           let categoryId = null;
@@ -117,12 +118,12 @@ export class BulkOperationsService {
           }
 
           imported++;
-        } catch (error) {
-          errors.push(`Row ${index + 2}: ${error.message}`);
+        } catch (error: any) {
+          errors.push(`Row ${index + 2}: ${error?.message || 'Unknown error'}`);
         }
       }
-    } catch (error) {
-      errors.push(`Parse error: ${error.message}`);
+    } catch (error: any) {
+      errors.push(`Parse error: ${error?.message || 'Unknown error'}`);
     }
 
     return { imported, errors };
@@ -163,7 +164,7 @@ export class BulkOperationsService {
           gte(schema.orders.createdAt, startDate),
           lte(schema.orders.createdAt, endDate)
         )
-      );
+      ) as any;
     }
 
     const orders = await query.orderBy(desc(schema.orders.createdAt));
@@ -294,7 +295,8 @@ export class BulkOperationsService {
         trim: true
       });
 
-      for (const [index, record] of records.entries()) {
+      for (let index = 0; index < records.length; index++) {
+        const record = records[index];
         try {
           await db.insert(schema.taxRates)
             .values({
@@ -313,12 +315,12 @@ export class BulkOperationsService {
               }
             });
           imported++;
-        } catch (error) {
-          errors.push(`Row ${index + 2}: ${error.message}`);
+        } catch (error: any) {
+          errors.push(`Row ${index + 2}: ${error?.message || 'Unknown error'}`);
         }
       }
-    } catch (error) {
-      errors.push(`Parse error: ${error.message}`);
+    } catch (error: any) {
+      errors.push(`Parse error: ${error?.message || 'Unknown error'}`);
     }
 
     return { imported, errors };
