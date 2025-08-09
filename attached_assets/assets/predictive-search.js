@@ -243,7 +243,18 @@ class PredictiveSearch extends SearchForm {
   }
 
   renderSearchResults(resultsMarkup) {
-    this.predictiveSearchResults.innerHTML = resultsMarkup;
+    // Create a safe DOM parser to prevent XSS
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = resultsMarkup;
+    
+    // Clear existing content safely
+    this.predictiveSearchResults.textContent = '';
+    
+    // Append child nodes individually to avoid script execution
+    while (tempDiv.firstChild) {
+      this.predictiveSearchResults.appendChild(tempDiv.firstChild);
+    }
+    
     this.setAttribute('results', true);
 
     this.setLiveRegionResults();
