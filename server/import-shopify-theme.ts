@@ -98,20 +98,25 @@ async function importShopifyTheme() {
     {
       name: "Pokémon-Themed Mini Mystery Bag",
       slug: "pokemon-themed-mini-mystery-bag",
-      description: "A smaller surprise package perfect for rewards or treats. Contains cards and small collectibles.",
+      description: "Looking for a small but mighty surprise for your Pokémon-loving kiddo? The Mini Mystery Box delivers just the essentials — themed school supplies with a surprise twist, perfectly packed for a smile. Each box includes: 1 Pokémon-themed pencil, 2 Pokémon-themed pens, 1 Pokémon mystery eraser, 3 Pokémon stickers, 1 Pokémon TCG card Holo (English or Japanese), and 1 thank-you card. Perfect for ages 5-10!",
       price: "9.99",
-      imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Use mystery box image
+      originalPrice: "12.99",
+      imageUrl: "/api/images/rn-image_picker_lib_temp_a787b742-64eb-49d6-b5de-f651bd1274dd_1754712498052.png",
       categoryId: insertedCategories[1].id,
       isBestseller: true,
-      tags: ["mystery-box", "mini", "affordable"]
+      tags: ["mystery-box", "mini", "affordable", "school-supplies", "tcg-card"],
+      images: [
+        "/api/images/rn-image_picker_lib_temp_a787b742-64eb-49d6-b5de-f651bd1274dd_1754712498052.png",
+        "/api/images/rn-image_picker_lib_temp_b74f25d7-bbb9-41f0-8be5-0885a3895019_1754712498053.png"
+      ]
     },
     // Birthday Goodie Bags
     {
       name: "Pokémon-Themed Birthday Goodie Bags – Pre-Filled & Party-Ready!",
       slug: "pokemon-birthday-goodie-bags",
       description: "Complete party favor bags filled with Pokémon goodies. Pack of 10 bags ready for your celebration!",
-      price: "39.99",
-      originalPrice: "49.99",
+      price: "7.99",
+      originalPrice: "12.99",
       imageUrl: "/api/images/rn-image_picker_lib_temp_c38e0808-e1f3-483b-81b6-38331b7acc38_1754712355610.png",  // Photos Coming Soon placeholder
       categoryId: insertedCategories[2].id,
       featured: true,
