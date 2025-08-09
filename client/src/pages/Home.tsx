@@ -109,6 +109,7 @@ export default function Home() {
                 src={ownerPhoto} 
                 alt="The Pokemom Den Owner" 
                 className="w-80 h-80 object-cover rounded-2xl shadow-xl"
+                loading="lazy"
               />
             </div>
           </div>
@@ -206,6 +207,7 @@ export default function Home() {
                       src={viridiaImage} 
                       alt="Viridia, a Den Drop creature that teaches patience and resilience" 
                       className="w-48 h-48 object-contain"
+                      loading="lazy"
                     />
                   </div>
                   <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-white rounded-2xl px-4 py-2 shadow-lg">
@@ -224,6 +226,7 @@ export default function Home() {
                       src={lemoraImage} 
                       alt="Lemora, a Den Drop creature that teaches emotional balance and mindfulness" 
                       className="w-48 h-48 object-contain"
+                      loading="lazy"
                     />
                   </div>
                   <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-white rounded-2xl px-4 py-2 shadow-lg">
