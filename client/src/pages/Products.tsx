@@ -19,13 +19,29 @@ export default function Products() {
     queryKey: ['/api/categories'],
   });
 
-  const { data: products = [], isLoading: productsLoading } = useQuery<Product[]>({
-    queryKey: categorySlug 
-      ? ['/api/products', { category: categorySlug, search: searchQuery }] 
-      : ['/api/products', { search: searchQuery }],
+  const { data: allProducts = [], isLoading: productsLoading } = useQuery<Product[]>({
+    queryKey: ['/api/products'],
   });
 
   const currentCategory = categories.find(cat => cat.slug === categorySlug);
+  
+  // Filter products based on category and search
+  let products = allProducts;
+  
+  // Filter by category if specified
+  if (categorySlug && currentCategory) {
+    products = products.filter(product => product.categoryId === currentCategory.id);
+  }
+  
+  // Filter by search query if provided
+  if (searchQuery) {
+    const searchTerm = searchQuery.toLowerCase().trim();
+    products = products.filter(product => 
+      product.name.toLowerCase().includes(searchTerm) ||
+      (product.description && product.description.toLowerCase().includes(searchTerm)) ||
+      (product.tags && Array.isArray(product.tags) && product.tags.some(tag => tag.toLowerCase().includes(searchTerm)))
+    );
+  }
   
   // Update page title based on search or category
   let pageTitle = 'All Products';
