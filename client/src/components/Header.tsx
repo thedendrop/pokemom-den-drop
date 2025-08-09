@@ -135,6 +135,11 @@ export default function Header() {
                       QuickBooks
                     </Button>
                   </Link>
+                  <Link href="/admin/product-research">
+                    <Button variant="ghost" size="sm" className="text-pokemom-purple">
+                      Product Research
+                    </Button>
+                  </Link>
                 </div>
               )}
               {!authLoading && (
