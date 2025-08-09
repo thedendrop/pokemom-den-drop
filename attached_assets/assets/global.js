@@ -1082,8 +1082,9 @@ class ProductRecommendations extends HTMLElement {
       fetch(this.dataset.url)
         .then(response => response.text())
         .then(text => {
-          const html = document.createElement('div');
-          html.innerHTML = text;
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(text, 'text/html');
+          const html = doc.body || doc.documentElement;
           const recommendations = html.querySelector('product-recommendations');
 
           if (recommendations && recommendations.innerHTML.trim().length) {
