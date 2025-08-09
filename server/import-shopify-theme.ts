@@ -245,22 +245,10 @@ async function importShopifyTheme() {
   const testimonialsSection = indexData.sections["87cc1c5f-1f90-45c7-a877-4abbc4b1fe9c"];
   const themeTestimonials = [
     {
-      name: "Jessica R.",
-      content: "We ordered a Pokémom Mystery Box for my son's birthday and he was over the moon! The mix of cards, stationery, and little surprises kept him grinning from ear to ear. You can really tell it's packed with care.",
-      rating: 5,
-      title: "Mystery Box Magic"
-    },
-    {
       name: "Megan T.",
       content: "The stationery set we got is absolutely adorable! My daughter couldn't wait to take her Pokémom pens and notebooks to school. The quality is great and the designs are so unique — not something you find in big box stores.",
       rating: 5,
       title: "Back-to-School Fun"
-    },
-    {
-      name: "Carlos M.",
-      content: "Bought a Den Drop kit for my nephew and it was the hit of the party. Fast shipping, beautiful packaging, and the little extra touches made it feel really special.",
-      rating: 5,
-      title: "Perfect Gift for Pokémon Fans"
     },
     {
       name: "Sarah L.",
