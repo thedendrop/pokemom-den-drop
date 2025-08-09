@@ -122,6 +122,14 @@ export default function Header() {
 
             {/* User Account & Cart Buttons */}
             <div className="flex items-center gap-2">
+              {/* Admin Link for admin users - check email for admin@thedendrop.com */}
+              {!authLoading && isAuthenticated && user && (user as any).email === 'admin@thedendrop.com' && (
+                <Link href="/admin/quickbooks">
+                  <Button variant="ghost" size="sm" className="text-pokemom-purple">
+                    QuickBooks
+                  </Button>
+                </Link>
+              )}
               {!authLoading && (
                 <>
                   {isAuthenticated ? (
