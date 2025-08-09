@@ -16,6 +16,8 @@ import Checkout from "@/pages/Checkout";
 import Login from "@/pages/Login";
 import OrderHistory from "@/pages/OrderHistory";
 import AdminSubscribers from "@/pages/AdminSubscribers";
+import AdminQuickBooks from "@/pages/AdminQuickBooks";
+import AdminDashboard from "@/pages/AdminDashboard";
 import ContactUs from "@/pages/ContactUs";
 import ShippingPolicy from "@/pages/ShippingPolicy";
 import RefundPolicy from "@/pages/RefundPolicy";
@@ -36,7 +38,9 @@ function Router() {
       <Route path="/checkout" component={Checkout} />
       <Route path="/login" component={Login} />
       <Route path="/orders" component={OrderHistory} />
+      <Route path="/admin" component={AdminDashboard} />
       <Route path="/admin/subscribers" component={AdminSubscribers} />
+      <Route path="/admin/quickbooks" component={AdminQuickBooks} />
       <Route path="/contact-us" component={ContactUs} />
       <Route path="/shipping-policy" component={ShippingPolicy} />
       <Route path="/refund-policy" component={RefundPolicy} />

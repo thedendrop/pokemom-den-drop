@@ -614,6 +614,14 @@ export class DatabaseStorage implements IStorage {
     return true;
   }
 
+  // Get recent orders for QuickBooks
+  async getRecentOrders(limit: number = 10): Promise<schema.Order[]> {
+    const orders = await db.select().from(schema.orders)
+      .orderBy(desc(schema.orders.createdAt))
+      .limit(limit);
+    return orders;
+  }
+
   // Inventory Management - Deduct stock when order is placed
   async deductInventory(orderItems: any[]): Promise<void> {
     for (const item of orderItems) {
