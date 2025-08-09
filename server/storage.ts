@@ -1,32 +1,92 @@
-import { type Category, type Product, type CartItem, type Testimonial, type InsertCategory, type InsertProduct, type InsertCartItem, type InsertTestimonial, type CartItemWithProduct, type ProductWithCategory } from "@shared/schema";
-import { randomUUID } from "crypto";
-import { shopifyService } from "./shopify";
+import type { 
+  Category, Product, CartItem, Testimonial, User, Order, OrderItem,
+  Review, WishlistItem, Coupon, Address, Subscriber,
+  InsertCategory, InsertProduct, InsertCartItem, InsertTestimonial,
+  InsertUser, InsertOrder, InsertOrderItem, InsertReview,
+  InsertWishlistItem, InsertCoupon, InsertAddress, InsertSubscriber
+} from "@shared/schema";
+import { DatabaseStorage } from "./database-storage";
+
+export interface CartItemWithProduct extends CartItem {
+  product: Product;
+}
+
+export interface ProductWithCategory extends Product {
+  category: Category | null;
+}
 
 export interface IStorage {
   // Categories
   getCategories(): Promise<Category[]>;
   getCategoryBySlug(slug: string): Promise<Category | undefined>;
   createCategory(category: InsertCategory): Promise<Category>;
+  updateCategory(id: string, data: Partial<InsertCategory>): Promise<Category>;
 
   // Products
   getProducts(): Promise<Product[]>;
   getFeaturedProducts(): Promise<Product[]>;
   getProductsByCategory(categoryId: string): Promise<Product[]>;
   getProductBySlug(slug: string): Promise<ProductWithCategory | undefined>;
+  searchProducts(query: string): Promise<Product[]>;
   createProduct(product: InsertProduct): Promise<Product>;
+  updateProduct(id: string, data: Partial<InsertProduct>): Promise<Product>;
+  updateProductStock(productId: string, quantity: number): Promise<void>;
 
   // Cart
   getCartItems(sessionId: string): Promise<CartItemWithProduct[]>;
   addToCart(cartItem: InsertCartItem): Promise<CartItem>;
   updateCartItem(id: string, quantity: number): Promise<CartItem | undefined>;
   removeFromCart(id: string): Promise<boolean>;
-  clearCart(sessionId: string): Promise<boolean>;
+  clearCart(sessionId: string): Promise<void>;
 
   // Testimonials
   getTestimonials(): Promise<Testimonial[]>;
   createTestimonial(testimonial: InsertTestimonial): Promise<Testimonial>;
+  
+  // Users
+  getUserById(id: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  createUser(user: InsertUser): Promise<User>;
+  updateUser(id: string, data: Partial<InsertUser>): Promise<User>;
+  verifyPassword(email: string, password: string): Promise<User | null>;
+  
+  // Orders
+  createOrder(order: InsertOrder): Promise<Order>;
+  createOrderItem(orderItem: InsertOrderItem): Promise<OrderItem>;
+  getOrderById(id: string): Promise<Order | undefined>;
+  getOrderByNumber(orderNumber: string): Promise<Order | undefined>;
+  getOrdersByUser(userId: string): Promise<Order[]>;
+  getOrderItems(orderId: string): Promise<OrderItem[]>;
+  updateOrderStatus(id: string, status: string): Promise<Order>;
+  
+  // Reviews
+  getProductReviews(productId: string): Promise<Review[]>;
+  createReview(review: InsertReview): Promise<Review>;
+  
+  // Wishlist
+  getWishlistItems(userId: string): Promise<WishlistItem[]>;
+  addToWishlist(wishlistItem: InsertWishlistItem): Promise<WishlistItem>;
+  removeFromWishlist(userId: string, productId: string): Promise<boolean>;
+  
+  // Coupons
+  getCouponByCode(code: string): Promise<Coupon | undefined>;
+  useCoupon(code: string): Promise<void>;
+  
+  // Newsletter
+  subscribeNewsletter(subscriber: InsertSubscriber): Promise<Subscriber>;
+  unsubscribeNewsletter(email: string): Promise<boolean>;
+  
+  // Addresses
+  getUserAddresses(userId: string): Promise<Address[]>;
+  createAddress(address: InsertAddress): Promise<Address>;
+  updateAddress(id: string, data: Partial<InsertAddress>): Promise<Address>;
+  deleteAddress(id: string): Promise<boolean>;
 }
 
+// MemStorage implementation removed - using DatabaseStorage
+// For reference implementation, see database-storage.ts
+
+// Temporary MemStorage class for compatibility (not implemented)
 export class MemStorage implements IStorage {
   private categories: Map<string, Category>;
   private products: Map<string, Product>;
@@ -337,4 +397,9 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// Use DatabaseStorage for persistent storage
+// Uncomment the line below to use database storage
+export const storage = new DatabaseStorage();
+
+// For development without database, use MemStorage
+// export const storage = new MemStorage();

@@ -10,14 +10,14 @@
   --card-foreground: hsl(210, 25%, 7.8431%);
   --popover: hsl(0, 0%, 100%);
   --popover-foreground: hsl(210, 25%, 7.8431%);
-  --primary: hsl(203.8863, 88.2845%, 53.1373%);
+  --primary: hsl(270, 65%, 45%);              /* Purple from logo */
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(210, 25%, 7.8431%);
-  --secondary-foreground: hsl(0, 0%, 100%);
-  --muted: hsl(240, 1.9608%, 90%);
-  --muted-foreground: hsl(210, 25%, 7.8431%);
-  --accent: hsl(211.5789, 51.3514%, 92.7451%);
-  --accent-foreground: hsl(203.8863, 88.2845%, 53.1373%);
+  --secondary: hsl(48, 95%, 65%);             /* Yellow from logo */
+  --secondary-foreground: hsl(270, 50%, 25%);
+  --muted: hsl(280, 45%, 95%);                /* Very light lavender */
+  --muted-foreground: hsl(270, 50%, 25%);
+  --accent: hsl(330, 75%, 70%);               /* Pink from logo */
+  --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(356.3033, 90.5579%, 54.3137%);
   --destructive-foreground: hsl(0, 0%, 100%);
   --border: hsl(201.4286, 30.4348%, 90.9804%);
@@ -41,10 +41,17 @@
   --font-mono: Menlo, monospace;
   --font-poppins: 'Poppins', sans-serif;
   --radius: 1.3rem;
-  --pokemom-purple: hsl(258, 83%, 64%);
-  --pokemom-pink: hsl(332, 83%, 60%);
-  --pokemom-amber: hsl(38, 92%, 50%);
-  --pokemom-emerald: hsl(159, 72%, 43%);
+  /* Brand colors from logo */
+  --pokemom-purple: hsl(270, 65%, 45%);     /* Deep purple from logo outline */
+  --pokemom-yellow: hsl(48, 95%, 65%);      /* Bright yellow from "Pokemom" text */
+  --pokemom-pink: hsl(330, 75%, 70%);       /* Pink from "Den" text */
+  --pokemom-cyan: hsl(180, 65%, 55%);       /* Turquoise from basket/pokeball */
+  --pokemom-lavender: hsl(280, 45%, 85%);   /* Light purple background */
+  --pokemom-dark: hsl(270, 50%, 25%);       /* Dark purple for text */
+  
+  /* Legacy color mapping for compatibility */
+  --pokemom-amber: hsl(48, 95%, 65%);
+  --pokemom-emerald: hsl(180, 65%, 55%);
   --shadow-2xs: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.00);
   --shadow-sm: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.00), 0px 1px 2px -1px hsl(202.8169, 89.1213%, 53.1373%, 0.00);
