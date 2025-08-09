@@ -670,9 +670,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/quickbooks/callback", async (req, res) => {
     try {
       await quickBooksService.handleCallback(req.url);
-      res.redirect('/admin/integrations?quickbooks=connected');
+      res.redirect('/admin/quickbooks?quickbooks=connected');
     } catch (error) {
-      res.redirect('/admin/integrations?quickbooks=error');
+      console.error('QuickBooks callback error:', error);
+      res.redirect('/admin/quickbooks?quickbooks=error');
     }
   });
 

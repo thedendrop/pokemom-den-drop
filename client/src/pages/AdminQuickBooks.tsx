@@ -28,10 +28,34 @@ export default function AdminQuickBooks() {
   const { toast } = useToast();
   const [syncing, setSyncing] = useState<string | null>(null);
 
-  // Check QuickBooks connection status - simplified for initial setup
-  const status = { connected: false };
-  const statusLoading = false;
-  const refetchStatus = () => {};
+  // Check for URL parameters on component mount
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const quickbooksParam = urlParams.get('quickbooks');
+    
+    if (quickbooksParam === 'connected') {
+      toast({
+        title: 'QuickBooks Connected!',
+        description: 'Successfully connected to QuickBooks Online',
+      });
+      // Remove the parameter from URL
+      window.history.replaceState({}, '', '/admin/quickbooks');
+    } else if (quickbooksParam === 'error') {
+      toast({
+        title: 'Connection Failed',
+        description: 'Failed to connect to QuickBooks. Please try again.',
+        variant: 'destructive',
+      });
+      // Remove the parameter from URL
+      window.history.replaceState({}, '', '/admin/quickbooks');
+    }
+  }, [toast]);
+
+  // Check QuickBooks connection status
+  const { data: status, isLoading: statusLoading, refetch: refetchStatus } = useQuery({
+    queryKey: ['/api/quickbooks/status'],
+    retry: false,
+  });
 
   // Connect to QuickBooks - use server endpoint for proper OAuth
   const connectToQuickBooks = async () => {
