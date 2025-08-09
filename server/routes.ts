@@ -6,7 +6,7 @@ import { randomUUID } from "crypto";
 import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
-import { setupAuth } from "./auth";
+import { setupAuth, isAuthenticated } from "./auth";
 import { setupStripe } from "./stripe";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -287,7 +287,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/api/admin/subscribers', isAuthenticated, async (req, res) => {
     try {
       // Check if user is admin
-      if (req.user?.email !== 'admin@thedendrop.com') {
+      const user = await storage.getUserById(req.session.userId);
+      if (!user || user.email !== 'admin@thedendrop.com') {
         return res.status(403).json({ error: 'Access denied' });
       }
 
