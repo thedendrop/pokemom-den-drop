@@ -89,7 +89,28 @@ if (!customElements.get('quick-add-modal')) {
 
     preventDuplicatedIDs() {
       const sectionId = this.productElement.dataset.section;
-      this.productElement.innerHTML = this.productElement.innerHTML.replaceAll(sectionId, `quickadd-${ sectionId }`);
+      // Use safer DOM traversal instead of innerHTML manipulation
+      const elementsToUpdate = this.productElement.querySelectorAll(`[id*="${sectionId}"], [for*="${sectionId}"], [aria-describedby*="${sectionId}"], [aria-labelledby*="${sectionId}"]`);
+      
+      elementsToUpdate.forEach((element) => {
+        // Update id attribute
+        if (element.id && element.id.includes(sectionId)) {
+          element.id = element.id.replaceAll(sectionId, `quickadd-${sectionId}`);
+        }
+        // Update for attribute (for labels)
+        if (element.hasAttribute('for') && element.getAttribute('for').includes(sectionId)) {
+          element.setAttribute('for', element.getAttribute('for').replaceAll(sectionId, `quickadd-${sectionId}`));
+        }
+        // Update aria-describedby attribute
+        if (element.hasAttribute('aria-describedby') && element.getAttribute('aria-describedby').includes(sectionId)) {
+          element.setAttribute('aria-describedby', element.getAttribute('aria-describedby').replaceAll(sectionId, `quickadd-${sectionId}`));
+        }
+        // Update aria-labelledby attribute
+        if (element.hasAttribute('aria-labelledby') && element.getAttribute('aria-labelledby').includes(sectionId)) {
+          element.setAttribute('aria-labelledby', element.getAttribute('aria-labelledby').replaceAll(sectionId, `quickadd-${sectionId}`));
+        }
+      });
+      
       this.productElement.querySelectorAll('variant-selects, variant-radios, product-info').forEach((element) => {
         element.dataset.originalSection = sectionId;
       });
