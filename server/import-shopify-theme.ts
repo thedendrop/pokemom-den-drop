@@ -85,15 +85,15 @@ async function importShopifyTheme() {
       tags: ["mystery-box", "school-supplies", "pokémon"]
     },
     {
-      name: "Pokémon-Inspired School Day Mystery Kit – With Snap Bracelet + Holo Card!",
+      name: "Poké-Inspired School Day Mystery Kit – Includes Snap Bracelet + Foil Holo or Ultra-Rare EX-style card!",
       slug: "pokemon-school-day-mystery-kit",
-      description: "Start the school year with a bang! Includes snap bracelet, holographic card, and school essentials.",
+      description: "Start the school year with a bang! Includes Pokémon Journey Notebook, snap bracelet (Bulbasaur design), holographic mystery pack with foil holo or ultra-rare EX-style card, and school essentials.",
       price: "19.99",
       originalPrice: "24.99",
-      imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Use mystery box image
+      imageUrl: "/api/images/527730006_122109496412956171_3471921499412551784_n_1754712211858.jpg",  // Actual product photo with notebook, snap bracelet, and holo pack
       categoryId: insertedCategories[1].id,
       featured: true,
-      tags: ["mystery-box", "bracelet", "holo-card"]
+      tags: ["mystery-box", "bracelet", "holo-card", "notebook", "school-supplies"]
     },
     {
       name: "Pokémon-Themed Mini Mystery Bag",
