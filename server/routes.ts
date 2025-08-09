@@ -157,19 +157,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Newsletter signup
-  app.post("/api/newsletter", async (req, res) => {
-    try {
-      const { email } = req.body;
-      if (!email || !email.includes("@")) {
-        return res.status(400).json({ message: "Valid email is required" });
-      }
-      // In a real app, this would integrate with an email service
-      res.json({ message: "Successfully subscribed to newsletter" });
-    } catch (error) {
-      res.status(500).json({ message: "Failed to subscribe to newsletter" });
-    }
-  });
+
 
   // Lucky Orange configuration endpoint
   app.get("/api/config/lucky-orange", async (req, res) => {
@@ -247,11 +235,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const subscriber = await storage.subscribeNewsletter({ email, name });
       
-      // Send welcome email and notification if SendGrid is configured
-      if (process.env.SENDGRID_API_KEY) {
+      // Send welcome email and notification now that SendGrid is configured
+      try {
         const { sendWelcomeEmail, sendNewSubscriberNotification } = await import('./sendgrid');
         await sendWelcomeEmail(email, name);
         await sendNewSubscriberNotification(email);
+      } catch (emailError) {
+        console.error('Error sending notification emails:', emailError);
+        // Continue even if email fails - subscription is still saved
       }
       
       res.json({ success: true, message: 'Successfully subscribed!' });
