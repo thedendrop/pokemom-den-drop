@@ -14,6 +14,7 @@ import { adminService } from "./admin-service";
 import { taxShippingService } from "./tax-shipping-service";
 import { returnService } from "./return-service";
 import { bulkOperationsService } from "./bulk-operations-service";
+import { quickBooksService } from "./quickbooks-service";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -622,6 +623,129 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ updated: count });
     } catch (error) {
       res.status(500).json({ message: "Failed to update stock" });
+    }
+  });
+
+  // QuickBooks Integration Endpoints
+  app.get("/api/quickbooks/auth", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const authUrl = quickBooksService.getAuthorizationUrl();
+      res.json({ authUrl });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get QuickBooks auth URL" });
+    }
+  });
+
+  app.get("/api/quickbooks/callback", async (req, res) => {
+    try {
+      await quickBooksService.handleCallback(req.url);
+      res.redirect('/admin/integrations?quickbooks=connected');
+    } catch (error) {
+      res.redirect('/admin/integrations?quickbooks=error');
+    }
+  });
+
+  app.get("/api/quickbooks/status", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const isConnected = await quickBooksService.isConnected();
+      if (isConnected) {
+        const companyInfo = await quickBooksService.getCompanyInfo();
+        res.json({ connected: true, company: companyInfo });
+      } else {
+        res.json({ connected: false });
+      }
+    } catch (error) {
+      res.json({ connected: false });
+    }
+  });
+
+  app.post("/api/quickbooks/disconnect", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      await quickBooksService.disconnect();
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to disconnect QuickBooks" });
+    }
+  });
+
+  app.post("/api/quickbooks/sync-products", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const result = await quickBooksService.syncAllProducts();
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to sync products" });
+    }
+  });
+
+  app.post("/api/quickbooks/sync-customers", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const result = await quickBooksService.syncAllCustomers();
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to sync customers" });
+    }
+  });
+
+  app.post("/api/quickbooks/create-invoice/:orderId", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const order = await databaseStorage.getOrderById(req.params.orderId);
+      if (!order) {
+        return res.status(404).json({ message: "Order not found" });
+      }
+      
+      const orderItems = await databaseStorage.getOrderItems(req.params.orderId);
+      const invoiceId = await quickBooksService.createInvoice(order, orderItems);
+      res.json({ invoiceId });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to create invoice" });
+    }
+  });
+
+  app.get("/api/quickbooks/sales-report", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const { startDate, endDate } = req.query;
+      const report = await quickBooksService.getSalesReport(
+        new Date(startDate as string),
+        new Date(endDate as string)
+      );
+      res.json(report);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get sales report" });
     }
   });
 

@@ -314,6 +314,20 @@ export const shippingRates = pgTable("shipping_rates", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Integrations table for third-party services like QuickBooks
+export const integrations = pgTable("integrations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: varchar("name").notNull().unique(),
+  accessToken: text("access_token"),
+  refreshToken: text("refresh_token"),
+  companyId: varchar("company_id"),
+  expiresAt: timestamp("expires_at"),
+  data: jsonb("data"),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Define relations
 export const categoriesRelations = relations(categories, ({ many }) => ({
   products: many(products),

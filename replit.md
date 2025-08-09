@@ -15,7 +15,8 @@ The Den Drop is a production-ready, full-stack e-commerce web application built 
 - **Password Reset System**: Secure token-based password reset with email verification
 - **Inventory Management**: Automatic stock deduction on orders, low stock alerts, out-of-stock handling
 - **Order Confirmation Emails**: Automated emails sent immediately after successful payment
-- **Comprehensive API Endpoints**: 30+ new admin and customer-facing endpoints for all backend features
+- **QuickBooks Online Integration**: OAuth 2.0 authentication, customer sync, invoice creation, inventory sync, financial reporting
+- **Comprehensive API Endpoints**: 40+ new admin and customer-facing endpoints for all backend features
 
 ## Newsletter & Waitlist System Implementation (August 11, 2025)
 - **Join Waitlist Button Fixed**: Implemented complete functionality for Den Drop waitlist signup
