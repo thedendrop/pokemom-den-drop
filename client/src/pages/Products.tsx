@@ -76,7 +76,7 @@ export default function Products() {
       <SEO 
         title={pageTitle}
         description={`${pageDescription} - Premium Pokémon products for young trainers`}
-        keywords={`${pageTitle.toLowerCase()}, pokemon ${categorySlug || 'products'}, pokemon merchandise, kids toys`}
+        keywords={`${pageTitle.toLowerCase()}, pokemom ${categorySlug || 'products'}, pokemom merchandise, kids toys`}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}

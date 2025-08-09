@@ -44,7 +44,7 @@ export default function Home() {
       <SEO 
         title="Home"
         description="Discover magical Pokémon mystery boxes and accessories at The Pokémom Den. Curated collections for young trainers with free shipping on orders over $50!"
-        keywords="pokemon mystery boxes, pokemon accessories, kids toys, pokemon collectibles, mystery boxes for kids, pokemon gifts, pokemom den"
+        keywords="pokemom mystery boxes, pokemom accessories, kids toys, pokemom collectibles, mystery boxes for kids, pokemom gifts, pokemom den"
       />
       <HeroSection />
 

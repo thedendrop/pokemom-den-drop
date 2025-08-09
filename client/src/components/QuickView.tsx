@@ -33,7 +33,7 @@ const getProductImages = (product: Product): string[] => {
     });
   }
   
-  // Fallback to Pokemon-themed placeholder if no images
+  // Fallback to Pokemom-themed placeholder if no images
   if (images.length === 0) {
     images.push('https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop&crop=center');
   }

@@ -62,7 +62,7 @@ export default function Cart() {
         <SEO 
           title="Shopping Cart"
           description="Review your Pokémon mystery box and accessory selections. Complete your magical shopping experience at The Pokémom Den."
-          keywords="shopping cart, pokemon mystery box checkout, pokemom den cart"
+          keywords="shopping cart, pokemom mystery box checkout, pokemom den cart"
         />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="animate-pulse">
@@ -113,7 +113,7 @@ export default function Cart() {
       <SEO 
         title={`Shopping Cart (${itemCount} items)`}
         description={`Review your ${itemCount} selected Pokémon mystery box${itemCount > 1 ? 'es' : ''} and complete your magical shopping experience at The Pokémom Den.`}
-        keywords="shopping cart, pokemon mystery box checkout, pokemom den cart, review order"
+        keywords="shopping cart, pokemom mystery box checkout, pokemom den cart, review order"
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}

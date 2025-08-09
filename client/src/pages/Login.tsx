@@ -61,7 +61,7 @@ export default function Login() {
                   <Input
                     id="login-email"
                     type="email"
-                    placeholder="trainer@pokemon.com"
+                    placeholder="trainer@pokemom.com"
                     value={loginData.email}
                     onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
                     required
@@ -121,7 +121,7 @@ export default function Login() {
                   <Input
                     id="register-email"
                     type="email"
-                    placeholder="trainer@pokemon.com"
+                    placeholder="trainer@pokemom.com"
                     value={registerData.email}
                     onChange={(e) => setRegisterData({ ...registerData, email: e.target.value })}
                     required

@@ -32,7 +32,7 @@ export default function ReviewSystem({ productId, productName }: ReviewSystemPro
       name: 'Sarah M.',
       rating: 5,
       title: 'Amazing mystery box!',
-      content: 'My daughter absolutely loved this mystery box! The Pokemon cards were authentic and the surprise toys were high quality. Will definitely order again!',
+      content: 'My daughter absolutely loved this mystery box! The Pokemom cards were authentic and the surprise toys were high quality. Will definitely order again!',
       date: '2025-01-15',
       verified: true,
       helpful: 23,
@@ -43,7 +43,7 @@ export default function ReviewSystem({ productId, productName }: ReviewSystemPro
       name: 'Mike R.',
       rating: 4,
       title: 'Great value for money',
-      content: 'Good variety of items. My son was thrilled with the Pokemon figures. Shipping was fast too!',
+      content: 'Good variety of items. My son was thrilled with the Pokemom figures. Shipping was fast too!',
       date: '2025-01-12',
       verified: true,
       helpful: 18

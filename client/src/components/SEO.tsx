@@ -20,7 +20,7 @@ export default function SEO({
   
   const defaultTitle = "The Pokémom Den - Premium Pokémon Mystery Boxes & Accessories for Kids";
   const defaultDescription = "Discover magical Pokémon-themed mystery boxes, collectibles, and accessories at The Pokémom Den. Curated with love for young trainers. Free shipping on orders over $50!";
-  const defaultKeywords = "pokemon mystery boxes, pokemon accessories, kids toys, pokemon collectibles, mystery boxes for kids, pokemon gifts, pokemom den";
+  const defaultKeywords = "pokemom mystery boxes, pokemom accessories, kids toys, pokemom collectibles, mystery boxes for kids, pokemom gifts, pokemom den";
   
   const fullTitle = title ? `${title} - The Pokémom Den` : defaultTitle;
   const currentUrl = `${window.location.origin}${location}`;
