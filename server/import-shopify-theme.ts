@@ -135,7 +135,7 @@ async function importShopifyTheme() {
       description: "Premium Loungefly mini backpack featuring Pikachu design. Electric yellow with lightning bolt details!",
       price: "75.00",
       originalPrice: "85.00",
-      imageUrl: "/api/images/08b556bad64c4099af1c59d3b0b3dbd2lg_1754668625701.webp",  // Use same backpack image for now
+      imageUrl: "/api/images/ChatGPT%20Image%20Jul%2018,%2025,%2001_39_12%20PM.png",  // Use Pokémom Den logo as placeholder
       categoryId: insertedCategories[4].id,
       tags: ["loungefly", "pokemon", "backpack", "pikachu"]
     },
@@ -144,7 +144,7 @@ async function importShopifyTheme() {
       slug: "eevee-evolution-collection-mini-backpack",
       description: "Adorable Loungefly backpack featuring Eevee and all evolutions. Premium quality construction!",
       price: "70.00",
-      imageUrl: "/api/images/08b556bad64c4099af1c59d3b0b3dbd2lg_1754668625701.webp",  // Use same backpack image for now
+      imageUrl: "/api/images/ChatGPT%20Image%20Jun%2026,%2025,%2001_37_29%20PM_1754667477619.png",  // Use Pokémom Den brand logo
       categoryId: insertedCategories[4].id,
       isNew: true,
       tags: ["loungefly", "pokemon", "backpack", "eevee"]
@@ -155,7 +155,7 @@ async function importShopifyTheme() {
       slug: "den-drop-viridia-emotional-wellness-journal",
       description: "Help your child understand emotions with Viridia™! This special journal features our nature-themed emotional wellness character.",
       price: "12.99",
-      imageUrl: "/api/images/chibi%20pokemon.ps_1754672564917.png",  // This is Viridia - perfect!
+      imageUrl: "/api/images/chibi%20pokemon.ps_1754672564917.png",  // Viridia character
       categoryId: insertedCategories[3].id,
       tags: ["notebook", "stationery", "den-drop", "viridia"]
     },
@@ -165,7 +165,7 @@ async function importShopifyTheme() {
       slug: "10-card-pokemon-lots",
       description: "Mystery pack of 10 authentic Pokémon cards. May include rare and holo cards!",
       price: "14.99",
-      imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Mystery box image works for card packs
+      imageUrl: "/api/images/ChatGPT%20Image%20Jun%2026,%2025,%2001_37_29%20PM_1754667477619.png",  // Pokémom Den brand logo
       categoryId: insertedCategories[0].id,
       isBestseller: true,
       tags: ["cards", "pokémon", "collectible"]
@@ -176,7 +176,7 @@ async function importShopifyTheme() {
       description: "Introducing Viridia™ - your child's emotional wellness companion! Includes journal, stickers, and activity cards.",
       price: "29.99",
       originalPrice: "34.99",
-      imageUrl: "/api/images/chibi%20pokemon.ps_1754672564917.png",  // Viridia character
+      imageUrl: "/api/images/ChatGPT%20Image%20Jul%2018,%2025,%2001_39_12%20PM.png",  // Pokémom Den cat logo
       categoryId: insertedCategories[0].id,
       isNew: true,
       tags: ["den-drop", "viridia", "wellness", "emotional-health"]
