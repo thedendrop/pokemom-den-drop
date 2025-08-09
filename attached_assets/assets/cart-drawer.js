@@ -65,8 +65,8 @@ class CartDrawer extends HTMLElement {
     this.productId = parsedState.id;
     this.getSectionsToRender().forEach((section => {
       const sectionElement = section.selector ? document.querySelector(section.selector) : document.getElementById(section.id);
-      sectionElement.innerHTML =
-          this.getSectionInnerHTML(parsedState.sections[section.id], section.selector);
+      const newContent = this.getSectionDOM(parsedState.sections[section.id], section.selector);
+      sectionElement.replaceChildren(...newContent.childNodes);
     }));
 
     setTimeout(() => {

@@ -51,7 +51,7 @@ class CartItems extends HTMLElement {
       .then((responseText) => {
         const html = new DOMParser().parseFromString(responseText, 'text/html');
         const sourceQty = html.querySelector('cart-items');
-        this.innerHTML = sourceQty.innerHTML;
+        this.replaceChildren(...sourceQty.childNodes);
       })
       .catch(e => {
         console.error(e);
@@ -118,8 +118,8 @@ class CartItems extends HTMLElement {
         this.getSectionsToRender().forEach((section => {
           const elementToReplace =
             document.getElementById(section.id).querySelector(section.selector) || document.getElementById(section.id);
-          elementToReplace.innerHTML =
-            this.getSectionInnerHTML(parsedState.sections[section.section], section.selector);
+          const newContent = this.getSectionDOM(parsedState.sections[section.section], section.selector);
+          elementToReplace.replaceChildren(...newContent.childNodes);
         }));
         const updatedValue = parsedState.items[line - 1] ? parsedState.items[line - 1].quantity : undefined;
         let message = '';
@@ -153,7 +153,7 @@ class CartItems extends HTMLElement {
 
   updateLiveRegions(line, message) {
     const lineItemError = document.getElementById(`Line-item-error-${line}`) || document.getElementById(`CartDrawer-LineItemError-${line}`);
-    if (lineItemError) lineItemError.querySelector('.cart-item__error-text').innerHTML = message;
+    if (lineItemError) lineItemError.querySelector('.cart-item__error-text').textContent = message;
 
     this.lineItemStatusElement.setAttribute('aria-hidden', true);
 
@@ -169,6 +169,12 @@ class CartItems extends HTMLElement {
     return new DOMParser()
       .parseFromString(html, 'text/html')
       .querySelector(selector).innerHTML;
+  }
+
+  getSectionDOM(html, selector) {
+    return new DOMParser()
+      .parseFromString(html, 'text/html')
+      .querySelector(selector);
   }
 
   enableLoading(line) {
