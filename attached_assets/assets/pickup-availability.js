@@ -46,16 +46,24 @@ if (!customElements.get('pickup-availability')) {
     renderPreview(sectionInnerHTML) {
       const drawer = document.querySelector('pickup-availability-drawer');
       if (drawer) drawer.remove();
-      if (!sectionInnerHTML.querySelector('pickup-availability-preview')) {
+      
+      const previewElement = sectionInnerHTML.querySelector('pickup-availability-preview');
+      if (!previewElement) {
         this.innerHTML = "";
         this.removeAttribute('available');
         return;
       }
 
-      this.innerHTML = sectionInnerHTML.querySelector('pickup-availability-preview').outerHTML;
+      // Safe DOM manipulation: Clone the node instead of using innerHTML
+      this.innerHTML = "";
+      const clonedPreview = previewElement.cloneNode(true);
+      this.appendChild(clonedPreview);
       this.setAttribute('available', '');
 
-      document.body.appendChild(sectionInnerHTML.querySelector('pickup-availability-drawer'));
+      const drawerElement = sectionInnerHTML.querySelector('pickup-availability-drawer');
+      if (drawerElement) {
+        document.body.appendChild(drawerElement.cloneNode(true));
+      }
 
       const button = this.querySelector('button');
       if (button) button.addEventListener('click', (evt) => {
