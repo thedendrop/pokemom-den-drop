@@ -267,11 +267,10 @@ export default function Cart() {
 
                 <Button
                   size="lg"
-                  onClick={handleCheckout}
-                  disabled={isCreatingCheckout}
-                  className="mobile-touch-target w-full bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                  onClick={() => window.location.href = '/checkout'}
+                  className="mobile-touch-target w-full bg-gradient-to-r from-pokemom-purple to-pokemom-pink text-white py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-200"
                 >
-                  {isCreatingCheckout ? 'Creating Checkout...' : 'Proceed to Checkout'}
+                  Proceed to Checkout
                 </Button>
 
                 <div className="text-center space-y-2">

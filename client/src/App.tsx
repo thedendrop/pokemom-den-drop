@@ -12,6 +12,7 @@ import Home from "@/pages/Home";
 import Products from "@/pages/Products";
 import ProductDetail from "@/pages/ProductDetail";
 import Cart from "@/pages/Cart";
+import Checkout from "@/pages/Checkout";
 import ContactUs from "@/pages/ContactUs";
 import ShippingPolicy from "@/pages/ShippingPolicy";
 import RefundPolicy from "@/pages/RefundPolicy";
@@ -29,6 +30,7 @@ function Router() {
       <Route path="/products/:category" component={Products} />
       <Route path="/product/:slug" component={ProductDetail} />
       <Route path="/cart" component={Cart} />
+      <Route path="/checkout" component={Checkout} />
       <Route path="/contact-us" component={ContactUs} />
       <Route path="/shipping-policy" component={ShippingPolicy} />
       <Route path="/refund-policy" component={RefundPolicy} />

@@ -169,8 +169,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Checkout - Create checkout session
-  app.post("/api/create-checkout", async (req, res) => {
+  // Stripe payment route for creating payment intent
+  app.post("/api/create-payment-intent", async (req, res) => {
     try {
       const { sessionId } = req.body;
       if (!sessionId) {
@@ -184,19 +184,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Cart is empty" });
       }
 
-      // In production, this would integrate with a payment provider like Stripe
-      // For now, return a placeholder checkout URL
-      const checkoutUrl = "#checkout-coming-soon";
+      // Calculate total amount from cart items
+      const totalAmount = cartItems.reduce((total, item) => {
+        const price = parseFloat(item.product.price);
+        return total + (price * item.quantity);
+      }, 0);
+
+      if (!process.env.STRIPE_SECRET_KEY) {
+        return res.status(500).json({ message: "Payment system not configured" });
+      }
+
+      const Stripe = require('stripe');
+      const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+        apiVersion: "2023-10-16",
+      });
+
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: Math.round(totalAmount * 100), // Convert to cents
+        currency: "usd",
+        metadata: {
+          sessionId: sessionId,
+          itemCount: cartItems.length.toString()
+        }
+      });
       
-      console.log('Checkout requested for session:', sessionId);
-      res.json({ checkoutUrl });
-    } catch (error) {
-      console.error("Checkout creation error:", error);
+      console.log(`Created payment intent for $${totalAmount} (${cartItems.length} items)`);
+      res.json({ clientSecret: paymentIntent.client_secret });
+    } catch (error: any) {
+      console.error("Payment intent creation error:", error);
       res.status(500).json({ 
-        message: "Failed to create checkout session",
-        error: error instanceof Error ? error.message : 'Unknown error'
+        message: "Error creating payment intent: " + (error.message || 'Unknown error')
       });
     }
+  });
+
+  // Legacy checkout endpoint - redirect to new checkout page
+  app.post("/api/create-checkout", async (req, res) => {
+    res.json({ checkoutUrl: "/checkout" });
   });
 
   const httpServer = createServer(app);
