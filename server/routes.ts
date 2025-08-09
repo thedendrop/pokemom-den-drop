@@ -236,6 +236,69 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json({ checkoutUrl: "/checkout" });
   });
 
+  // Newsletter subscription
+  app.post('/api/newsletter', async (req, res) => {
+    try {
+      const { email, name } = req.body;
+      
+      if (!email) {
+        return res.status(400).json({ error: 'Email is required' });
+      }
+
+      const subscriber = await storage.subscribeNewsletter({ email, name });
+      
+      // Send welcome email and notification if SendGrid is configured
+      if (process.env.SENDGRID_API_KEY) {
+        const { sendWelcomeEmail, sendNewSubscriberNotification } = await import('./sendgrid');
+        await sendWelcomeEmail(email, name);
+        await sendNewSubscriberNotification(email);
+      }
+      
+      res.json({ success: true, message: 'Successfully subscribed!' });
+    } catch (error) {
+      console.error('Newsletter subscription error:', error);
+      res.status(500).json({ error: 'Failed to subscribe' });
+    }
+  });
+
+  // Unsubscribe from newsletter
+  app.post('/api/newsletter/unsubscribe', async (req, res) => {
+    try {
+      const { email } = req.body;
+      
+      if (!email) {
+        return res.status(400).json({ error: 'Email is required' });
+      }
+
+      const success = await storage.unsubscribeNewsletter(email);
+      
+      if (success) {
+        res.json({ success: true, message: 'Successfully unsubscribed' });
+      } else {
+        res.status(404).json({ error: 'Email not found' });
+      }
+    } catch (error) {
+      console.error('Newsletter unsubscribe error:', error);
+      res.status(500).json({ error: 'Failed to unsubscribe' });
+    }
+  });
+
+  // Admin: Get all subscribers (protected route)
+  app.get('/api/admin/subscribers', isAuthenticated, async (req, res) => {
+    try {
+      // Check if user is admin
+      if (req.user?.email !== 'admin@thedendrop.com') {
+        return res.status(403).json({ error: 'Access denied' });
+      }
+
+      const subscribers = await storage.getSubscribers();
+      res.json(subscribers);
+    } catch (error) {
+      console.error('Error fetching subscribers:', error);
+      res.status(500).json({ error: 'Failed to fetch subscribers' });
+    }
+  });
+
   // Serve actual product images from attached_assets
   app.get("/api/images/:filename", (req, res) => {
     const filename = req.params.filename;

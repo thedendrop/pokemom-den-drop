@@ -75,6 +75,9 @@ export interface IStorage {
   // Newsletter
   subscribeNewsletter(subscriber: InsertSubscriber): Promise<Subscriber>;
   unsubscribeNewsletter(email: string): Promise<boolean>;
+  getSubscribers(): Promise<Subscriber[]>;
+  getActiveSubscribers(): Promise<Subscriber[]>;
+  getSubscriberByEmail(email: string): Promise<Subscriber | undefined>;
   
   // Addresses
   getUserAddresses(userId: string): Promise<Address[]>;

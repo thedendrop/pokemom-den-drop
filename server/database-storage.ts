@@ -466,6 +466,23 @@ export class DatabaseStorage implements IStorage {
     return result.rowCount > 0;
   }
 
+  async getSubscribers(): Promise<Subscriber[]> {
+    return await db.select().from(schema.subscribers)
+      .orderBy(desc(schema.subscribers.subscribedAt));
+  }
+
+  async getActiveSubscribers(): Promise<Subscriber[]> {
+    return await db.select().from(schema.subscribers)
+      .where(eq(schema.subscribers.isActive, true))
+      .orderBy(desc(schema.subscribers.subscribedAt));
+  }
+
+  async getSubscriberByEmail(email: string): Promise<Subscriber | undefined> {
+    const [subscriber] = await db.select().from(schema.subscribers)
+      .where(eq(schema.subscribers.email, email));
+    return subscriber;
+  }
+
   // Addresses
   async getUserAddresses(userId: string): Promise<Address[]> {
     return await db.select().from(schema.addresses)
