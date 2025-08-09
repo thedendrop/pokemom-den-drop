@@ -15,6 +15,7 @@ import { taxShippingService } from "./tax-shipping-service";
 import { returnService } from "./return-service";
 import { bulkOperationsService } from "./bulk-operations-service";
 import { quickBooksService } from "./quickbooks-service";
+import { aiChatService } from "./ai-chat-service";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -793,6 +794,77 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize tax and shipping rates
   await taxShippingService.initializeTaxRates();
   await taxShippingService.initializeShippingRates();
+
+  // AI Chat Support Routes
+  app.post('/api/chat/message', async (req, res) => {
+    try {
+      const { sessionId, message, customerEmail } = req.body;
+      
+      if (!sessionId || !message) {
+        return res.status(400).json({ message: 'Session ID and message are required' });
+      }
+
+      const response = await aiChatService.processMessage(
+        sessionId,
+        message,
+        req.user?.id,
+        customerEmail
+      );
+
+      res.json({ message: response, sessionId });
+    } catch (error) {
+      console.error('Chat message error:', error);
+      res.status(500).json({ message: 'Failed to process chat message' });
+    }
+  });
+
+  app.get('/api/chat/session/:sessionId', async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const session = aiChatService.getChatSession(sessionId);
+      
+      if (!session) {
+        return res.status(404).json({ message: 'Chat session not found' });
+      }
+
+      res.json(session);
+    } catch (error) {
+      console.error('Get chat session error:', error);
+      res.status(500).json({ message: 'Failed to get chat session' });
+    }
+  });
+
+  // Admin route to view escalated chats
+  app.get('/api/admin/escalated-chats', isAuthenticated, async (req, res) => {
+    try {
+      // Check if user is admin
+      if (!req.user || req.user.email !== 'admin@thedendrop.com') {
+        return res.status(403).json({ message: 'Admin access required' });
+      }
+
+      const escalatedChats = aiChatService.getAllEscalatedChats();
+      res.json(escalatedChats);
+    } catch (error) {
+      console.error('Get escalated chats error:', error);
+      res.status(500).json({ message: 'Failed to get escalated chats' });
+    }
+  });
+
+  app.post('/api/admin/resolve-chat/:sessionId', isAuthenticated, async (req, res) => {
+    try {
+      // Check if user is admin
+      if (!req.user || req.user.email !== 'admin@thedendrop.com') {
+        return res.status(403).json({ message: 'Admin access required' });
+      }
+
+      const { sessionId } = req.params;
+      aiChatService.markChatResolved(sessionId);
+      res.json({ message: 'Chat marked as resolved' });
+    } catch (error) {
+      console.error('Resolve chat error:', error);
+      res.status(500).json({ message: 'Failed to resolve chat' });
+    }
+  });
 
   const httpServer = createServer(app);
   return httpServer;

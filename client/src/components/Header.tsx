@@ -122,13 +122,20 @@ export default function Header() {
 
             {/* User Account & Cart Buttons */}
             <div className="flex items-center gap-2">
-              {/* Admin Link for admin users - check email for admin@thedendrop.com */}
+              {/* Admin Links for admin users - check email for admin@thedendrop.com */}
               {!authLoading && isAuthenticated && user && (user as any).email === 'admin@thedendrop.com' && (
-                <Link href="/admin/quickbooks">
-                  <Button variant="ghost" size="sm" className="text-pokemom-purple">
-                    QuickBooks
-                  </Button>
-                </Link>
+                <div className="flex items-center gap-2">
+                  <Link href="/admin/chats">
+                    <Button variant="ghost" size="sm" className="text-pokemom-purple">
+                      Support Chats
+                    </Button>
+                  </Link>
+                  <Link href="/admin/quickbooks">
+                    <Button variant="ghost" size="sm" className="text-pokemom-purple">
+                      QuickBooks
+                    </Button>
+                  </Link>
+                </div>
               )}
               {!authLoading && (
                 <>

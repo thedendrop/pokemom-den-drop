@@ -7,6 +7,7 @@ import { CartProvider } from "@/contexts/CartContext";
 import { usePageTracking } from "@/hooks/usePageTracking";
 import CookieConsent from "@/components/CookieConsent";
 import LiveChat from "@/components/LiveChat";
+import { ChatWidget } from "@/components/ChatWidget";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
@@ -17,6 +18,7 @@ import Login from "@/pages/Login";
 import OrderHistory from "@/pages/OrderHistory";
 import AdminSubscribers from "@/pages/AdminSubscribers";
 import AdminQuickBooks from "@/pages/AdminQuickBooks";
+import AdminChats from "@/pages/AdminChats";
 import AdminDashboard from "@/pages/AdminDashboard";
 import ContactUs from "@/pages/ContactUs";
 import ShippingPolicy from "@/pages/ShippingPolicy";
@@ -42,6 +44,7 @@ function Router() {
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/admin/subscribers" component={AdminSubscribers} />
       <Route path="/admin/quickbooks" component={AdminQuickBooks} />
+      <Route path="/admin/chats" component={AdminChats} />
       <Route path="/contact-us" component={ContactUs} />
       <Route path="/shipping-policy" component={ShippingPolicy} />
       <Route path="/refund-policy" component={RefundPolicy} />
@@ -74,6 +77,7 @@ function App() {
           <Toaster />
           <CookieConsent />
           <LiveChat />
+          <ChatWidget />
         </CartProvider>
       </TooltipProvider>
     </QueryClientProvider>
