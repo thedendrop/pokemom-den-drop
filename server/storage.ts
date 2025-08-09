@@ -5,7 +5,7 @@ import type {
   InsertUser, InsertOrder, InsertOrderItem, InsertReview,
   InsertWishlistItem, InsertCoupon, InsertAddress, InsertSubscriber
 } from "@shared/schema";
-import { DatabaseStorage } from "./database-storage";
+import { databaseStorage } from "./database-storage";
 
 export interface CartItemWithProduct extends CartItem {
   product: Product;
@@ -398,8 +398,4 @@ export class MemStorage implements IStorage {
 }
 
 // Use DatabaseStorage for persistent storage
-// Uncomment the line below to use database storage
-export const storage = new DatabaseStorage();
-
-// For development without database, use MemStorage
-// export const storage = new MemStorage();
+export const storage = databaseStorage;

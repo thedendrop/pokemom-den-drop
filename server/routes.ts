@@ -1,6 +1,5 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { storage } from "./shopify-storage";
 import { databaseStorage } from "./database-storage";
 import { insertCartItemSchema } from "@shared/schema";
 import { randomUUID } from "crypto";
@@ -9,7 +8,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Categories
   app.get("/api/categories", async (req, res) => {
     try {
-      const categories = await storage.getCategories();
+      const categories = await databaseStorage.getCategories();
       res.json(categories);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch categories" });
@@ -18,7 +17,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/categories/:slug", async (req, res) => {
     try {
-      const category = await storage.getCategoryBySlug(req.params.slug);
+      const category = await databaseStorage.getCategoryBySlug(req.params.slug);
       if (!category) {
         return res.status(404).json({ message: "Category not found" });
       }
@@ -35,15 +34,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       let products;
       if (featured === "true") {
-        products = await storage.getFeaturedProducts();
+        products = await databaseStorage.getFeaturedProducts();
       } else if (category) {
-        const categoryData = await storage.getCategoryBySlug(category as string);
+        const categoryData = await databaseStorage.getCategoryBySlug(category as string);
         if (!categoryData) {
           return res.status(404).json({ message: "Category not found" });
         }
-        products = await storage.getProductsByCategory(categoryData.id);
+        products = await databaseStorage.getProductsByCategory(categoryData.id);
       } else {
-        products = await storage.getProducts();
+        products = await databaseStorage.getProducts();
       }
 
       // Apply search filter if provided
@@ -64,7 +63,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/products/:slug", async (req, res) => {
     try {
-      const product = await storage.getProductBySlug(req.params.slug);
+      const product = await databaseStorage.getProductBySlug(req.params.slug);
       if (!product) {
         return res.status(404).json({ message: "Product not found" });
       }
@@ -78,7 +77,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/cart", async (req, res) => {
     try {
       const sessionId = req.query.sessionId as string || "default";
-      const cartItems = await storage.getCartItems(sessionId);
+      const cartItems = await databaseStorage.getCartItems(sessionId);
       res.json(cartItems);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch cart items" });
@@ -93,7 +92,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         sessionId
       });
       
-      const cartItem = await storage.addToCart(cartItemData);
+      const cartItem = await databaseStorage.addToCart(cartItemData);
       res.status(201).json(cartItem);
     } catch (error) {
       res.status(400).json({ message: "Invalid cart item data" });
@@ -103,7 +102,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put("/api/cart/:id", async (req, res) => {
     try {
       const { quantity } = req.body;
-      const cartItem = await storage.updateCartItem(req.params.id, quantity);
+      const cartItem = await databaseStorage.updateCartItem(req.params.id, quantity);
       if (!cartItem) {
         return res.status(404).json({ message: "Cart item not found" });
       }
@@ -115,7 +114,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.delete("/api/cart/:id", async (req, res) => {
     try {
-      const success = await storage.removeFromCart(req.params.id);
+      const success = await databaseStorage.removeFromCart(req.params.id);
       if (!success) {
         return res.status(404).json({ message: "Cart item not found" });
       }
@@ -128,7 +127,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete("/api/cart", async (req, res) => {
     try {
       const sessionId = req.query.sessionId as string || "default";
-      await storage.clearCart(sessionId);
+      await databaseStorage.clearCart(sessionId);
       res.json({ message: "Cart cleared" });
     } catch (error) {
       res.status(500).json({ message: "Failed to clear cart" });
@@ -170,63 +169,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Shopify connection status
-  app.get("/api/shopify/status", async (req, res) => {
-    try {
-      const { shopifyService } = await import("./shopify");
-      
-      const domain = process.env.SHOPIFY_SHOP_DOMAIN;
-      const hasToken = !!process.env.SHOPIFY_ACCESS_TOKEN;
-      
-      if (!domain || !hasToken) {
-        return res.json({ 
-          connected: false, 
-          message: "Missing Shopify credentials",
-          domain: domain ? "***" : "missing",
-          token: hasToken ? "provided" : "missing"
-        });
-      }
-      
-      const connected = await shopifyService.testConnection();
-      res.json({ 
-        connected,
-        message: connected ? "Successfully connected to Shopify" : "Failed to connect to Shopify",
-        domain: domain.replace(/./g, '*').slice(0, 10) + "...",
-        token: hasToken ? "provided" : "missing"
-      });
-    } catch (error) {
-      res.status(500).json({ 
-        connected: false, 
-        message: `Connection error: ${error instanceof Error ? error.message : 'Unknown error'}` 
-      });
-    }
-  });
-
-  // Refresh Shopify data
-  app.post("/api/shopify/refresh", async (req, res) => {
-    try {
-      const { product } = req.query;
-      const { refreshProducts } = req.body;
-      
-      if (refreshProducts || product) {
-        const result = await storage.refreshFromShopify(product as string);
-        res.json({ 
-          success: true, 
-          message: product ? `Refreshed product: ${product}` : "All products refreshed from Shopify",
-          ...result
-        });
-      } else {
-        res.status(400).json({ message: "Specify refreshProducts=true in body or product query param" });
-      }
-    } catch (error) {
-      res.status(500).json({ 
-        success: false, 
-        message: `Refresh failed: ${error instanceof Error ? error.message : 'Unknown error'}` 
-      });
-    }
-  });
-
-  // Checkout - Create Shopify checkout session
+  // Checkout - Create checkout session
   app.post("/api/create-checkout", async (req, res) => {
     try {
       const { sessionId } = req.body;
@@ -235,23 +178,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Get cart items for this session
-      const cartItems = await storage.getCartItems(sessionId);
+      const cartItems = await databaseStorage.getCartItems(sessionId);
       
       if (!cartItems || cartItems.length === 0) {
         return res.status(400).json({ message: "Cart is empty" });
       }
 
-      // Import Shopify service
-      const { shopifyService } = await import("./shopify");
+      // In production, this would integrate with a payment provider like Stripe
+      // For now, return a placeholder checkout URL
+      const checkoutUrl = "#checkout-coming-soon";
       
-      // Create checkout session with Shopify
-      const checkoutUrl = await shopifyService.createCheckout(cartItems);
-      
-      if (!checkoutUrl) {
-        return res.status(500).json({ message: "Unable to create checkout. Please contact support." });
-      }
-
-      console.log('Successfully created checkout URL:', checkoutUrl);
+      console.log('Checkout requested for session:', sessionId);
       res.json({ checkoutUrl });
     } catch (error) {
       console.error("Checkout creation error:", error);

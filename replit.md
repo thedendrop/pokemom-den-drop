@@ -6,6 +6,13 @@ The Den Drop is a production-ready, full-stack e-commerce web application built 
 
 # Recent Major Updates (January 2025)
 
+## Complete Shopify Removal (August 9, 2025)
+- **100% PostgreSQL Backend**: Completely removed Shopify dependencies from the system
+- **Database-Only Operation**: All APIs now use DatabaseStorage exclusively  
+- **Removed Files**: Deleted shopify.ts and shopify-storage.ts 
+- **Migration Complete**: System runs entirely on PostgreSQL with no Shopify integration
+- **Preserved**: Only migrate-data.ts retains Shopify references for historical data migration
+
 ## Complete Backend Migration to PostgreSQL (August 9, 2025)
 - **Database Implementation**: Successfully replaced Shopify with full PostgreSQL backend
 - **Comprehensive Schema**: Created 14 tables covering all e-commerce needs (products, categories, orders, users, reviews, etc.)
