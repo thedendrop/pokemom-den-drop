@@ -74,29 +74,40 @@ export class BulkOperationsService {
             }
           }
 
+          // Handle different CSV column formats
+          const name = record.name || record.Name;
+          const price = record.price || record.Price;
+          const stockQuantity = parseInt(record.stockQuantity || record['Qty Ordered'] || record.quantity || '0');
+          const imageUrl = record.imageUrl || record.Image || record.image || '/placeholder.png';
+          
+          // Skip empty rows
+          if (!name || name.trim() === '') {
+            continue;
+          }
+
           // Insert or update product
           const productData = {
-            name: record.name,
-            slug: record.slug || record.name.toLowerCase().replace(/\s+/g, '-'),
-            description: record.description,
-            price: record.price,
-            originalPrice: record.originalPrice || null,
-            cost: record.cost || null,
-            sku: record.sku || null,
+            name: name.trim(),
+            slug: record.slug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+            description: record.description || record.Description || `High-quality ${name}`,
+            price: price?.toString().replace('$', '') || '0.00',
+            originalPrice: record.originalPrice?.toString().replace('$', '') || null,
+            cost: record.cost?.toString().replace('$', '') || null,
+            sku: record.sku || record.SKU || null,
             barcode: record.barcode || null,
-            imageUrl: record.imageUrl || '/placeholder.png',
+            imageUrl: imageUrl,
             images: record.additionalImages ? record.additionalImages.split(';') : null,
             categoryId,
-            stockQuantity: parseInt(record.stockQuantity) || 0,
+            stockQuantity: stockQuantity,
             lowStockThreshold: parseInt(record.lowStockThreshold) || 5,
             trackInventory: record.trackInventory !== 'false',
-            inStock: record.inStock !== 'false',
+            inStock: stockQuantity > 0,
             weight: record.weight || null,
             isFeatured: record.isFeatured === 'true',
             isNew: record.isNew === 'true',
             isBestseller: record.isBestseller === 'true',
             isActive: record.isActive !== 'false',
-            tags: record.tags ? record.tags.split(';') : null,
+            tags: record.tags ? record.tags.split(';') : ['collectibles', 'funko'],
             metaTitle: record.metaTitle || null,
             metaDescription: record.metaDescription || null
           };

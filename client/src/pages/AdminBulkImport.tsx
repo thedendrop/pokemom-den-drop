@@ -28,10 +28,10 @@ export default function AdminBulkImport() {
   // Upload CSV file mutation
   const uploadMutation = useMutation({
     mutationFn: async (file: File) => {
-      const formData = new FormData();
-      formData.append('file', file);
+      // Read file content as text
+      const csvData = await file.text();
       
-      return await apiRequest('POST', '/api/admin/bulk-import/products', formData);
+      return await apiRequest('POST', '/api/admin/bulk-import/products', { csvData });
     },
     onSuccess: (data: any) => {
       setImportResults(data);
