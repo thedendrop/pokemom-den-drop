@@ -8,6 +8,8 @@ import { useCart } from '@/contexts/CartContext';
 import { useToast } from '@/hooks/use-toast';
 import WishlistButton from './WishlistButton';
 
+import _20250806_193834__1_ from "@assets/20250806_193834 (1).jpg";
+
 interface QuickViewProps {
   product: Product;
   children: React.ReactNode;
@@ -29,7 +31,7 @@ export default function QuickView({ product, children }: QuickViewProps) {
   };
 
   const discountPercentage = product.compareAtPrice 
-    ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
+    ? Math.round(((Number(product.compareAtPrice) - Number(product.price)) / Number(product.compareAtPrice)) * 100)
     : 0;
 
   return (
@@ -49,7 +51,7 @@ export default function QuickView({ product, children }: QuickViewProps) {
           <div className="space-y-4">
             <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-100">
               <img
-                src={product.images?.[selectedImageIndex] || '/placeholder.jpg'}
+                src={_20250806_193834__1_}
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
@@ -89,11 +91,11 @@ export default function QuickView({ product, children }: QuickViewProps) {
             {/* Pricing */}
             <div className="flex items-center gap-3">
               <span className="text-3xl font-bold text-pokemom-purple">
-                ${product.price.toFixed(2)}
+                ${typeof product.price === 'string' ? product.price : Number(product.price).toFixed(2)}
               </span>
               {product.compareAtPrice && (
                 <span className="text-xl text-gray-500 line-through">
-                  ${product.compareAtPrice.toFixed(2)}
+                  ${typeof product.compareAtPrice === 'string' ? product.compareAtPrice : Number(product.compareAtPrice).toFixed(2)}
                 </span>
               )}
             </div>
