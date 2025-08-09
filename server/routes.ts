@@ -412,6 +412,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Inventory management endpoints
+  app.get("/api/admin/inventory", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const report = await adminService.getInventoryReport();
+      res.json(report);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch inventory data" });
+    }
+  });
+
+  app.post("/api/admin/inventory/bulk-update", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+      
+      const { updates } = req.body;
+      if (!Array.isArray(updates)) {
+        return res.status(400).json({ message: "Updates must be an array" });
+      }
+      
+      const updatedCount = await bulkOperationsService.bulkUpdateStock(updates);
+      res.json({ 
+        message: `Successfully updated ${updatedCount} products`,
+        updatedCount
+      });
+    } catch (error) {
+      console.error('Bulk stock update error:', error);
+      res.status(500).json({ message: "Failed to update stock quantities" });
+    }
+  });
+
   app.get("/api/admin/best-sellers", isAuthenticated, async (req, res) => {
     try {
       const user = await databaseStorage.getUserById(req.user.id);

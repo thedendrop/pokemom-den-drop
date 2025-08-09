@@ -20,6 +20,7 @@ import AdminSubscribers from "@/pages/AdminSubscribers";
 import AdminQuickBooks from "@/pages/AdminQuickBooks";
 import AdminChats from "@/pages/AdminChats";
 import AdminDashboard from "@/pages/AdminDashboard";
+import AdminInventory from "@/pages/AdminInventory";
 import AdminProductResearch from "@/pages/AdminProductResearch";
 import ContactUs from "@/pages/ContactUs";
 import ShippingPolicy from "@/pages/ShippingPolicy";
@@ -44,6 +45,7 @@ function Router() {
       <Route path="/orders" component={OrderHistory} />
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/admin/subscribers" component={AdminSubscribers} />
+      <Route path="/admin/inventory" component={AdminInventory} />
       <Route path="/admin/quickbooks" component={AdminQuickBooks} />
       <Route path="/admin/chats" component={AdminChats} />
       <Route path="/admin/product-research" component={AdminProductResearch} />
