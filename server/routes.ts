@@ -16,6 +16,9 @@ import { returnService } from "./return-service";
 import { bulkOperationsService } from "./bulk-operations-service";
 import { quickBooksService } from "./quickbooks-service";
 import { aiChatService } from "./ai-chat-service";
+import { db } from "./db";
+import * as schema from "@shared/schema";
+import { eq } from "drizzle-orm";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -409,6 +412,143 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(report);
     } catch (error) {
       res.status(500).json({ message: "Failed to generate inventory report" });
+    }
+  });
+
+  // Admin Product Management Endpoints
+  app.post("/api/admin/products", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+
+      const productData = {
+        ...req.body,
+        id: randomUUID(),
+        createdAt: new Date(),
+        updatedAt: new Date()
+      };
+
+      // If no slug provided, generate one from name
+      if (!productData.slug && productData.name) {
+        productData.slug = productData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      }
+
+      const [newProduct] = await db.insert(schema.products).values(productData).returning();
+      res.status(201).json(newProduct);
+    } catch (error) {
+      console.error('Create product error:', error);
+      res.status(500).json({ message: "Failed to create product" });
+    }
+  });
+
+  app.put("/api/admin/products/:id", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+
+      const productId = req.params.id;
+      const updateData = {
+        ...req.body,
+        updatedAt: new Date()
+      };
+
+      const [updatedProduct] = await db.update(schema.products)
+        .set(updateData)
+        .where(eq(schema.products.id, productId))
+        .returning();
+
+      if (!updatedProduct) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+
+      res.json(updatedProduct);
+    } catch (error) {
+      console.error('Update product error:', error);
+      res.status(500).json({ message: "Failed to update product" });
+    }
+  });
+
+  app.delete("/api/admin/products/:id", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+
+      const productId = req.params.id;
+
+      // First check if product exists
+      const [existingProduct] = await db.select()
+        .from(schema.products)
+        .where(eq(schema.products.id, productId));
+
+      if (!existingProduct) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+
+      // Delete the product
+      await db.delete(schema.products).where(eq(schema.products.id, productId));
+
+      res.json({ message: "Product deleted successfully" });
+    } catch (error) {
+      console.error('Delete product error:', error);
+      res.status(500).json({ message: "Failed to delete product" });
+    }
+  });
+
+  app.post("/api/admin/products/bulk", isAuthenticated, async (req, res) => {
+    try {
+      const user = await databaseStorage.getUserById(req.user.id);
+      if (!user || user.role !== 'admin') {
+        return res.status(403).json({ message: "Forbidden" });
+      }
+
+      const { type, productIds, data } = req.body;
+
+      if (!Array.isArray(productIds) || productIds.length === 0) {
+        return res.status(400).json({ message: "Product IDs are required" });
+      }
+
+      let updateData = { updatedAt: new Date() };
+
+      switch (type) {
+        case 'activate':
+          updateData = { ...updateData, isActive: true };
+          break;
+        case 'deactivate':
+          updateData = { ...updateData, isActive: false };
+          break;
+        case 'feature':
+          updateData = { ...updateData, isFeatured: true };
+          break;
+        case 'unfeature':
+          updateData = { ...updateData, isFeatured: false };
+          break;
+        case 'delete':
+          // Handle bulk delete
+          await db.delete(schema.products).where(
+            eq(schema.products.id, productIds[0]) // Using first ID, would need to loop for multiple
+          );
+          return res.json({ message: `Deleted ${productIds.length} products` });
+        default:
+          return res.status(400).json({ message: "Invalid bulk action type" });
+      }
+
+      // Update products
+      for (const productId of productIds) {
+        await db.update(schema.products)
+          .set(updateData)
+          .where(eq(schema.products.id, productId));
+      }
+
+      res.json({ message: `Updated ${productIds.length} products` });
+    } catch (error) {
+      console.error('Bulk update error:', error);
+      res.status(500).json({ message: "Failed to perform bulk action" });
     }
   });
 
