@@ -1,3 +1,6 @@
+// Import DOMPurify for safe HTML sanitization
+import DOMPurify from 'dompurify';
+
 if (!customElements.get('quick-add-modal')) {
   customElements.define('quick-add-modal', class QuickAddModal extends ModalDialog {
     constructor() {
@@ -47,17 +50,23 @@ if (!customElements.get('quick-add-modal')) {
     }
 
     setInnerHTML(element, html) {
-      element.innerHTML = html;
-
-      // Reinjects the script tags to allow execution. By default, scripts are disabled when using element.innerHTML.
-      element.querySelectorAll('script').forEach(oldScriptTag => {
-        const newScriptTag = document.createElement('script');
-        Array.from(oldScriptTag.attributes).forEach(attribute => {
-          newScriptTag.setAttribute(attribute.name, attribute.value)
-        });
-        newScriptTag.appendChild(document.createTextNode(oldScriptTag.innerHTML));
-        oldScriptTag.parentNode.replaceChild(newScriptTag, oldScriptTag);
+      // Sanitize HTML to prevent XSS attacks while preserving legitimate HTML
+      const cleanHTML = DOMPurify.sanitize(html, {
+        // Allow safe HTML elements and attributes needed for Shopify functionality
+        ALLOWED_TAGS: ['div', 'span', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'img', 'a', 'ul', 'ol', 'li', 'br', 'strong', 'em', 'button', 'form', 'input', 'select', 'option', 'label', 'fieldset', 'legend', 'textarea', 'section', 'article', 'header', 'footer', 'nav', 'aside', 'main', 'figure', 'figcaption', 'video', 'audio', 'source', 'track', 'canvas', 'svg', 'path', 'circle', 'rect', 'line', 'polygon', 'polyline', 'ellipse', 'g', 'defs', 'use', 'symbol', 'marker', 'clipPath', 'mask', 'pattern', 'text', 'tspan', 'textPath', 'image'],
+        ALLOWED_ATTR: ['class', 'id', 'data-*', 'aria-*', 'role', 'title', 'alt', 'src', 'href', 'target', 'rel', 'type', 'value', 'name', 'placeholder', 'disabled', 'readonly', 'required', 'checked', 'selected', 'multiple', 'size', 'maxlength', 'minlength', 'min', 'max', 'step', 'pattern', 'autocomplete', 'for', 'controls', 'autoplay', 'loop', 'muted', 'preload', 'poster', 'width', 'height', 'viewBox', 'xmlns', 'fill', 'stroke', 'stroke-width', 'transform', 'd', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'points'],
+        // Keep legitimate data attributes for Shopify functionality
+        ALLOW_DATA_ATTR: true,
+        // Remove all scripts to prevent XSS
+        FORBID_TAGS: ['script', 'object', 'embed', 'link', 'style', 'meta'],
+        FORBID_ATTR: ['onclick', 'onload', 'onerror', 'onmouseover', 'onfocus', 'onblur', 'onchange', 'onsubmit']
       });
+      
+      element.innerHTML = cleanHTML;
+      
+      // Note: Script execution is intentionally removed for security.
+      // If specific JavaScript functionality is needed, implement it through
+      // safe event listeners and DOM manipulation instead of injecting scripts.
     }
 
     preventVariantURLSwitching() {
