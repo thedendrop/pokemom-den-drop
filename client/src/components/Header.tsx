@@ -125,19 +125,24 @@ export default function Header() {
               {/* Admin Links for admin users - check email for admin@thedendrop.com */}
               {!authLoading && isAuthenticated && user && (user as any).email === 'admin@thedendrop.com' && (
                 <div className="flex items-center gap-2">
+                  <Link href="/admin">
+                    <Button variant="ghost" size="sm" className="text-pokemom-purple font-semibold">
+                      Admin Dashboard
+                    </Button>
+                  </Link>
+                  <Link href="/admin/inventory">
+                    <Button variant="ghost" size="sm" className="text-pokemom-purple">
+                      Inventory
+                    </Button>
+                  </Link>
                   <Link href="/admin/chats">
                     <Button variant="ghost" size="sm" className="text-pokemom-purple">
-                      Support Chats
+                      Support
                     </Button>
                   </Link>
                   <Link href="/admin/quickbooks">
                     <Button variant="ghost" size="sm" className="text-pokemom-purple">
                       QuickBooks
-                    </Button>
-                  </Link>
-                  <Link href="/admin/product-research">
-                    <Button variant="ghost" size="sm" className="text-pokemom-purple">
-                      Product Research
                     </Button>
                   </Link>
                 </div>
