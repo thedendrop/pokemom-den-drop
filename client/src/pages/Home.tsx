@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { Category, Product, Testimonial } from '@shared/schema';
 import HeroSection from '@/components/HeroSection';
@@ -8,6 +8,8 @@ import TestimonialCard from '@/components/TestimonialCard';
 import Newsletter from '@/components/Newsletter';
 import SEO from '@/components/SEO';
 import LoadingSpinner from '@/components/LoadingSpinner';
+import FloatingPokemon from '@/components/FloatingPokemon';
+import PokemonPopup, { useRandomPokemonPopup } from '@/components/PokemonPopup';
 import RecentlyViewed from '@/components/RecentlyViewed';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
@@ -22,6 +24,7 @@ import lemoraImage from "@assets/photo (19)_1754673243472.jpeg";
 export default function Home() {
   const [waitlistEmail, setWaitlistEmail] = useState('');
   const { toast } = useToast();
+  const { popup, showRandomPopup, hidePopup } = useRandomPokemonPopup();
   
   const { data: categories = [], isLoading: categoriesLoading } = useQuery<Category[]>({
     queryKey: ['/api/categories'],
@@ -80,12 +83,35 @@ export default function Home() {
     "from-amber-50 to-pink-50"
   ];
 
+  // Show welcome popup after page loads
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      showRandomPopup("Welcome to The Pokémom Den! Discover magical surprises for young trainers! 🌟");
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div>
       <SEO 
         title="Home"
         description="Discover magical Pokémon mystery boxes and accessories at The Pokémom Den. Curated collections for young trainers with free shipping on orders over $50!"
         keywords="pokemom mystery boxes, pokemom accessories, kids toys, pokemom collectibles, mystery boxes for kids, pokemom gifts, pokemom den"
+      />
+      
+      {/* Cute floating Pokemon characters */}
+      <FloatingPokemon character="pikachu" position="top-right" size="medium" delay={1000} />
+      <FloatingPokemon character="eevee" position="bottom-left" size="small" delay={3000} />
+      <FloatingPokemon character="jigglypuff" position="top-left" size="small" delay={5000} />
+      
+      {/* Welcome Pokemon popup */}
+      <PokemonPopup 
+        show={popup.show}
+        character={popup.character}
+        message={popup.message}
+        onClose={hidePopup}
+        duration={6000}
       />
       <HeroSection />
 
