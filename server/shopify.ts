@@ -202,23 +202,43 @@ export class ShopifyService {
         // Try to match by product type or title keywords
         const productType = product.product_type?.toLowerCase() || '';
         const productTitle = product.title?.toLowerCase() || '';
+        const productTags = product.tags?.toLowerCase() || '';
         
         for (const collection of collections) {
           const collectionName = collection.title.toLowerCase();
+          const collectionHandle = collection.handle?.toLowerCase() || '';
           
-          // Match by keywords
+          // Enhanced matching logic - check multiple fields
           if (
-            (collectionName.includes('mystery') && (productTitle.includes('mystery') || productType.includes('mystery'))) ||
-            (collectionName.includes('accessories') && (productTitle.includes('accessories') || productType.includes('accessories'))) ||
-            (collectionName.includes('toys') && (productTitle.includes('toy') || productType.includes('toy'))) ||
-            (collectionName.includes('plush') && (productTitle.includes('plush') || productType.includes('plush'))) ||
+            // Match Loungefly Collection
+            (collectionName.includes('loungefly') && (productTitle.includes('loungefly') || productTitle.includes('backpack') || productTitle.includes('mini-backpack'))) ||
+            // Match Trading Cards Collection  
+            (collectionName.includes('trading cards') && (productTitle.includes('card') || productTitle.includes('pokemon') || productType.includes('card'))) ||
+            // Match Accessories
+            ((collectionName.includes('accessories') || collectionHandle.includes('accessories')) && 
+              (productTitle.includes('backpack') || productTitle.includes('accessory') || productType.includes('accessories') || productTitle.includes('plush'))) ||
+            // Match Plush/Toys
+            ((collectionName.includes('plush') || collectionName.includes('toy')) && 
+              (productTitle.includes('plush') || productTitle.includes('toy') || productType.includes('toy'))) ||
+            // Match Stationery
             (collectionName.includes('stationery') && (productTitle.includes('stationery') || productType.includes('stationery'))) ||
-            (collectionName.includes('goodie') && (productTitle.includes('goodie') || productType.includes('goodie'))) ||
-            (collectionName.includes('birthday') && (productTitle.includes('birthday') || productType.includes('birthday')))
+            // Match Mystery/Goodie
+            ((collectionName.includes('mystery') || collectionName.includes('goodie')) && 
+              (productTitle.includes('mystery') || productTitle.includes('goodie') || productTitle.includes('box'))) ||
+            // Generic collection name match
+            (productType && collectionName.includes(productType)) ||
+            (productTags && collectionName.split(' ').some(word => productTags.includes(word.toLowerCase())))
           ) {
             matchedCollectionId = collection.id.toString();
+            console.log(`✅ Matched "${product.title}" to collection "${collection.title}"`);
             break;
           }
+        }
+        
+        if (!matchedCollectionId && collections.length > 0) {
+          // If no match found, assign to first collection as fallback
+          matchedCollectionId = collections[0].id.toString();
+          console.log(`ℹ️ No match for "${product.title}", assigning to "${collections[0].title}"`);
         }
         
         const convertedProduct = this.convertProduct(product, matchedCollectionId);
