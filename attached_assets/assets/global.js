@@ -966,10 +966,23 @@ class VariantSelects extends HTMLElement {
         const inventorySource = html.getElementById(`Inventory-${this.dataset.originalSection ? this.dataset.originalSection : this.dataset.section}`);
         const inventoryDestination = document.getElementById(`Inventory-${this.dataset.section}`);
 
-        if (source && destination) destination.innerHTML = source.innerHTML;
-        if (inventorySource && inventoryDestination) inventoryDestination.innerHTML = inventorySource.innerHTML;
+        if (source && destination) {
+          destination.textContent = '';
+          while (source.firstChild) {
+            destination.appendChild(source.firstChild.cloneNode(true));
+          }
+        }
+        if (inventorySource && inventoryDestination) {
+          inventoryDestination.textContent = '';
+          while (inventorySource.firstChild) {
+            inventoryDestination.appendChild(inventorySource.firstChild.cloneNode(true));
+          }
+        }
         if (skuSource && skuDestination) {
-          skuDestination.innerHTML = skuSource.innerHTML;
+          skuDestination.textContent = '';
+          while (skuSource.firstChild) {
+            skuDestination.appendChild(skuSource.firstChild.cloneNode(true));
+          }
           skuDestination.classList.toggle('visibility-hidden', skuSource.classList.contains('visibility-hidden'));
         }
 
