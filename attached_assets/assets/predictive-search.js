@@ -243,14 +243,22 @@ class PredictiveSearch extends SearchForm {
   }
 
   renderSearchResults(resultsMarkup) {
-    // Create a safe DOM parser to prevent XSS
+    // Sanitize markup using DOMPurify to prevent XSS
+    const sanitizedMarkup = DOMPurify.sanitize(resultsMarkup, {
+      ALLOWED_TAGS: ['div', 'ul', 'li', 'a', 'span', 'img', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'strong', 'em'],
+      ALLOWED_ATTR: ['class', 'id', 'href', 'src', 'alt', 'title', 'data-*', 'aria-*'],
+      KEEP_CONTENT: true,
+      ALLOW_DATA_ATTR: true
+    });
+    
+    // Create a safe DOM parser
     const tempDiv = document.createElement('div');
-    tempDiv.innerHTML = resultsMarkup;
+    tempDiv.innerHTML = sanitizedMarkup;
     
     // Clear existing content safely
     this.predictiveSearchResults.textContent = '';
     
-    // Append child nodes individually to avoid script execution
+    // Append child nodes individually
     while (tempDiv.firstChild) {
       this.predictiveSearchResults.appendChild(tempDiv.firstChild);
     }
