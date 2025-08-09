@@ -206,6 +206,26 @@ async function importShopifyTheme() {
       imageUrl: "/api/images/20250806_193834%20(1).jpg",  // Mystery box image
       categoryId: insertedCategories[0].id,
       tags: ["gift", "wrapped", "surprise"]
+    },
+    // Stationery & School Supplies
+    {
+      name: "My Super Awesome Pokémon Journey Notebook",
+      slug: "pokemon-journey-notebook",
+      description: "A Year of Fun, Creativity & Trainer Magic! This adventure-packed notebook is bursting with fun for kids who dream in Pokémon. With 365 days of creative prompts, games, and hands-on activities, it's the perfect screen-free sidekick for your little collector. Includes doodles, daily goals, build-your-own Pokémon projects, crafts, writing prompts, coloring pages, and journal-style reflections!",
+      price: "24.99",
+      originalPrice: "29.99",
+      imageUrl: "/api/images/6da0082b6568ef3e91f398403cdf5576ff0c104b740c9485a9e1734a45b94bcd_1754712423606.jpg",
+      categoryId: insertedCategories[3].id,
+      featured: true,
+      isNew: true,
+      tags: ["notebook", "activity-book", "365-days", "journal", "creative"],
+      images: [
+        "/api/images/6da0082b6568ef3e91f398403cdf5576ff0c104b740c9485a9e1734a45b94bcd_1754712423606.jpg",
+        "/api/images/6c64b9968bd2401c27df3aad91d50ed8c0bd75ca5142181a4156e7721c0df258_1754712423604.jpg",
+        "/api/images/13522da4de97cae06c99d9e3ccf6623252bf11a41c744827a5394c91ebc2ee88_1754712423599.jpg",
+        "/api/images/3defe0e56209dd30feb9937880fb0a2ee39b6af68bfc8f7b13886a1ceba8fdef_1754712423601.jpg",
+        "/api/images/3e8510d61e8afa91cdd506cd3c0394fe99217d03e0ba2f19c759fa22493dad65_1754712423602.jpg"
+      ]
     }
   ];
 
