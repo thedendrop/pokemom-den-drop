@@ -35,12 +35,15 @@ export default function Header() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
+      // Close mobile menu if open
+      setMobileMenuOpen(false);
       window.location.href = `/products?search=${encodeURIComponent(searchQuery.trim())}`;
     }
   };
 
   const handleSearchInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
+      e.preventDefault();
       handleSearch(e);
     }
   };
@@ -92,6 +95,8 @@ export default function Header() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleSearchInput}
+                autoComplete="off"
+                spellCheck="false"
                 className="w-full pl-10 pr-12 py-2 border border-gray-300 rounded-full focus:ring-2 focus:ring-pokemom-purple focus:border-transparent"
               />
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
@@ -231,6 +236,8 @@ export default function Header() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       onKeyDown={handleSearchInput}
+                      autoComplete="off"
+                      spellCheck="false"
                       className="w-full pl-10 pr-12"
                     />
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
