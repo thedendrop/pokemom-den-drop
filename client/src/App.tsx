@@ -24,6 +24,15 @@ import AdminInventory from "@/pages/AdminInventory";
 import AdminProductResearch from "@/pages/AdminProductResearch";
 import AdminBulkImport from "@/pages/AdminBulkImport";
 import AdminBulkExport from "@/pages/AdminBulkExport";
+import AdminOrders from "@/pages/AdminOrders";
+import AdminProducts from "@/pages/AdminProducts";
+import AdminCustomers from "@/pages/AdminCustomers";
+import AdminReturns from "@/pages/AdminReturns";
+import AdminReports from "@/pages/AdminReports";
+import AdminAnalytics from "@/pages/AdminAnalytics";
+import AdminTaxShipping from "@/pages/AdminTaxShipping";
+import AdminEmailTemplates from "@/pages/AdminEmailTemplates";
+import AdminSendNewsletter from "@/pages/AdminSendNewsletter";
 import Profile from "@/pages/Profile";
 import ContactUs from "@/pages/ContactUs";
 import ShippingPolicy from "@/pages/ShippingPolicy";
@@ -53,17 +62,17 @@ function Router() {
       <Route path="/admin/quickbooks" component={AdminQuickBooks} />
       <Route path="/admin/chats" component={AdminChats} />
       <Route path="/admin/product-research" component={AdminProductResearch} />
-      <Route path="/admin/orders" component={NotFound} />
-      <Route path="/admin/returns" component={NotFound} />
-      <Route path="/admin/products" component={NotFound} />
-      <Route path="/admin/customers" component={NotFound} />
-      <Route path="/admin/reports" component={NotFound} />
-      <Route path="/admin/analytics" component={NotFound} />
-      <Route path="/admin/tax-shipping" component={NotFound} />
-      <Route path="/admin/email-templates" component={NotFound} />
+      <Route path="/admin/orders" component={AdminOrders} />
+      <Route path="/admin/returns" component={AdminReturns} />
+      <Route path="/admin/products" component={AdminProducts} />
+      <Route path="/admin/customers" component={AdminCustomers} />
+      <Route path="/admin/reports" component={AdminReports} />
+      <Route path="/admin/analytics" component={AdminAnalytics} />
+      <Route path="/admin/tax-shipping" component={AdminTaxShipping} />
+      <Route path="/admin/email-templates" component={AdminEmailTemplates} />
       <Route path="/admin/bulk-import" component={AdminBulkImport} />
       <Route path="/admin/bulk-export" component={AdminBulkExport} />
-      <Route path="/admin/send-newsletter" component={NotFound} />
+      <Route path="/admin/send-newsletter" component={AdminSendNewsletter} />
       <Route path="/contact-us" component={ContactUs} />
       <Route path="/shipping-policy" component={ShippingPolicy} />
       <Route path="/refund-policy" component={RefundPolicy} />
