@@ -3,8 +3,11 @@ import { Product } from '@shared/schema';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Heart, Star } from 'lucide-react';
+import { Heart, Star, Eye } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
+import WishlistButton from './WishlistButton';
+import QuickView from './QuickView';
+import { addToRecentlyViewed } from './RecentlyViewed';
 
 interface ProductCardProps {
   product: Product;
@@ -43,8 +46,14 @@ export default function ProductCard({ product }: ProductCardProps) {
             {badgeInfo.text}
           </Badge>
         )}
-        <div className="absolute top-4 right-4 bg-white/90 rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
-          <Heart className="h-4 w-4 text-gray-400 hover:text-red-500 cursor-pointer" />
+        <div className="absolute top-4 right-4 flex gap-2">
+          <div className="bg-white/90 rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+            <QuickView product={product}>
+              <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                <Eye className="h-4 w-4 text-gray-600" />
+              </Button>
+            </QuickView>
+          </div>
         </div>
       </div>
 

@@ -1,0 +1,157 @@
+import { useState } from 'react';
+import { Product } from '@shared/schema';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Eye, ShoppingCart, Star } from 'lucide-react';
+import { useCart } from '@/contexts/CartContext';
+import { useToast } from '@/hooks/use-toast';
+import WishlistButton from './WishlistButton';
+
+interface QuickViewProps {
+  product: Product;
+  children: React.ReactNode;
+}
+
+export default function QuickView({ product, children }: QuickViewProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const { addToCart } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = async () => {
+    await addToCart(product.id, 1);
+    toast({
+      title: "Added to Cart!",
+      description: `${product.name} has been added to your cart`,
+    });
+    setIsOpen(false);
+  };
+
+  const discountPercentage = product.compareAtPrice 
+    ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
+    : 0;
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        {children}
+      </DialogTrigger>
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="text-2xl font-bold text-gray-900">
+            {product.name}
+          </DialogTitle>
+        </DialogHeader>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Product Images */}
+          <div className="space-y-4">
+            <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-100">
+              <img
+                src={product.images?.[selectedImageIndex] || '/placeholder.jpg'}
+                alt={product.name}
+                className="w-full h-full object-cover"
+              />
+              {discountPercentage > 0 && (
+                <Badge className="absolute top-4 left-4 bg-red-500 text-white font-bold">
+                  -{discountPercentage}%
+                </Badge>
+              )}
+            </div>
+            
+            {/* Image Thumbnails */}
+            {product.images && product.images.length > 1 && (
+              <div className="flex gap-2 overflow-x-auto pb-2">
+                {product.images.map((image, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setSelectedImageIndex(index)}
+                    className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-colors ${
+                      selectedImageIndex === index 
+                        ? 'border-pokemom-purple' 
+                        : 'border-gray-200 hover:border-gray-300'
+                    }`}
+                  >
+                    <img
+                      src={image}
+                      alt={`${product.name} ${index + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Product Details */}
+          <div className="space-y-6">
+            {/* Pricing */}
+            <div className="flex items-center gap-3">
+              <span className="text-3xl font-bold text-pokemom-purple">
+                ${product.price.toFixed(2)}
+              </span>
+              {product.compareAtPrice && (
+                <span className="text-xl text-gray-500 line-through">
+                  ${product.compareAtPrice.toFixed(2)}
+                </span>
+              )}
+            </div>
+
+            {/* Rating (simulated) */}
+            <div className="flex items-center gap-2">
+              <div className="flex">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star key={star} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                ))}
+              </div>
+              <span className="text-sm text-gray-600">(247 reviews)</span>
+            </div>
+
+            {/* Description */}
+            <div 
+              className="text-gray-600 leading-relaxed prose prose-sm max-w-none"
+              dangerouslySetInnerHTML={{ __html: product.description }}
+            />
+
+            {/* Tags */}
+            {product.tags && product.tags.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {product.tags.slice(0, 5).map((tag) => (
+                  <Badge key={tag} variant="secondary" className="text-xs">
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+            )}
+
+            {/* Actions */}
+            <div className="flex gap-3 pt-4">
+              <Button 
+                onClick={handleAddToCart}
+                className="flex-1 bg-pokemom-purple hover:bg-purple-700 text-white font-semibold py-3"
+                size="lg"
+              >
+                <ShoppingCart className="h-5 w-5 mr-2" />
+                Add to Cart
+              </Button>
+              <WishlistButton 
+                productId={product.id} 
+                productName={product.name}
+                className="border border-gray-200"
+              />
+            </div>
+
+            {/* Features */}
+            <div className="border-t pt-4 space-y-2 text-sm text-gray-600">
+              <div>✅ Free shipping on orders over $50</div>
+              <div>✅ 30-day money-back guarantee</div>
+              <div>✅ Authentic Pokémon merchandise</div>
+              <div>✅ Gift wrapping available</div>
+            </div>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
