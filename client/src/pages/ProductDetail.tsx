@@ -242,14 +242,33 @@ export default function ProductDetail() {
             {/* Product Features */}
             <Card>
               <CardContent className="p-6">
-                <h3 className="font-poppins font-bold text-lg mb-4">What's Included</h3>
-                <ul className="space-y-2 text-gray-600">
-                  <li>✨ Carefully curated surprise items</li>
-                  <li>📦 Beautiful packaging perfect for gifting</li>
-                  <li>🎯 Age-appropriate content (Ages 5-10)</li>
-                  <li>💝 Mystery element for maximum excitement</li>
-                  <li>🚚 Fast and secure shipping</li>
-                </ul>
+                {product.slug === 'gift-wrapped-special' ? (
+                  <>
+                    <h3 className="font-poppins font-bold text-lg mb-4">Want to make it extra magical?</h3>
+                    <p className="text-gray-700 mb-4">
+                      Select this add-on and we'll wrap your box with love and include a handwritten note from you to your recipient. 🎀
+                    </p>
+                    <div className="mt-4 p-4 bg-purple-50 rounded-lg">
+                      <p className="text-sm text-purple-700 font-medium">
+                        ✨ Premium Pokémom-themed wrapping paper<br/>
+                        💌 Personalized handwritten message<br/>
+                        🎁 Extra special presentation<br/>
+                        💜 Made with love and care
+                      </p>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <h3 className="font-poppins font-bold text-lg mb-4">What's Included</h3>
+                    <ul className="space-y-2 text-gray-600">
+                      <li>✨ Carefully curated surprise items</li>
+                      <li>📦 Beautiful packaging perfect for gifting</li>
+                      <li>🎯 Age-appropriate content (Ages 5-10)</li>
+                      <li>💝 Mystery element for maximum excitement</li>
+                      <li>🚚 Fast and secure shipping</li>
+                    </ul>
+                  </>
+                )}
               </CardContent>
             </Card>
           </div>
