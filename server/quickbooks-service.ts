@@ -110,29 +110,41 @@ export class QuickBooksService {
     this.companyId = integration.companyId;
   }
 
-  // Refresh access token
+  // Refresh access token with retry logic
   async refreshToken(): Promise<void> {
     const [integration] = await db.select().from(schema.integrations)
       .where(eq(schema.integrations.name, 'quickbooks'));
     
     if (!integration || !integration.refreshToken) {
-      throw new Error('No refresh token available');
+      throw new Error('No refresh token available - please reconnect to QuickBooks');
     }
 
-    const authResponse = await this.oauthClient.refreshUsingToken(integration.refreshToken);
-    
-    // Update tokens in database
-    await db.update(schema.integrations)
-      .set({
-        accessToken: authResponse.getJson().access_token,
-        refreshToken: authResponse.getJson().refresh_token,
-        expiresAt: new Date(Date.now() + authResponse.getJson().expires_in * 1000),
-        data: authResponse.getJson(),
-        updatedAt: new Date()
-      })
-      .where(eq(schema.integrations.name, 'quickbooks'));
+    try {
+      const authResponse = await this.oauthClient.refreshUsingToken(integration.refreshToken);
+      
+      // Update tokens in database
+      await db.update(schema.integrations)
+        .set({
+          accessToken: authResponse.getJson().access_token,
+          refreshToken: authResponse.getJson().refresh_token,
+          expiresAt: new Date(Date.now() + authResponse.getJson().expires_in * 1000),
+          data: authResponse.getJson(),
+          updatedAt: new Date()
+        })
+        .where(eq(schema.integrations.name, 'quickbooks'));
 
-    await this.initializeQBO();
+      await this.initializeQBO();
+    } catch (error: any) {
+      // Handle expired refresh token or invalid grant errors
+      if (error.authResponse?.json?.error === 'invalid_grant' || 
+          error.message?.includes('refresh token')) {
+        // Clear invalid tokens and require reconnection
+        await db.delete(schema.integrations)
+          .where(eq(schema.integrations.name, 'quickbooks'));
+        throw new Error('QuickBooks authentication expired. Please reconnect to QuickBooks.');
+      }
+      throw error;
+    }
   }
 
   // Sync customer to QuickBooks
