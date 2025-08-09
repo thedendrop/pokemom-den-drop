@@ -16,7 +16,7 @@ export class QuickBooksService {
           clientId: process.env.QUICKBOOKS_CLIENT_ID,
           clientSecret: process.env.QUICKBOOKS_CLIENT_SECRET,
           environment: process.env.QUICKBOOKS_ENVIRONMENT || 'sandbox',
-          redirectUri: process.env.QUICKBOOKS_REDIRECT_URI || 'https://thedendrop.com/api/quickbooks/callback'
+          redirectUri: process.env.QUICKBOOKS_REDIRECT_URI || `https://${process.env.REPLIT_DOMAINS?.split(',')[0] || 'thedendrop.com'}/api/quickbooks/callback`
         });
         console.log('QuickBooks OAuth client initialized successfully');
       } else {
